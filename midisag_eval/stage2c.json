@@ -1,0 +1,51 @@
+{
+  "stage": "2c: the whole 約定 chorus in A major over the stage-2b MIDI-SAG backing (seed 43), sung three ways with singer A's voice: V2 copies the 約定 singer's phrasing (stage 2b), V4 and V5 sing the score (SoulX score mode; melody mode with singer A's measured vibrato and glides)",
+  "out": "outputs/midisag_eval/stage2c",
+  "sources": {
+    "V2": "outputs/midisag_eval/stage2b/sources/M43.wav",
+    "V4": "outputs/midisag_eval/stage2c/sources/V4.wav",
+    "V5": "outputs/midisag_eval/stage2c/sources/V5.wav",
+    "V6": "outputs/midisag_eval/stage2c/sources/V6.wav",
+    "V7": "outputs/midisag_eval/stage2c/sources/V7.wav",
+    "V8": "outputs/midisag_eval/stage2c/sources/V8.wav",
+    "V8b": "outputs/midisag_eval/stage2c/sources/V8b.wav",
+    "V9": "outputs/midisag_eval/stage2c/sources/V9.wav",
+    "V8c": "outputs/midisag_eval/stage2c/sources/V8c.wav"
+  },
+  "anticipation": "midisag_eval/soulx_anticipation.json",
+  "source_notes": "build_2c.py. All versions over the same MIDI-SAG backing (stage2b/sources/backing_M43.wav), mixed alike; the master gain is frozen at the value it took when V6 was added.",
+  "backing": "outputs/midisag_eval/stage2b/sources/backing_M43.wav",
+  "a_prompt": "outputs/midisag_eval/singer_a/prompt/prompt.wav",
+  "a_style": "outputs/midisag_eval/singer_a/style.json",
+  "chords": "midisag_eval/yueding_chorus_chords.json",
+  "split_score": 104.25,
+  "strengths": [
+    1.0
+  ],
+  "cover_noise_strengths": [
+    0.45
+  ],
+  "shift": 2.0,
+  "seeds": [
+    42,
+    43
+  ],
+  "caption": "A slow, heartfelt Mandarin R&B ballad. A soft, intimate male tenor sings with relaxed, slightly slurred diction and a light breathy tone, easing into gentle falsetto on the high notes. Warm acoustic piano and nylon-string guitar arpeggios, a lush string section, a smooth round bass and a laid-back R&B drum groove with crisp snare and soft hi-hats, polished early-2000s Taiwanese pop production.",
+  "reference_audio": "third_party/singer_a/geqian.wav",
+  "lyrics": "[Chorus]\n你我约定 难过的往事不许提\n也答应永远都不让对方担心\n要做快乐的自己 照顾自己\n就算某天一个人孤寂\n你我约定 一争吵很快要喊停\n也说好没有秘密彼此很透明\n我会好好地爱你 傻傻爱你\n不去计较公平不公平\n",
+  "vocal_language": "zh",
+  "bpm": 80,
+  "keyscale": "A major",
+  "timesignature": "4",
+  "transpose": -7,
+  "score_window": [
+    78.0,
+    129.0
+  ],
+  "singer_reference": "outputs/yueding_rnb/vocal.wav",
+  "a_vocals": "outputs/midisag_eval/singer_a/stems/*_vocal.wav",
+  "a_mixes": "third_party/singer_a/*.wav",
+  "singer_timing": "outputs/midisag_eval/stage2b/sources/soulx_target.json",
+  "split_syllable": 44,
+  "master_gain_db": -1.77
+}

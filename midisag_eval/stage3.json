@@ -1,0 +1,77 @@
+{
+  "stage": "3: the whole song. 8 new bars of verse, the 17-bar 約定 chorus (V8b vocal, A major) and 4 new bars of outro, filled by ACE-Step repaint around four kinds of chorus",
+  "out": "outputs/midisag_eval/stage3",
+  "vocal": "outputs/midisag_eval/stage2c/sources/V8b_vocal.wav",
+  "backing_R_from": "outputs/midisag_eval/stage2b/sources/backing_R.wav",
+  "sources": {
+    "R": "outputs/midisag_eval/stage3/sources/R.wav",
+    "M43": "outputs/midisag_eval/stage3/sources/M43.wav"
+  },
+  "source_notes": "build_2b.py midisag and mix steps on the V8b vocal: R = the transposed original backing, M43 = MIDI-SAG (seed 43) conditioned on V8b.",
+  "conditions": {
+    "R+C": {
+      "chorus": "R",
+      "cover": "first"
+    },
+    "M+C": {
+      "chorus": "M43",
+      "cover": "first"
+    },
+    "M": {
+      "chorus": "M43",
+      "cover": "none"
+    },
+    "M_songC": {
+      "chorus": "M43",
+      "cover": "last"
+    }
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "seed_note": "Song seed s covers the chorus (first) or the whole song (last) with seed s and repaints with seeds s*100 + pass*10 + k, + 10000 for each further batch.",
+  "candidates": 6,
+  "max_cer": 0.4,
+  "max_batches": 3,
+  "candidate_note": "A repaint pass renders another batch of candidates while none that sings reads within max_cer of the part's lyrics (Paraformer), up to max_batches.",
+  "seam": {
+    "gap_s": 0.05,
+    "crossfade_s": 0.25,
+    "faded_tail_db": -4.5
+  },
+  "faded_tail_note": "Chorus tail against its median in run3's sources: R+C +1.9 and +3.5 dB, M and M_songC -6.1, M+C -16.7 and -13.4 (the cover deepens MIDI-SAG's fade).",
+  "seam_note": "The verse is repainted up to gap_s before the chorus vocal's first sound (2.12 s into the chorus), the outro from gap_s after its last (49.47 s), with equal-power crossfades of crossfade_s inside the repainted ranges. When the chorus's last 0.5 s before the outro is faded_tail_db or more below its median level (MIDI-SAG fades out at the end of its window), the outro instead fades in (sin^2) up to its first downbeat. run2/ repainted exactly bars 1-8 and 18-21 with ACE's 25 ms splice; run3/ used 0.25 s at both seams.",
+  "verse_bars": 8,
+  "outro_bars": 4,
+  "a_profile": "midisag_eval/a_profile.json",
+  "chords": "midisag_eval/yueding_chorus_chords.json",
+  "midisag_split": 27.0,
+  "midisag_seeds": [
+    43
+  ],
+  "strengths": [
+    1.0
+  ],
+  "cover_noise_strengths": [
+    0.45
+  ],
+  "shift": 2.0,
+  "caption": "A slow, heartfelt Mandarin R&B ballad. A soft, intimate male tenor sings with relaxed, slightly slurred diction and a light breathy tone, easing into gentle falsetto on the high notes. Warm acoustic piano and nylon-string guitar arpeggios, a lush string section, a smooth round bass and a laid-back R&B drum groove with crisp snare and soft hi-hats, polished early-2000s Taiwanese pop production.",
+  "reference_audio": "third_party/singer_a/geqian.wav",
+  "chorus_lyrics": "[Chorus]\n你我约定 难过的往事不许提\n也答应永远都不让对方担心\n要做快乐的自己 照顾自己\n就算某天一个人孤寂\n你我约定 一争吵很快要喊停\n也说好没有秘密彼此很透明\n我会好好地爱你 傻傻爱你\n不去计较公平不公平\n",
+  "song_lyrics": "[Verse]\n路灯下你我牵手走过四季\n承诺像星星挂在夜空里\n风吹不散那句没说出口\n别让泪水模糊了眼睛\n\n[Chorus]\n你我约定 难过的往事不许提\n也答应永远都不让对方担心\n要做快乐的自己 照顾自己\n就算某天一个人孤寂\n你我约定 一争吵很快要喊停\n也说好没有秘密彼此很透明\n我会好好地爱你 傻傻爱你\n不去计较公平不公平\n\n[Outro]\n别让承诺随风飘零\n",
+  "verse_lyrics": "midisag_eval/stage3_verse.json",
+  "vocal_language": "zh",
+  "bpm": 80,
+  "keyscale": "A major",
+  "timesignature": "4",
+  "transpose": -7,
+  "score_window": [
+    78.0,
+    129.0
+  ],
+  "singer_reference": "outputs/yueding_rnb/vocal.wav",
+  "a_vocals": "outputs/midisag_eval/singer_a/stems/*_vocal.wav",
+  "a_mixes": "third_party/singer_a/*.wav"
+}

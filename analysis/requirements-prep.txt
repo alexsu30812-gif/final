@@ -1,0 +1,84 @@
+# Environment for analysing chorus B (steps 1-4): .venv-prep, Python 3.10.
+# Install torch first from the CUDA 12.8 index, the same build as .venv:
+#   uv pip install --python .venv-prep\Scripts\python.exe torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+# then:  uv pip install --python .venv-prep\Scripts\python.exe -r analysis\requirements-prep.txt
+# SoulX-Singer's preprocess/requirements.txt pins torch 2.10 and nemo_toolkit; neither is needed for
+# inference here (this copy transcribes English with openai-whisper), so .venv stays untouched.
+
+# numpy 2, as SoulX-Singer pins. With numpy 1.x, Windows' default integer is 32-bit and
+# vocal_detection.py overflows sample*1000 beyond 48.7 s at 44.1 kHz, giving negative segment
+# times. GAME's requirements.txt asks for numpy<2 but runs with 2.2.6 (checked by check_tools.py).
+numpy==2.2.6
+
+# SoulX-Singer preprocess: Mel-Band RoFormer separation, RMVPE, Paraformer, ROSVOT
+scipy
+librosa==0.11.0
+soundfile
+numba
+einops
+beartype
+rotary_embedding_torch
+loralib
+ml_collections
+omegaconf
+pyyaml
+wandb  # imported at module level by vocal_separation/utils/settings.py
+matplotlib
+mido
+pretty_midi
+praat-parselmouth
+pyworld
+webrtcvad-wheels  # prebuilt wheels of webrtcvad
+scikit-image
+scikit-learn
+mir_eval
+textgrid
+chardet
+funasr==1.3.0
+g2p_en
+g2pM
+nltk
+ToJyutping
+pyloudnorm
+tqdm
+six
+packaging
+openai-whisper  # English lyrics: lyric_transcription.py loads Whisper large-v2
+
+# GAME (openvpi) vocal-to-MIDI, a second note transcriber
+click
+colorednoise
+dask
+h5py
+lightning
+loguru
+onnx
+onnxscript
+onnxslim
+pydantic>=2.11,<3.0
+resampy
+sympy
+tensorboard
+tensorboardX
+torchmetrics
+eval_type_backport
+
+# Beat This! (CPJKU) beat and downbeat tracking
+beat_this @ git+https://github.com/CPJKU/beat_this
+soxr
+
+# BTC chord recognition
+pandas
+
+# CSL-L2M (lyrics2melody_new) Mandarin lyrics-to-melody. Its requirements ask for opencc==1.1.6,
+# which has no Windows wheel; generate.py only calls OpenCC('t2s').convert, which this provides.
+miditoolkit
+pypinyin
+opencc-python-reimplemented
+gdown  # its checkpoint is on Google Drive
+
+# AccoMontage2 melody harmonization (MIDI-SAG's chord step)
+miditok
+symusic
+chorder
+midi2audio

@@ -1,0 +1,23 @@
+{
+  "stage": "1b: a noise level between stage 1's 0.4 and 0.5, on the same 26.2 s 約定 excerpt",
+  "out": "outputs/midisag_eval/stage1_mid",
+  "sources": {
+    "R": "outputs/yueding_rnb/A_original.wav",
+    "M": "outputs/yueding_rnb/B_midi_sag_rnb.wav"
+  },
+  "source_notes": "Same sources, caption, lyrics and seeds as stage1.json; only the noise schedule differs.",
+  "strengths": [1.0],
+  "cover_noise_strengths": [0.45],
+  "shift": 2.0,
+  "noise_note": "With shift 3, 0.45 snaps to t = 0.5 and renders exactly like 0.5. Shift 2 (also a turbo training schedule) starts 0.45 at t = 0.545, 3 steps; stage 1's 0.4 started at t = 0.643 (3 steps) and 0.5 at t = 0.5 (2 steps).",
+  "seeds": [42, 43],
+  "caption": "A Mandarin R&B ballad with a smooth, breathy female lead vocal, warm Rhodes electric piano, round electric bass, laid-back syncopated drums and soft guitar fills, intimate modern studio mix.",
+  "lyrics": "[Chorus]\n你我约定 难过的往事不许提\n也答应永远都不让对方担心\n要做快乐的自己 照顾自己\n就算某天一个人孤寂\n",
+  "vocal_language": "zh",
+  "bpm": 80,
+  "keyscale": "E major",
+  "timesignature": "4",
+  "transpose": 0,
+  "score_window": [78.0, 104.2],
+  "singer_reference": "outputs/yueding_rnb/vocal.wav"
+}

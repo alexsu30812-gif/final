@@ -1,0 +1,71 @@
+{
+ "table_s": {
+  "fricative": 0.133,
+  "aspirated": 0.125,
+  "plain": 0.087,
+  "nasal": 0.023,
+  "none": 0.067
+ },
+ "meaning": "How long before its note each syllable should start in a SoulX-Singer score-mode target, by the class of its initial consonant, so that its vowel (or, without a voice break, its pitch change) lands on the beat.",
+ "classes": {
+  "fricative": "zh ch sh j q x z c s f h",
+  "aspirated": "p t k",
+  "plain": "b d g",
+  "nasal": "m n l r",
+  "none": "no initial (or y/w)"
+ },
+ "fitted_on": "約定 verse, score 29.0-78.0 s, transposed -7, singer A's prompt (anticipation.py); the chorus was kept out for checking",
+ "syllables_per_class": {
+  "fricative": 35,
+  "aspirated": 3,
+  "plain": 7,
+  "nasal": 17,
+  "none": 7
+ },
+ "landing_without_lead_ms": {
+  "fricative": 119.8,
+  "aspirated": 165.0,
+  "plain": 77.1,
+  "nasal": 38.2,
+  "none": 48.2
+ },
+ "first_table_s": {
+  "fricative": 0.12,
+  "aspirated": 0.165,
+  "plain": 0.077,
+  "nasal": 0.038,
+  "none": 0.048
+ },
+ "landing_with_first_table_ms": {
+  "fricative": 12.5,
+  "aspirated": -40.0,
+  "plain": 10.0,
+  "nasal": -15.3,
+  "none": 18.5
+ },
+ "rule": "first table = median landing without a lead; final = first + median landing with the first table, clipped to 0-0.2 s. The lead is borrowed from the previous note (at most half of it, leaving 80 ms) or from the rest before.",
+ "caveat": "aspirated has only 3 syllables in the verse; 7 for plain and none",
+ "ratio": {
+  "fricative": 0.192,
+  "aspirated": 0.192,
+  "plain": 0.191,
+  "nasal": 0.118,
+  "none": 0.142
+ },
+ "ratio_meaning": "The lead as a share of the syllable's own note (at most 0.2 s). SoulX-Singer stretches a consonant with its note: fixed seconds fitted on the verse (table_s) came out about 40 ms early on the chorus, where more consonants sit on short notes, while the shares agreed between verse and chorus (fricatives 0.175 and 0.187 without a lead).",
+ "ratio_first": {
+  "fricative": 0.175,
+  "aspirated": 0.267,
+  "plain": 0.177,
+  "nasal": 0.07,
+  "none": 0.129
+ },
+ "landing_with_first_ratio_ms": {
+  "fricative": 15.0,
+  "aspirated": -97.5,
+  "plain": 10.0,
+  "nasal": 18.0,
+  "none": 5.0
+ },
+ "ratio_rule": "first = median landing / note without a lead; final = first + median landing / note with the first, on the verse. Aspirated stops have only 3 verse syllables, so they take the fricative share."
+}

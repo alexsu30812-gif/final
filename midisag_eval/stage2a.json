@@ -1,0 +1,31 @@
+{
+  "stage": "2a: singer A = Jay Chou (ballad R&B). Four ways to a male voice on the 26.2 s 約定 excerpt (score 78.0-104.2 s), 7 semitones down (E to A major)",
+  "out": "outputs/midisag_eval/stage2a",
+  "sources": {
+    "V1a": "outputs/midisag_eval/stage2a/sources/V1a_rubberband_formants.wav",
+    "V1b": "outputs/midisag_eval/stage2a/sources/V1b_rubberband_shifted.wav",
+    "V2": "outputs/midisag_eval/stage2a/sources/V2_soulx_singer_a_prompt.wav",
+    "V3": "outputs/midisag_eval/stage2a/sources/V3_soulx_male_example.wav"
+  },
+  "source_notes": "build_2a.py: all four over the original backing transposed with Rubber Band. V1a/V1b transpose the original singer (formants kept/moved); V2/V3 are SoulX-Singer re-singing her timing and pitch curve with singer A's prompt / SoulX's male example.",
+  "transpose_note": "profile_a.py: the chorus's duration-weighted median F#4 moves to A's median B3; the chorus then spans C#3-F#4 against A's F3-F4 (5th-95th percentile).",
+  "a_prompt": "outputs/midisag_eval/singer_a/prompt/prompt.wav",
+  "strengths": [1.0],
+  "cover_noise_strengths": [0.45],
+  "shift": 2.0,
+  "noise_note": "The middle level picked after stage 1 (stage1_mid.json): start at t = 0.545, 3 steps.",
+  "seeds": [42, 43],
+  "caption": "A slow, heartfelt Mandarin R&B ballad. A soft, intimate male tenor sings with relaxed, slightly slurred diction and a light breathy tone, easing into gentle falsetto on the high notes. Warm acoustic piano and nylon-string guitar arpeggios, a lush string section, a smooth round bass and a laid-back R&B drum groove with crisp snare and soft hi-hats, polished early-2000s Taiwanese pop production.",
+  "caption_note": "Written by hand: the 5 Hz LM's captions of the previews (caption_a.py) named other genres and singers.",
+  "reference_audio": "third_party/singer_a/geqian.wav",
+  "lyrics": "[Chorus]\n你我约定 难过的往事不许提\n也答应永远都不让对方担心\n要做快乐的自己 照顾自己\n就算某天一个人孤寂\n",
+  "vocal_language": "zh",
+  "bpm": 80,
+  "keyscale": "A major",
+  "timesignature": "4",
+  "transpose": -7,
+  "score_window": [78.0, 104.2],
+  "singer_reference": "outputs/yueding_rnb/vocal.wav",
+  "a_vocals": "outputs/midisag_eval/singer_a/stems/*_vocal.wav",
+  "a_mixes": "third_party/singer_a/*.wav"
+}

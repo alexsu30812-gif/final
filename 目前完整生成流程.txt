@@ -1,0 +1,550 @@
+目前完整生成流程
+更新日期　2026 年 12 月 1 日
+
+A＝我想要生成的風格，以及提供目標音色的參考人聲
+B＝〈約定〉的完整副歌
+本例設定＝80 BPM、A 大調、87 秒
+
+目前以 SoulX-Singer-SVC 的 R100、RJv 兩版人聲做整曲實驗。
+兩版都已完成四組生成、種子 42／43，以及量測和試聽檔。
+舊的 V8b 重唱版本仍保留作對照，不和 SVC 的結果混在一起。
+
+============================================================
+一、完整流程——以 SVC 人聲、M+C 組為例
+============================================================
+
+【1　準備 A 的參考資料】
+選擇符合我想要生成風格的錄音 → 分離人聲、量音域與唱法
+  ・SVC：參考乾人聲 .wav＋從這段人聲抽出的 F0 .npy
+  ・MIDI-SAG：配器與律動的文字描述
+  ・ACE-Step：整體風格描述＋參考錄音
+                          ↓
+【2　準備 B 的副歌】
+取出完整副歌 → 對齊人聲、歌詞、音符、拍點及和弦
+本例用 CCMusic 的分軌和 MusicXML，樂譜範圍 78–129 秒，共 51 秒。
+                          ↓
+【3　處理音域與演唱節奏】
+E 大調 → 降 7 個半音 → A 大調
+旋律、F0 和和弦對齊目標調性，原伴奏另外移調。
+依 R100／RJv 設定調整原唱的節奏伸縮、落拍時間及長音顫音。
+                          ↓
+【4　SoulX-Singer-SVC 轉換副歌人聲】
+B 的來源人聲＋B 處理後的 F0
+                  ＋
+A 的參考人聲＋與參考人聲對應的 F0
+                          ↓
+得到轉換後的副歌乾人聲，保留來源的歌詞與演唱內容。
+這四項輸入都是音訊或數值檔，不是歌手的文字描述。
+                          ↓
+【5　處理副歌人聲的音質與動態】
+參考原唱的音量起伏 → 壓回過大的吸氣與子音
+                          ↓
+AudioSR 補高頻 → 調整補上高頻的音量 → 對齊混音響度
+                          ↓
+以有音高的段落判定開始唱／唱完的位置，供後面設定接縫。
+                          ↓
+【6　MIDI-SAG 生成副歌伴奏，再混音】
+處理後的乾人聲＋MIDI 拍點＋和弦時間表＋段落＋伴奏描述
+（旋律條件由人聲抽 F0；MIDI 提供拍點與小節第一拍）
+                          ↓
+MIDI-SAG 生成副歌伴奏 → 與 SVC 人聲混音、加少量立體殘響
+                          ↓
+M+C 組先 cover 整段副歌，作為後面補歌的上下文。
+Cover 會重新生成副歌的人聲與伴奏，唱法和編曲都可能改變。
+                          ↓
+【7　放進全曲時間軸，補主歌與尾奏】
+Qwen3-8B 先寫好新主歌與尾奏的歌詞
+                          ↓
+副歌放在 24–75 秒，前面留 24 秒主歌，後面留 12 秒尾奏
+                          ↓
+ACE-Step Repaint 先補主歌，再補尾奏
+                          ↓
+生成候選 → 分離人聲、辨識歌詞 → 選較符合目標詞的版本
+                          ↓
+【8　處理接點、輸出與回聽】
+接點放在人聲空檔 → 250 ms 等功率交叉淡化
+                          ↓
+87 秒歌曲 → WAV／MP3 → 量音高、歌詞、和弦、音質與接縫 → 回聽
+
+各模型負責的部分
+  SoulX-Singer-SVC → 轉換 B 副歌的人聲。
+  AudioSR         → 補人聲與移調原伴奏的高頻，再控制補入量。
+  MIDI-SAG        → 依條件生成副歌伴奏。
+  Qwen3-8B        → 寫新主歌與尾奏的歌詞。
+  ACE-Step cover  → 重新生成送入範圍的人聲與伴奏。
+  ACE-Step Repaint→ 在指定區間生成新旋律、歌聲與伴奏。
+
+============================================================
+二、目前的人聲版本
+============================================================
+
+V8b／V8c：從樂譜重唱，保留作舊版對照
+  B 的歌詞與旋律＋A 的聲音提示 → SoulX-Singer score 模式。
+  V8b 依字首類別提早子音；V8c 再量逐字偏差、回饋校正。
+  舊 stage3.json 的八首整曲仍用 V8b，沒有被改成 SVC。
+
+S1／S2：先確認 SVC 的效果
+  S1 → 原唱 F0 降 7 個半音，再轉成目標音色。
+  S2 → 在 S1 的長音上換入 A 的顫音，其餘音高轉折保留。
+
+R100／RJv：目前已跑完整曲的兩版
+  R100 → 轉換前先減去原唱標註中估到的局部節奏推拉。
+          每個字原有的子音提前量與整段共同偏移仍保留。
+  RJv  → 在 R100 的基礎上對齊 A 的起音時間，並替換長音顫音。
+          本例相對 R100 整體提早約 24 ms，不是通用的晚拍設定。
+
+這些處理只控制部分演唱特徵，還不能代表已轉移 A 的全部唱法。
+SVC 的自然度、音色與詞曲保留程度，仍要量測並回聽。
+
+代號注意
+  R100／RJv 是「人聲版本」。
+  下一節的 R 副歌，是「使用原伴奏的副歌混音」，意思不同。
+
+============================================================
+三、四組整曲實驗怎麼分岔
+============================================================
+
+每一版人聲各自做一輪四組比較，同一輪共用相同的人聲和處理方式。
+
+同版 SVC 人聲＋移調、補高頻後的原伴奏 ──→ R 副歌
+同版 SVC 人聲＋MIDI-SAG 新伴奏 ───────→ M 副歌
+兩種混音都加相同設定的少量人聲殘響。
+
+R+C　先 cover 原伴奏版的副歌
+  R 副歌 → cover 副歌 → Repaint 主歌與尾奏 → 完整歌曲
+  作為沒有使用 MIDI-SAG 伴奏的對照。
+
+M+C　先 cover MIDI-SAG 版的副歌
+  M 副歌 → cover 副歌 → Repaint 主歌與尾奏 → 完整歌曲
+  MIDI-SAG 先提供編曲，ACE 重生副歌後，再補寫前後段落。
+
+M　直接用 MIDI-SAG 版的副歌補歌
+  M 副歌 ──────────→ Repaint 主歌與尾奏 → 完整歌曲
+  副歌不經 cover，觀察原有混音與 ACE 新段落能不能接起來。
+
+M_songC　完成整曲後才 cover
+  M 副歌 → Repaint 主歌與尾奏 → cover 整首 87 秒 → 完整歌曲
+  最後一次會再次生成全曲，包括人聲、伴奏及接縫。
+
+比較時要回答的問題
+  R+C 對 M+C   → 相同 cover 流程下，MIDI-SAG 伴奏帶來多少差異？
+  M 對 M+C     → 副歌先 cover，對演唱、編曲與前後銜接有何影響？
+  M 對 M_songC → 整曲最後 cover，一致性與副歌保留程度如何改變？
+
+R100、RJv 各跑四組、各兩個種子（42／43），共 16 首 SVC 整曲。
+舊 V8b 輪另有八首。比較時先固定人聲版本，不把不同輪的結果混用。
+不同副歌上下文會影響 Repaint，各組的新主歌和尾奏不一定相同。
+
+============================================================
+四、87 秒時間軸與實際接縫
+============================================================
+
+0 秒                 24 秒                         75 秒        87 秒
+  │                    │                             │            │
+  └── 新主歌 24 秒 ────┴────── B 副歌 51 秒 ─────────┴─ 尾奏 12 秒 ┘
+       8 小節                   17 小節                    4 小節
+       Repaint                  R 或 M，依組別 cover        Repaint
+
+主歌與尾奏的字詞來自 Qwen，實際旋律和演唱由 Repaint 生成。
+副歌詞曲來自 B，人聲由 SVC 轉換，伴奏用原伴奏或 MIDI-SAG。
+
+實際補寫範圍會延伸到副歌首尾的人聲空檔。
+  → 用有音高的段落判定起訖，避免把吸氣當成開始唱歌。
+  → 主歌補到開始唱前 50 ms，尾奏從唱完後 50 ms 開始。
+  → 交叉淡化為 250 ms，範圍外貼回來源音訊。
+  → 來源已淡出時，尾奏先慢慢漸入，減少突然變大聲的落差。
+
+目前執行紀錄中的範圍
+  R100：主歌補寫 0–26.01 秒，尾奏補寫 73.79–87 秒。
+  RJv ：主歌補寫 0–25.99 秒，尾奏補寫 73.77–87 秒。
+副歌兩端的部分伴奏也會參與重繪，不是只補原本的靜音。
+M_songC 最後會重做全曲，接點與原先保留的部分也可能再次改變。
+
+============================================================
+五、音質與混音處理
+============================================================
+
+還原音量起伏
+  轉換後的吸氣與子音容易被放大，唱歌和換氣的音量比例也會改變。
+  目前用對齊後的原唱錄音還原動態，再對齊混音響度。
+
+AudioSR 補高頻
+  SoulX 人聲雖存成 44.1 kHz，聲碼器原本的頻寬仍約到 12 kHz。
+  原伴奏降調後高頻也會減少，和 ACE 生成段落接起來會比較悶。
+  目前人聲補 11.5 kHz 以上，原伴奏補 10 kHz 以上，低頻段保留來源。
+  補入的高頻另調音量，避免補得太亮。
+  這是另外生成高頻內容，不是單純把取樣率改大。
+
+少量立體殘響
+  R、M 副歌使用相同的人聲殘響設定。
+  有改善乾人聲的空間感，但 MIDI-SAG 伴奏聲場偏窄的問題仍在。
+
+MIDI-SAG 伴奏
+  本例使用種子 43，51 秒副歌以兩個延續段生成。
+  R100、RJv 初次各自依對應人聲生成伴奏。
+  字句、時間與 F0 沒變，只調整動態、高頻或混音時，可重用該版伴奏。
+  換了人聲版本、演唱時間或旋律條件時，應重新製作對應伴奏。
+
+============================================================
+六、歌詞、生成設定與候選怎麼選
+============================================================
+
+新歌詞
+  Qwen3-8B（本機 4-bit、關閉思考模式）→ 寫主歌與尾奏候選
+    ↓
+  檢查句數、字數、押韻及是否重複副歌 → 保存到 stage3_verse.json
+  目前採第二輪第 4 組，並同步寫入整首歌詞設定。
+
+ACE-Step cover
+  模型                    ACE-Step 1.5 turbo
+  audio_cover_strength    1.0
+  cover_noise_strength    0.45
+  shift／inference_steps  2.0／8
+  條件                    該段歌詞、A 的描述與參考錄音、調性及 BPM
+  實際排程                約從 t=0.545 開始，剩 3 個去噪步驟
+
+  shift 調整去噪排程；降 7 個半音是在來源準備時完成的移調。
+  Cover 會改動人聲與伴奏，不能保證每個音符、字詞及和弦完全不變。
+
+ACE-Step Repaint
+  模型                    ACE-Step 1.5 turbo
+  inference_steps／shift  8／3.0
+  chunk_mask_mode         explicit
+  repaint_mode            balanced
+  enable_normalization    False
+  條件                    整首歌詞、A 的描述與參考錄音、調性及 BPM
+
+主歌與尾奏分別執行：
+  每批生成 6 個候選
+    ↓
+  分離人聲 → 檢查有沒有唱歌 → Paraformer 辨識該段歌詞
+    ↓
+  有唱歌，而且最佳 CER ≤ 0.4？
+    ├─ 是 → 選錯字率最低者；同分時再比人聲音量
+    └─ 否 → 換種子再試，最多 3 批、18 個候選
+                 ↓
+             選目前最佳候選，保留未達門檻的紀錄
+
+CER 是字錯誤率。模型仍會自己安排歌詞唱在哪裡，達標後也要回聽。
+目前 cover、Repaint 都沒有啟用 ACE 的 5 Hz 語言模型。
+
+============================================================
+七、驗收與還沒解決的問題
+============================================================
+
+輸出後檢查
+  → 音檔能否完整解碼，長度、取樣率及音量是否合理？
+  → 副歌詞曲是否保留，新主歌與尾奏是否漏唱或唱錯？
+  → 伴奏是否符合和弦，段落能否自然銜接？
+  → 高頻、聲場與人聲動態是否落差太大？最後再做盲聽。
+
+已做的處理
+  ・SVC 轉換副歌人聲，並比較 R100、RJv 等唱法版本。
+  ・還原動態，AudioSR 補高頻後再控制補入量。
+  ・接點改到人聲空檔，加長交叉淡化，對淡出來源加入尾奏漸入。
+  ・Repaint 多生候選，用語音辨識挑選較符合目標詞的版本。
+
+仍待處理
+  ・MIDI-SAG 每個 47.55 秒視窗可能在末尾自行收尾，接尾奏仍有落差。
+    預計多生成兩小節，再裁出需要的副歌。目前尚未重做這一步。
+  ・MIDI-SAG 伴奏聲場仍比 ACE 新段落窄，少量人聲殘響沒有完全解決。
+  ・不 cover 時段落差異較大；cover 又會拉近不同伴奏來源的差異。
+  ・自動排序還不能判斷詞意、旋律吸引力和整首歌是否好聽。
+  ・英文目前完成候選分析，尚未完成同一套整曲生成比較。
+  ・目前是固定曲式與一組 A/B 配對，不能推論到所有歌曲。
+
+量測工具
+  RMVPE／拍點分析 → 音高與時間。
+  Paraformer       → 中文歌詞錯誤率；英文前處理使用 Whisper。
+  BTC              → 伴奏與核對後和弦表的符合程度。
+  WavLM-SV／MERT   → 聲音與音樂特徵相似度，搭配對照和盲聽。
+  特徵相似度不直接等於已達到我想要的風格或音樂品質。
+
+============================================================
+八、從其他歌曲開始，需要先準備什麼
+============================================================
+
+確認副歌範圍與完整樂句（allin1 可協助分段，仍要人工核對）
+    ↓
+Beat This! 取拍點 → RoFormer 分離人聲／伴奏
+    ↓
+RMVPE 抽原唱及 A 參考人聲的 F0
+    ↓
+對齊歌詞與音符，核對和弦及調性；音符草稿可用 ROSVOT／GAME
+    ↓
+依目標音域與唱法準備 SVC 人聲，再走前面的伴奏與整曲流程
+
+SVC 本身不需要歌詞或 MIDI，但 MIDI-SAG 與驗收仍會用到詞曲資料。
+本例有現成分軌與樂譜；換一般歌曲不能略過對齊和人工校正。
+
+============================================================
+九、各模型要餵什麼檔案、會輸出什麼
+============================================================
+
+以下格式依目前專案的程式與成品填寫；不代表模型只能接受這些格式。
+所有相對路徑都從 final/ 開始。範例用 R100，RJv 換成對應版本即可。
+
+先認識檔案
+  .wav         可播放的音訊，可存乾人聲、純伴奏或完整混音。
+  .mp3         壓縮後的試聽音檔；中間處理仍沿用 WAV。
+  .npy         NumPy 數值陣列；這裡主要存 F0，不能當音檔播放。
+  .mid         音符、速度與拍號等 MIDI 資料，本身不是錄好的聲音。
+  .lab         純文字和弦時間表，每行「開始秒 結束秒 和弦」。
+  .json        結構化資料，依檔案用途存歌詞、設定、標註或量測結果。
+  .musicxml    樂譜資料，先由程式轉出所需音符與時間。
+
+（一）生成主線
+
+【1　SoulX-Singer-SVC：把 B 的人聲轉成目標音色】
+輸入：四個檔案
+  ① B 的來源乾人聲 WAV
+     outputs/midisag_eval/stage2c_svc/sources/svc_source_r100.wav
+  ② B 的目標 F0，NPY
+     outputs/midisag_eval/stage2c_svc/sources/svc_f0_R100.npy
+  ③ A 的參考乾人聲 WAV
+     outputs/midisag_eval/singer_a/prompt/prompt.wav
+  ④ A 參考人聲對應的 F0，NPY
+     outputs/midisag_eval/stage2c_svc/sources/svc_prompt_f0.npy
+
+  F0 是每秒 50 格、每格一個 Hz 數值的 float32 陣列；無聲／無音高為 0。
+  每組 WAV 與 F0 的時間必須對齊。B 的 F0 可先移調、修改顫音。
+  RJv 的來源改用 svc_source_r100_lag.wav，F0 改用 svc_f0_RJv.npy。
+  此模型不另外讀歌詞 TXT、旋律 MIDI 或歌手的文字描述。
+
+輸出：轉換後的乾人聲 WAV
+  outputs/midisag_eval/stage2c_svc/sources/R100_vocal.wav
+  本例 51 秒、44.1 kHz、單聲道、32-bit float。
+  模型內部以 24 kHz 合成，再由本專案重取樣存成 44.1 kHz。
+接著：動態處理 → AudioSR → MIDI-SAG／副歌混音。
+
+【2　AudioSR：補人聲與移調原伴奏的高頻】
+輸入：待補高頻的 WAV＋高低頻交接位置等數值參數
+  人聲先經動態處理，存成：
+  outputs/midisag_eval/stage3_R100/sources/vocal_dynamics.wav
+  原伴奏使用已降調的 backing_R.wav，另做一份補頻版本。
+  不需要歌詞、MIDI 或文字風格描述。
+
+輸出：補頻後 WAV
+  vocal_bwe_raw.wav → 保留低頻、混入生成高頻的版本
+  vocal_bwe.wav     → 再控制補入高頻音量的版本
+  vocal.wav         → 最後對齊響度，交給伴奏生成與混音
+  以上人聲檔在 outputs/midisag_eval/stage3_R100/sources/。
+  本例輸出仍為 44.1 kHz、單聲道、32-bit float。
+  AudioSR 內部以 48 kHz 處理；原伴奏輸出保留雙聲道。
+接著：人聲送 MIDI-SAG；補頻原伴奏用來製作 R 副歌。
+
+【3　MIDI-SAG：生成副歌純伴奏】
+輸入
+  ① 處理後的乾人聲 WAV
+     outputs/midisag_eval/stage3_R100/sources/vocal_for_midisag.wav
+     本例 44.1 kHz、單聲道；51 秒人聲後多補 1 秒靜音，共 52 秒。
+  ② MIDI 檔
+     outputs/midisag_eval/stage3_R100/sources/vocal.mid
+     本例由 MusicXML 轉出，含音符、80 BPM 與 4/4 拍。
+     目前 continuation 程式用它取得拍點與小節第一拍；
+     旋律條件來自人聲 WAV 經 RMVPE 抽出的 F0。
+  ③ 和弦時間表 LAB
+     outputs/midisag_eval/stage3_R100/sources/chords.lab
+     例如：0.000 3.000 E:maj
+     意思是副歌第 0–3 秒使用 E 大三和弦。
+     此檔由 midisag_eval/yueding_chorus_chords.json 移調、轉格式得到。
+  ④ 伴奏風格文字
+     存在 midisag_eval/a_profile.json 的 midi_sag_prompt 欄位。
+  ⑤ 段落、起點與長度
+     程式傳入 chorus 標籤、[0, 27] 秒兩個起點，以及 51 秒總長度。
+     不需另做段落檔；MIDI-SAG 本身也不讀歌詞 TXT。
+
+輸出：純伴奏 WAV＋生成紀錄 JSON
+  outputs/midisag_eval/stage3_R100/sources/backing_M43.wav
+  本例 51 秒、44.1 kHz、雙聲道、32-bit float。
+  同資料夾 midisag_log.json 記錄種子、視窗與描述。
+接著：程式把伴奏與 vocal.wav 混成 M43.wav。
+  M43.wav 是人聲＋MIDI-SAG 伴奏，不是純伴奏。
+  R.wav 則是同一人聲＋原伴奏。
+  兩份副歌混音皆為 44.1 kHz、雙聲道、24-bit PCM WAV。
+
+【4　Qwen3-8B：寫新主歌、尾奏歌詞】
+輸入：副歌歌詞＋寫詞要求，都是文字
+  目前 verse_lyrics_llm.py 從 midisag_eval/stage2c.json 的 lyrics 讀副歌。
+  句數、字數及押韻要求由程式組成提示，不需要人聲 WAV 或 MIDI。
+
+輸出：文字與 JSON，沒有音訊
+  outputs/midisag_eval/stage3/verse_lyrics/qwen3/round2/prompt.txt
+  outputs/midisag_eval/stage3/verse_lyrics/qwen3/round2/candidates.json
+  選定一組後，另保存成 midisag_eval/stage3_verse.json：
+    verse → 主歌各句文字陣列
+    outro → 尾奏各句文字陣列
+  再將選定詞與副歌合併，寫入整曲設定的 song_lyrics。
+接著：ACE-Step Repaint 依歌詞生成新段落的歌聲、旋律與伴奏。
+
+【5　ACE-Step cover：重新生成送入範圍的完整混音】
+輸入
+  ① 來源混音 WAV
+     R+C 用 sources/R.wav，M+C 用 sources/M43.wav，都是 51 秒副歌。
+     M_songC 用 steps/<組別_種子>/pass2.wav，是補完的 87 秒整曲。
+  ② A 的參考錄音 WAV
+     由 stage3_R100.json 的 reference_audio 指定。
+  ③ 歌詞與條件，存在 stage3_R100.json
+     chorus_lyrics 或 song_lyrics、caption、bpm、keyscale、
+     timesignature，以及 cover 強度與種子等設定。
+     歌詞有 [Verse]／[Chorus]／[Outro] 段落標籤。
+  不需要另外餵 F0、旋律 MIDI 或和弦 LAB。
+
+輸出：重新生成的人聲＋伴奏 WAV
+  副歌 cover 的原始音檔保存在 steps/<組別_種子>/raw/。
+  M_songC 的整曲 cover 另保存為 steps/<組別_種子>/song_cover.wav。
+  本例為 48 kHz、雙聲道；專案另存的中間檔採 32-bit float。
+接著：副歌 cover 放上全曲時間軸，再 Repaint；整曲 cover 則作最後成品。
+
+【6　ACE-Step Repaint：補主歌、尾奏】
+輸入
+  ① 全曲時間軸 WAV：87 秒，副歌已放在 24–75 秒
+     steps/<組別_種子>/source.wav
+     補尾奏時，來源換成已補好主歌的 pass1.wav。
+  ② 補寫區間：開始秒、結束秒，見第四節的實際接縫。
+  ③ 整首歌詞、A 的描述與參考錄音、BPM、調性及拍號
+     都從 stage3_R100.json 讀取。
+     stage3_verse.json 另提供主歌／尾奏的目標詞，供 ASR 挑候選。
+  不需先製作新主歌的 MIDI 或新主歌人聲。
+
+輸出：完整時間軸 WAV，而不是只有補寫區間的短音檔
+  steps/<組別_種子>/pass1.wav → 已補主歌的 87 秒版本
+  steps/<組別_種子>/pass2.wav → 主歌、尾奏都補完的 87 秒版本
+  本例 48 kHz、雙聲道、32-bit float；包含指定區間的重生及接縫處理。
+  run_manifest.json 記錄候選、辨識結果、種子和選取原因。
+接著：依組別直接輸出，或再做一次整曲 cover。
+
+【7　最後匯出：程式處理，不是另一個生成模型】
+輸入：選定的 pass2.wav，或 M_songC 的 song_cover.wav。
+輸出
+  outputs/midisag_eval/stage3_R100/M+C_seed42.wav 等成品
+    → 本例 87 秒、48 kHz、雙聲道、32-bit float WAV。
+  outputs/midisag_eval/stage3_R100/listen/M+C_seed42.mp3 等試聽檔
+    → MP3 由 WAV 另外轉出，不代表模型原生輸出 MP3。
+  其餘三組及 RJv 使用相同命名方式。
+
+（二）前處理與驗收模型
+
+allin1（換歌時協助找副歌）
+  輸入：整首歌曲音檔。
+  輸出：段落起訖、段落標籤、速度與拍點等分析資料。
+  要接進流程時，將需要的段落資訊整理成 JSON，再依秒數裁出 WAV。
+  本次〈約定〉沿用已核對的樂譜與副歌範圍，沒有重新跑 allin1。
+
+Beat This!（拍點）
+  輸入：歌曲／混音 WAV。
+  輸出：拍點秒數陣列、小節第一拍秒數陣列；由程式計算 BPM。
+  目前直接在記憶體使用，量測摘要寫入 JSON，不一定另存拍點檔。
+  MIDI-SAG 不用 MIDI 時，可改讀兩份每行一個秒數的拍點 TXT。
+
+Mel-Band RoFormer＋去殘響模型（分離）
+  輸入：混音 WAV。
+  輸出：人聲、去殘響人聲、伴奏，分別存 WAV。
+  整曲驗收例：stems/M+C_seed42_vocal.wav、stems/M+C_seed42_acc.wav。
+  本例 B 有現成分軌，主要用於 A 的分離與生成結果的驗收。
+
+RMVPE（音高）
+  輸入：乾人聲 WAV。
+  輸出：每個時間格的 F0 數值。
+  SVC 前處理會存成 .npy；例如 svc_f0_R100.npy。
+  MIDI-SAG 也會內部抽 F0，不直接使用 SVC 的這份 NPY。
+
+Hybrid Demucs（候選挑選時分離人聲）
+  輸入：Repaint 候選的混音音訊。
+  輸出：分離的人聲數值陣列，供音量與歌詞辨識使用。
+  它不是生成歌聲的模型，也不一定另存每個候選的人聲檔。
+
+Paraformer（中文 ASR）
+  輸入：候選或成品的人聲 WAV／音訊，搭配目標歌詞文字計算 CER。
+  輸出：辨識文字與字錯誤率。
+  結果寫入 run_manifest.json 或 check.json，不輸出歌曲。
+
+Whisper（英文候選分析）
+  輸入：英文人聲音訊；前處理會轉成 16 kHz 單聲道。
+  輸出：辨識文字與逐字時間，保存於 third_party/b_candidates/analysis.json。
+  這是英文素材分析，還不是已完成的英文整曲流程。
+
+BTC（和弦）
+  輸入：伴奏音訊。
+  輸出：和弦起訖與標籤；再由程式整理成 JSON 或轉為 LAB。
+  核對後的和弦 JSON 才是來源依據，不直接採信所有自動辨識結果。
+
+WavLM-SV／MERT（特徵比較）
+  WavLM 輸入分離人聲與 A 的參考人聲；MERT 輸入伴奏與對照伴奏。
+  輸出數值特徵，再計算相似度，寫入 check.json。
+  目前特徵在記憶體計算，不另存每一份 embedding NPY，也不生成音訊。
+
+舊版 SoulX-Singer score／melody（只作歷史對照）
+  輸入：A 的參考音訊＋對應標註 JSON＋目標演唱標註 JSON。
+  目標標註包含歌詞、音符及時間；melody 模式另使用 F0 曲線欄位。
+  輸出：合成乾人聲 WAV，再由專案整理成 V8b_vocal.wav 等檔。
+  這套標註格式和目前 SVC 的「兩份 WAV＋兩份 NPY」不同。
+
+模型權重補充
+  .pt／.ckpt／.safetensors 是預先下載的模型權重，由程式載入。
+  它們不是每換一首歌就要重新提供的歌曲資料。
+
+============================================================
+十、程式、重做指令與輸出位置
+============================================================
+
+工作目錄：C:\Users\alexs\Desktop\機器學習音樂\final
+
+主要程式與設定（皆在 midisag_eval/）
+  build_svc.py／stage2c_svc.json     SVC 音高、節奏、顫音與音色轉換
+  stage3_svc.py／bwe.py             動態、高頻、響度及接縫準備
+  stage3_R100.json／stage3_RJv.json  目前兩輪 SVC 整曲設定
+  build_2b.py                      副歌 MIDI-SAG 伴奏與混音
+  verse_lyrics_llm.py               Qwen 寫主歌與尾奏歌詞
+  stage3.py                        四組生成、候選挑選及拼接
+  stage3_check.py                   量測及試聽檔
+  stage3.json                      舊 V8b 整曲設定，保留作對照
+
+執行環境
+  .venv         → SoulX／SVC、MIDI-SAG、混音與部分特徵評估
+  .venv-prep    → 分離、F0、ASR、拍點及部分驗收
+  .venv-audiosr → AudioSR 補高頻，由 stage3_svc.py 呼叫
+  C:\Users\alexs\ACE-Step-1.5\.venv → ACE-Step、Qwen 寫詞
+
+以下是重做指令，本次更新文件並未執行生成。
+指令沿用現有素材與中間檔，會寫入各設定的 out 目錄。
+要另留一輪結果時，先另存設定和輸出位置。
+
+[開始]
+Set-Location 'C:\Users\alexs\Desktop\機器學習音樂\final'
+$env:PYTHONUTF8 = '1'
+
+[需要重做已準備好的 SVC 人聲時]
+.\.venv\Scripts\python.exe .\midisag_eval\build_svc.py convert .\midisag_eval\stage2c_svc.json --only R100 RJv
+此步需先備好對應的來源音訊、F0、參考人聲與時間處理結果。
+
+[整理兩版整曲來源：動態、AudioSR、高頻音量、響度、接縫]
+.\.venv\Scripts\python.exe .\midisag_eval\stage3_svc.py R100 RJv
+
+[R100：初次生成 MIDI-SAG 伴奏並混音]
+.\.venv\Scripts\python.exe .\midisag_eval\build_2b.py .\midisag_eval\stage3_R100.json midisag mix
+若該版伴奏已存在，且字句、時間與 F0 未變，上行最後改成 mix 即可。
+
+[R100：生成四組整首歌]
+C:\Users\alexs\ACE-Step-1.5\.venv\Scripts\python.exe .\midisag_eval\stage3.py .\midisag_eval\stage3_R100.json
+
+[R100：量測並產生試聽檔]
+.\.venv-prep\Scripts\python.exe .\midisag_eval\stage3_check.py measure .\midisag_eval\stage3_R100.json
+.\.venv\Scripts\python.exe .\midisag_eval\stage3_check.py embed .\midisag_eval\stage3_R100.json
+
+RJv 使用相同步驟，把以上設定檔換成 stage3_RJv.json。
+只重做單組時，可在 stage3.py 指令後加 --only 'M+C' --seeds 42。
+
+目前成品
+  outputs/midisag_eval/stage3_R100/listen/  → R100 的八首 MP3
+  outputs/midisag_eval/stage3_RJv/listen/   → RJv 的八首 MP3
+  outputs/midisag_eval/stage3/listen/       → 舊 V8b 的八首 MP3
+
+各輪輸出資料夾內
+  sources/          人聲、高頻處理結果、兩種伴奏及副歌混音
+  steps/            cover、Repaint 分步結果及拼接前音訊
+  run_manifest.json 種子、補寫範圍、候選與選取紀錄
+  check.json        最後量測結果
+  run1/             該 SVC 輪尚未做本次音質修正前的版本
+
+詳細依據：midisag_eval/README.md、各設定檔與 run_manifest.json。

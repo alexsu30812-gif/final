@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 .venv/
+.venv-prep/
+.venv-audiosr/
+graphify-out/
 __pycache__/
 .cache/
 /data/local/

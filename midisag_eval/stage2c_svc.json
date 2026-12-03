@@ -1,0 +1,73 @@
+{
+  "stage": "2c, SVC: the 約定 singer's own chorus converted to singer A's voice by SoulX-Singer-SVC (S1: her pitch moved down 7 semitones; S2: S1 with singer A's slower vibrato on held notes), against V8b (SoulX-Singer SVS from the score), all over the stage-2b MIDI-SAG backing as in stage 2c",
+  "out": "outputs/midisag_eval/stage2c_svc",
+  "sources": {
+    "V8b": "outputs/midisag_eval/stage2c_svc/sources/V8b.wav",
+    "S1": "outputs/midisag_eval/stage2c_svc/sources/S1.wav",
+    "S2": "outputs/midisag_eval/stage2c_svc/sources/S2.wav",
+    "R50": "outputs/midisag_eval/stage2c_svc/sources/R50.wav",
+    "R50v": "outputs/midisag_eval/stage2c_svc/sources/R50v.wav",
+    "R100": "outputs/midisag_eval/stage2c_svc/sources/R100.wav",
+    "R100v": "outputs/midisag_eval/stage2c_svc/sources/R100v.wav",
+    "RJ": "outputs/midisag_eval/stage2c_svc/sources/RJ.wav",
+    "RJv": "outputs/midisag_eval/stage2c_svc/sources/RJv.wav"
+  },
+  "source_notes": "build_svc.py makes S1_vocal.wav and S2_vocal.wav; V8b_vocal.wav is a copy of stage2c's. build_2c.py --only S1 mixes the three over the same backing with stage 2c's frozen master gain, so V8b.wav equals stage2c's V8b.wav.",
+  "svc": {
+    "repo": "third_party/SoulX-Singer-SVC",
+    "repo_revision": "81aeb3ae772c70093c3de74dc23c92d983801ae4",
+    "model": "third_party/SoulX-Singer-SVC/pretrained_models/SoulX-Singer/model-svc.pt",
+    "source_vocal": "third_party/yueding/source_vocal.wav",
+    "source_offset_s": -29.54,
+    "source_offset_note": "source_vocal.wav time = score time - 29.54 s (midi_sag/yueding_ab.py VOCAL_START); the chorus, score 78-129 s, is 48.46-99.46 s of it",
+    "n_steps": 32,
+    "cfg": 3.0,
+    "seed": 0,
+    "versions": {
+      "S1": {"vibrato": null},
+      "S2": {"vibrato": "a_style"},
+      "R50": {"vibrato": null, "rubato_removed": 0.5},
+      "R50v": {"vibrato": "a_style", "rubato_removed": 0.5},
+      "R100": {"vibrato": null, "rubato_removed": 1.0},
+      "R100v": {"vibrato": "a_style", "rubato_removed": 1.0},
+      "RJ": {"vibrato": null, "rubato_removed": 1.0, "lag": "singer_a"},
+      "RJv": {"vibrato": "a_style", "rubato_removed": 1.0, "lag": "singer_a"}
+    },
+    "versions_note": "S: her timing; R50, R100: half or all of her push and pull taken out (build_svc.py warp); RJ: R100 delayed by how much later singer A lands on the beat (lag step). v: singer A's vibrato on held notes."
+  },
+  "backing": "outputs/midisag_eval/stage2b/sources/backing_M43.wav",
+  "a_prompt": "outputs/midisag_eval/singer_a/prompt/prompt.wav",
+  "a_style": "outputs/midisag_eval/singer_a/style.json",
+  "chords": "midisag_eval/yueding_chorus_chords.json",
+  "anticipation": "midisag_eval/soulx_anticipation.json",
+  "split_score": 104.25,
+  "strengths": [
+    1.0
+  ],
+  "cover_noise_strengths": [
+    0.45
+  ],
+  "shift": 2.0,
+  "seeds": [
+    42,
+    43
+  ],
+  "caption": "A slow, heartfelt Mandarin R&B ballad. A soft, intimate male tenor sings with relaxed, slightly slurred diction and a light breathy tone, easing into gentle falsetto on the high notes. Warm acoustic piano and nylon-string guitar arpeggios, a lush string section, a smooth round bass and a laid-back R&B drum groove with crisp snare and soft hi-hats, polished early-2000s Taiwanese pop production.",
+  "reference_audio": "third_party/singer_a/geqian.wav",
+  "lyrics": "[Chorus]\n你我约定 难过的往事不许提\n也答应永远都不让对方担心\n要做快乐的自己 照顾自己\n就算某天一个人孤寂\n你我约定 一争吵很快要喊停\n也说好没有秘密彼此很透明\n我会好好地爱你 傻傻爱你\n不去计较公平不公平\n",
+  "vocal_language": "zh",
+  "bpm": 80,
+  "keyscale": "A major",
+  "timesignature": "4",
+  "transpose": -7,
+  "score_window": [
+    78.0,
+    129.0
+  ],
+  "singer_reference": "outputs/yueding_rnb/vocal.wav",
+  "a_vocals": "outputs/midisag_eval/singer_a/stems/*_vocal.wav",
+  "a_mixes": "third_party/singer_a/*.wav",
+  "singer_timing": "outputs/midisag_eval/stage2b/sources/soulx_target.json",
+  "split_syllable": 44,
+  "master_gain_db": -1.77
+}

@@ -1,0 +1,16 @@
+{
+  "song": "約定 (CCMusic), the 17-bar chorus",
+  "key": "E major",
+  "score_start": 78.0,
+  "score_end": 129.0,
+  "chords": [
+    [0.0, "B:maj"], [3.0, "E:maj"], [4.5, "B:maj/3"], [6.0, "C#:min7"], [9.0, "A:maj"], [10.5, "F#:min7"],
+    [12.0, "B:sus4"], [13.5, "B:maj"], [15.0, "G#:min7"], [16.5, "C#:min7"], [18.0, "G#:min7"], [19.5, "C#:min7"],
+    [21.0, "F#:min7"], [24.0, "B:7"],
+    [27.0, "E:maj"], [28.5, "B:maj/3"], [30.0, "C#:min7"], [33.0, "A:maj"], [34.5, "F#:min7"],
+    [36.0, "B:maj/3"], [37.5, "B:maj"], [39.0, "G#:min7"], [40.5, "C#:min7"], [42.0, "G#:min7"], [43.5, "C#:min7"],
+    [45.0, "A:maj"], [46.5, "B:7"], [48.0, "E:maj"]
+  ],
+  "times": "seconds from score_start; each chord lasts until the next, the last until score_end",
+  "source": "0-26.2 s: the hand estimate of midi_sag/yueding_ab.py (B:7 held to the bar line at 27 s). 27-51 s: BTC and the bass pitch class of every half bar (chorus_chords.py, outputs/midisag_eval/stage2b/chords_review.json). Where the second half repeats the first, labels follow the hand estimate's convention: at 31.5 s BTC says B over a B bass with C# on top, the same evidence as 7.5 s, which the hand estimate calls C#:min7 (C#m7 over a falling bass). The second half ends A, B7, E instead of F#m7, B7."
+}

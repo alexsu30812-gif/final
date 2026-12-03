@@ -1,6 +1,16 @@
 # DeepMIR 期末專題｜指定副歌條件下的完整歌曲生成
 
-這是 2026 年 11 月 24 日的研究構想與交接快照。換電腦後先讀本頁，再看[四週團隊計畫](DeepMIR_Final_Project_四週團隊計畫.md)的分工與交付日期。本快照收錄提案、設計與待驗證假說，目前還沒有生成程式、模型權重、歌曲素材或實驗結果。
+11 月 28 日的中文試作採用 SongComposer 續寫主歌、SoulX-Singer 重唱固定副歌，再用 MIDI-SAG 生成華語 R&B 伴奏。另有〈約定〉同一段真人演唱搭配原伴奏與生成伴奏的試聽。[〈小手拉大手〉完整歌曲](outputs/xiaoshou_mandarin_rnb/song_midi_sag.mp3) · [〈約定〉原伴奏版](outputs/yueding_rnb/A_original.mp3) · [〈約定〉MIDI-SAG 版](outputs/yueding_rnb/B_midi_sag_rnb.mp3) · [試作流程與重現指令](midi_sag/README.md)
+
+11 月 29 日完成 ACE-Step Repaint 的 Gate 1 短版：在〈約定〉的真人副歌前後各生成四小節，副歌與原錄音逐樣本相同，一首約 16 秒。[結果與重做方式](ace_step/README.md)
+
+11 月 29 日備齊了分析副歌 B 的工具（拍點、人聲分離、旋律與歌詞、和弦），也備齊了詞轉曲的備案和評估模型，並用〈約定〉有樂譜的段落驗證準確度。[工具、驗證結果與執行方式](analysis/README.md)
+
+11 月 29 日開始評估 MIDI-SAG 在流程中的效果：同一段副歌分別配原伴奏和 MIDI-SAG 伴奏，再用 ACE-Step cover 重唱。第一階段發現 cover 必須從加了雜訊的來源開始生成才會唱歌，這時成品會保留來源的編曲和歌聲。第二階段把歌手 A 定為周杰倫的抒情 R&B，2a 比較四種男聲做法，量測上以 SoulX-Singer 用他的聲音提示重唱最像他。2b 用完整副歌比較三種伴奏：MIDI-SAG 的編曲和原伴奏一樣接近周杰倫，比簡單伴奏接近，也不影響旋律和歌詞。cover 會把三種伴奏拉近，差異少了 35–60%，但專心聽伴奏時仍聽得出來；cover 會抹掉多少 MIDI-SAG 的編曲，列為待研究的問題。2c 讓 SoulX-Singer 照樂譜、用量到的周杰倫顫音和滑音重唱，唱法比照抄原唱的版本更接近他。第三階段用 ACE-Step repaint 在副歌前後補上主歌和尾奏：cover 過的 MIDI-SAG 副歌仍明顯保留 MIDI-SAG 的編曲。接縫原本很不順，把補寫範圍移到副歌人聲的空檔、加長交叉淡化後，主歌接副歌變順，尾奏的歌詞也都唱得出來；但 MIDI-SAG 的伴奏會在生成視窗結尾自己收掉，副歌接尾奏在 MIDI-SAG 的組仍有落差。[實驗設計與結果](midisag_eval/README.md)
+
+11 月 29 日的〈小手拉大手〉v2 換用音域相符的參考人聲，修正人聲時間並重新混音。v3 讓 SoulX-Singer 改依音高曲線演唱：副歌照原唱的唱法，主歌的顫音和滑音依原唱量測值產生。[v3 完整歌曲](outputs/xiaoshou_mandarin_rnb_v3/song_mix.mp3) · [v2 完整歌曲](outputs/xiaoshou_mandarin_rnb_v2/song_mix.mp3) · [改了什麼、量到什麼](midi_sag/README.md)
+
+這是 2026 年 11 月 24 日的研究構想與交接快照。換電腦後先讀本頁，再看[四週團隊計畫](DeepMIR_Final_Project_四週團隊計畫.md)的分工與交付日期。11 月 27 日新增從指定副歌建立全曲人聲及伴奏的固定曲式 baseline。權重、音檔與生成結果都放在本機。[MIDI-SAG 執行方式](midi_sag/README.md)
 
 ## 題目與假說
 
@@ -51,7 +61,7 @@
 - [完整研究提案](Chorus_Conditioned_Song_Generation_Proposal_zhTW.md)：原始構想、設計與完整評估框架。
 - [目標](目標)：保留最初定義，方便追蹤和 12 月版本的差異。
 - [baseline 試跑報告](baseline_tryout_report_fixed.pptx)：11/27 的 ACE-Step repaint 首次端到端試跑。
-- [MIDI-SAG 應用與試跑步驟](midi_sag/README.md)：可接到 baseline Route 2 的地方、已知風險與 GPU 機試跑清單（尚未實跑）。
+- [從副歌 B 生成整首歌](midi_sag/README.md) 收錄 Windows 執行指令、SoulX-Singer 全曲人聲與 MIDI-SAG 編曲入口，以及 Route 2 原始試跑筆記。
 - [11/27 會議示範程式](meeting_1127/README.md)：和弦選位示範、POP909 代理測試與結果；會議提案與文獻核查 PDF 在 [docs/](docs/)。
 - [Final Project Pitch v3](Final_Project_Pitch_v3.pdf)：原始簡報快照，「沒有既有方法」的敘述需更新。MuLaCover 已展示以副歌的旋律與和弦為條件生成前後段落，案例先給定副歌位置和目標歌詞。你們主要驗證自動選曲式與接點效果。[MuLaCover 論文](https://arxiv.org/html/2610.26684#A2)
 - [ACE-Step 安裝](https://github.com/ace-step/ACE-Step-1.5/blob/main/docs/en/INSTALL.md) · [Repaint 介面](https://github.com/ace-step/ACE-Step-1.5/blob/main/docs/en/INFERENCE.md#3-repaint) · [YuE2](https://github.com/multimodal-art-projection/YuE) · [SoulX-Singer](https://github.com/Soul-AILab/SoulX-Singer)

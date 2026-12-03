@@ -1,0 +1,43 @@
+{
+  "singer": "A_jaychou_ballad_rnb",
+  "who": "Jay Chou (周杰倫), ballad R&B period (2001-2005)",
+  "recordings": {
+    "files": "third_party/singer_a/*.wav (official 30 s iTunes previews, local only, not shared; sources.json lists album, date and store page)",
+    "songs": ["七里香", "擱淺", "開不了口", "黑色毛衣", "晴天", "一路向北"],
+    "how": "midisag_eval/fetch_singer_a.py"
+  },
+  "range": {
+    "lead_vocal_p5_p50_p95": ["F3", "B3", "F4"],
+    "per_song_p5_p50_p95_midi": {"七里香": [52.5, 58.3, 65.1], "擱淺": [54.8, 61.8, 67.2], "開不了口": [52.5, 58.8, 64.2],
+                                  "黑色毛衣": [57.4, 61.7, 64.7], "晴天": [51.8, 55.6, 62.1], "一路向北": [52.2, 55.6, 60.4]},
+    "how": "RoFormer karaoke + dereverb, RMVPE, voiced frames of all six previews (profile_a.py, outputs/midisag_eval/singer_a/profile_measure.json)"
+  },
+  "tempo_bpm": {
+    "beat_this": {"七里香": 71.4, "擱淺": 61.2, "開不了口": 69.8, "黑色毛衣": 60.0, "晴天": 68.2, "一路向北": 66.7},
+    "note": "黑色毛衣 measured 120 (double time). The CSL-L2M data in third_party/MIDI-SAG/lyrics2melody_new lists 七里香 71 Eb, 擱淺 61 F, 開不了口 70 E, 黑色毛衣 59 C, 晴天 68.5 G: slow ballads, 60-72 BPM."
+  },
+  "vocal": "Soft, intimate male tenor; relaxed, slightly slurred diction (ASR often fails on it); light, breathy tone; gentle falsetto on high notes.",
+  "phrasing": {
+    "vibrato_hz": 4.86,
+    "vibrato_cents": 25.4,
+    "glide_ms": 39.8,
+    "expressive_f0": {"VIBRATO_SEMITONES": 0.36, "VIBRATO_HZ": 4.921, "GLIDE_S": 0.0356},
+    "how": "style_a.py on the six previews (72 notes of 0.4 s or more, 134 glides); the 約定 singer measures 6.47 Hz, 24.8 cents, 27.1 ms. expressive_f0 holds soulx_melody parameters whose drawn curves measure the same."
+  },
+  "arrangement": "Acoustic piano and nylon-string guitar arpeggios, lush legato strings, smooth round bass, laid-back R&B drum groove with crisp snare and soft hi-hats; warm, polished early-2000s Taiwanese pop production.",
+  "ace_caption": "A slow, heartfelt Mandarin R&B ballad. A soft, intimate male tenor sings with relaxed, slightly slurred diction and a light breathy tone, easing into gentle falsetto on the high notes. Warm acoustic piano and nylon-string guitar arpeggios, a lush string section, a smooth round bass and a laid-back R&B drum groove with crisp snare and soft hi-hats, polished early-2000s Taiwanese pop production.",
+  "midi_sag_prompt": "Instrumental Mandarin R&B ballad accompaniment in early-2000s Taiwanese pop style. Soft acoustic piano arpeggios, nylon-string guitar, lush legato strings, smooth round bass, laid-back R&B drum groove with crisp snare and soft hi-hats, warm polished studio production.",
+  "caption_note": "Written by hand. ACE-Step's 5 Hz LM, asked to caption the previews (caption_a.py), named pop-punk, blues-rock, Greek Laiko and brass fanfare with female or no vocals; its BPMs (71, 60, 68, 120, 68, 67) agree with Beat This!.",
+  "ace_reference_audio": "third_party/singer_a/geqian.wav (擱淺)",
+  "soulx_prompt": {
+    "file": "outputs/midisag_eval/singer_a/prompt/prompt.wav",
+    "from": "一路向北 preview, 12.32-23.78 s of the separated vocal",
+    "why": "Of the 5-13 s phrases, one of two where Paraformer and Whisper large-v2 transcribe the same lyrics (pick_prompt_a.py)"
+  },
+  "for_b_yueding": {
+    "transpose": -7,
+    "key": "A major (from E major)",
+    "why": "Puts the chorus's duration-weighted median F#4 on A's median B3; the chorus then spans C#3-F#4."
+  },
+  "lyrics_style": "Not used in stage 2. For verses: romantic, nostalgic everyday imagery in short rhymed lines."
+}
