@@ -1,0 +1,27 @@
+{
+  "undeclared": [
+    {
+      "site": "prototype/seam_scorer.py:129-158; implement-stage/ASSUMPTIONS.md:A-007",
+      "decision": "Per-kind AUROC pools all retained matching strata, allowing cross-anchor comparisons. Matched-pair accuracy instead averages all positive-negative pairs within each matching group, then averages groups within each anchor, then anchors equally. Unmatched groups are omitted.",
+      "why_it_matters": "These aggregation weights determine reported performance and valid-based epoch selection, but A-007 specifies only matching keys and ties. Tiny examples confirm two perfectly ordered anchors can produce AUROC 0.75 and matched accuracy 1.0; one winning pair in one anchor and nine losing pairs in another produce matched accuracy 0.5, rather than the pair-weighted 0.1.",
+      "class": "semantic"
+    },
+    {
+      "site": "prototype/seam_scorer.py:163-180; implement-stage/ASSUMPTIONS.md:A-010,A-015",
+      "decision": "Normalization weights every cached frame equally across both sides and every low-feature row equally, including every production variant; it does not balance content groups.",
+      "why_it_matters": "A-015 declares content-balanced BCE, but augmentation count and clip duration still change normalization and therefore training inputs. A tiny example with content values 0 and 10 gives frame mean 5; adding an identical production view of the second content changes the mean to 6.6667. This weighting choice is not declared by the train-only scaler statement.",
+      "class": "semantic"
+    }
+  ],
+  "stale_rows": [
+    {
+      "id": "A-011",
+      "site": "implement-stage/ASSUMPTIONS.md:A-011",
+      "declared": "Only small synthetic smoke runs are executed.",
+      "actual": "A-014 and prototype/mert_smoke.py additionally provide an offline real-audio MERT extraction smoke.",
+      "resolution": "Update A-011 to include the explicitly bounded real-audio extraction smoke."
+    }
+  ],
+  "semantic_undeclared": 2,
+  "verdict": "gaps"
+}

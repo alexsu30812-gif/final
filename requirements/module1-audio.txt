@@ -1,0 +1,8 @@
+-r module1-core.txt
+
+# Optional: only for extracting new audio/MERT features or rebuilding WAV packs.
+# Install the target machine's PyTorch build separately first.
+librosa==0.11.0
+scipy==1.17.1
+soundfile==0.14.0
+transformers==5.20.1

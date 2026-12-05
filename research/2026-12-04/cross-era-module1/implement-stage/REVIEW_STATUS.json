@@ -1,0 +1,16 @@
+{
+  "route": {"backend": "codex", "source": "host-default", "model": "gpt-6-astra", "effort": "xhigh", "transport": "native"},
+  "reviewer_session": "/root/module1_assumption_review",
+  "requested_reviewer_model": "gpt-6-astra",
+  "reported_reviewer_model": null,
+  "executor_exact_model": null,
+  "family_evidence": "Both system contexts declare GPT-6/Codex family; exact runtime model IDs are not exposed.",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "review_completed": true,
+  "review_scope_complete": true,
+  "scope": "Accounting for undeclared implementation assumptions only; not correctness, novelty, performance, human validity or PDF visual review.",
+  "rounds": 2,
+  "round1": {"verdict": "gaps", "semantic_undeclared": 2, "stale_rows": 1},
+  "round2": {"verdict": "clean", "semantic_undeclared": 0, "stale_rows": 0}
+}

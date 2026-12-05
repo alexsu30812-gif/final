@@ -1,0 +1,146 @@
+[
+  {
+    "pair_id": "pair_001",
+    "anchor_id": "A_202712fc8ed3_at_293888",
+    "view": "clean",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_202712fc8ed3_native_same_clip_gap_clean",
+    "B_id": "A_202712fc8ed3_natural_clean",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_002",
+    "anchor_id": "A_202712fc8ed3_at_293888",
+    "view": "clean",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_202712fc8ed3_native_half_beat_offset_clean",
+    "B_id": "A_202712fc8ed3_natural_clean",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_003",
+    "anchor_id": "A_202712fc8ed3_at_293888",
+    "view": "right_bandlimit",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_202712fc8ed3_natural_right_bandlimit",
+    "B_id": "A_202712fc8ed3_native_same_clip_gap_right_bandlimit",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_004",
+    "anchor_id": "A_202712fc8ed3_at_293888",
+    "view": "right_bandlimit",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_202712fc8ed3_native_half_beat_offset_right_bandlimit",
+    "B_id": "A_202712fc8ed3_natural_right_bandlimit",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_005",
+    "anchor_id": "A_39c67e6be8a5_at_290304",
+    "view": "clean",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_39c67e6be8a5_native_same_clip_gap_clean",
+    "B_id": "A_39c67e6be8a5_natural_clean",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_006",
+    "anchor_id": "A_39c67e6be8a5_at_290304",
+    "view": "clean",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_39c67e6be8a5_natural_clean",
+    "B_id": "A_39c67e6be8a5_native_half_beat_offset_clean",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_007",
+    "anchor_id": "A_39c67e6be8a5_at_290304",
+    "view": "right_bandlimit",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_39c67e6be8a5_natural_right_bandlimit",
+    "B_id": "A_39c67e6be8a5_native_same_clip_gap_right_bandlimit",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_008",
+    "anchor_id": "A_39c67e6be8a5_at_290304",
+    "view": "right_bandlimit",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_39c67e6be8a5_native_half_beat_offset_right_bandlimit",
+    "B_id": "A_39c67e6be8a5_natural_right_bandlimit",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_009",
+    "anchor_id": "A_75873407bb36_at_290048",
+    "view": "clean",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_75873407bb36_natural_clean",
+    "B_id": "A_75873407bb36_native_same_clip_gap_clean",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_010",
+    "anchor_id": "A_75873407bb36_at_290048",
+    "view": "clean",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_75873407bb36_native_half_beat_offset_clean",
+    "B_id": "A_75873407bb36_natural_clean",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_011",
+    "anchor_id": "A_75873407bb36_at_290048",
+    "view": "right_bandlimit",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_75873407bb36_natural_right_bandlimit",
+    "B_id": "A_75873407bb36_native_same_clip_gap_right_bandlimit",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_012",
+    "anchor_id": "A_75873407bb36_at_290048",
+    "view": "right_bandlimit",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_75873407bb36_natural_right_bandlimit",
+    "B_id": "A_75873407bb36_native_half_beat_offset_right_bandlimit",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_013",
+    "anchor_id": "A_afdeb040848c_at_291328",
+    "view": "clean",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_afdeb040848c_natural_clean",
+    "B_id": "A_afdeb040848c_native_same_clip_gap_clean",
+    "weak_positive_position": "A"
+  },
+  {
+    "pair_id": "pair_014",
+    "anchor_id": "A_afdeb040848c_at_291328",
+    "view": "clean",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_afdeb040848c_native_half_beat_offset_clean",
+    "B_id": "A_afdeb040848c_natural_clean",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_015",
+    "anchor_id": "A_afdeb040848c_at_291328",
+    "view": "right_bandlimit",
+    "negative_kind": "native_same_clip_gap",
+    "A_id": "A_afdeb040848c_native_same_clip_gap_right_bandlimit",
+    "B_id": "A_afdeb040848c_natural_right_bandlimit",
+    "weak_positive_position": "B"
+  },
+  {
+    "pair_id": "pair_016",
+    "anchor_id": "A_afdeb040848c_at_291328",
+    "view": "right_bandlimit",
+    "negative_kind": "native_half_beat_offset",
+    "A_id": "A_afdeb040848c_natural_right_bandlimit",
+    "B_id": "A_afdeb040848c_native_half_beat_offset_right_bandlimit",
+    "weak_positive_position": "A"
+  }
+]

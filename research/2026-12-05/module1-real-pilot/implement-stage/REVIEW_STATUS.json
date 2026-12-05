@@ -1,0 +1,15 @@
+{
+  "route": {"backend": "codex", "source": "host-default", "requested_model": "gpt-6-astra", "requested_effort": "xhigh", "transport": "native"},
+  "session": "/root/module1_real_pilot_review",
+  "reported_reviewer_model": null,
+  "executor_exact_model": null,
+  "review_independence": "same-family",
+  "identity_evidence": "System contexts declare GPT-6/Codex family; exact runtime model IDs unavailable.",
+  "acceptance_status": "provisional",
+  "review_completed": true,
+  "review_scope_complete": true,
+  "rounds": 2,
+  "round1": {"semantic_undeclared": 0, "stale_rows": 2, "defects": 0, "verdict": "gaps"},
+  "round2": {"semantic_undeclared": 0, "stale_rows": 0, "defects": 0, "verdict": "clean"},
+  "limits": "Bounded file/data/metric/audio consistency review; does not establish naturalness, generalization, novelty or publication readiness. MERT hook receipt read, not independently rerun."
+}

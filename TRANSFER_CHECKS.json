@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "Clean staged checkout on the current Mac CPU; not a Windows/CUDA hardware test.",
+  "no_raw_dataset_or_mert_weights_in_clean_checkout": true,
+  "cached_rows_scored": 108,
+  "saved_test_rows_reproduced": 24,
+  "score_max_abs_difference": 0.0,
+  "fresh_process_seed7_epoch1_checkpoint_equal_to_original_best_epoch1": true,
+  "group_shuffle_rng": "dedicated Python random.Random(seed)",
+  "human_ratings": {
+    "completed_pairs": 16,
+    "decisive": 15,
+    "tie": 1,
+    "raw_csv_preserved": true
+  },
+  "credential_pattern_scan_hits": 0,
+  "machine_path_scan_hits": 0,
+  "cuda_hardware_tested": false
+}

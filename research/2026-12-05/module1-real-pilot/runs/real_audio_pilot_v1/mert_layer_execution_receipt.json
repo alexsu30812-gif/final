@@ -1,0 +1,61 @@
+{
+  "transformers_version": "5.20.1",
+  "torch_version": "2.11.0",
+  "model_class": "MERTModel",
+  "encoder_class": "HubertEncoder",
+  "encoder_layer_count": 12,
+  "total_parameters": 94371712,
+  "loading_missing_keys_count": 0,
+  "loading_unexpected_keys_count": 0,
+  "loading_mismatched_keys_count": 0,
+  "loading_error_messages_count": 0,
+  "layer_execution_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "all_layers_executed_once": true,
+  "input_audio_seconds": 1.0,
+  "threads": 2,
+  "last_hidden_state_shape": [
+    1,
+    74,
+    768
+  ],
+  "hidden_states_is_none": true,
+  "encoder_input_shape": [
+    1,
+    74,
+    768
+  ],
+  "encoder_output_shape": [
+    1,
+    74,
+    768
+  ],
+  "returned_vs_encoder_max_abs_difference": 0.0,
+  "returned_vs_encoder_exact_equal": true,
+  "encoder_input_output_relative_l2_change": 1.1328270435333252,
+  "forward_seconds": 0.5085963330348022,
+  "total_seconds": 3.6935129579505883,
+  "offline": true,
+  "source_audio": "dataset_A official TRAIN A_005851d35e74 first1s",
+  "interpretation": "Layer hook execution and exact encoder-output equality distinguish missing hidden_states capture from skipped encoder layers.",
+  "final_layer_output_shape": [
+    1,
+    74,
+    768
+  ],
+  "returned_vs_final_layer_exact_equal": true,
+  "returned_vs_final_layer_max_abs_difference": 0.0,
+  "final_layer_probe_forward_seconds": 0.5563652080018073
+}

@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "run_kind": "real_audio_pilot",
+  "split_policy": "clip_only_pilot",
+  "official_validation_test_used": false,
+  "artist_disjoint_verified": false,
+  "started_at": "2026-12-05T03:51:05",
+  "accepted_clips": 18,
+  "rejected_clips": 0,
+  "last_clip": "A_afdeb040848c",
+  "elapsed_seconds": 32.084680416970514,
+  "examples_expected": 108,
+  "extracted_examples": 108,
+  "mert_forward_calls": 126,
+  "current_model": "mean_mlp_no_low"
+}

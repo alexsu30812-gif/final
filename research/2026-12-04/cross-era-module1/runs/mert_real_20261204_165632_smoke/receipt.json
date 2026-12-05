@@ -1,0 +1,26 @@
+{
+  "run_kind": "offline_real_audio_extraction_smoke",
+  "audio": "external_data/dataset_A/audio/A_005851d35e74.wav",
+  "model": "external_models/MERT-v1-95M",
+  "device": "cpu",
+  "seam_seconds": 15.0,
+  "context_per_side_seconds": 1.0,
+  "shapes": {
+    "left": [
+      74,
+      768
+    ],
+    "right": [
+      74,
+      768
+    ]
+  },
+  "intermediate_hidden_states_available": [
+    false,
+    false
+  ],
+  "torch": "2.11.0",
+  "load_seconds": 0.7312672499683686,
+  "forward_seconds": 0.5689961250172928,
+  "warning": "Manually chosen interior seam; no boundary annotation, no artists, no listening or model-quality evidence. Frames only, not a complete low-feature cache."
+}

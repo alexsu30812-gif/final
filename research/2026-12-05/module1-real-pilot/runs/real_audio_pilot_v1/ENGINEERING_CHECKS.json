@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "evidence": "engineering_and_pilot_only",
+  "source_range": "dataset_A official TRAIN only",
+  "selected_clips": 18,
+  "examples": 108,
+  "pilot_split_clips": [
+    10,
+    4,
+    4
+  ],
+  "artist_disjoint_verified": false,
+  "commands_exit_0": [
+    "check_pipeline.py before and after policy extension",
+    "check_audio_features.py",
+    "run_real_pilot.py",
+    "build_audit_pack.py"
+  ],
+  "additional_checks": [
+    "relative_deliverable_links",
+    "24 audio formats/durations",
+    "blank16pair ratings",
+    "MERT 12-layer execution receipt",
+    "reviewer score/scaler/bestepoch consistency checks"
+  ],
+  "human_ratings_collected": 0,
+  "warning": "Does not establish human naturalness, formal generalization or attention superiority."
+}

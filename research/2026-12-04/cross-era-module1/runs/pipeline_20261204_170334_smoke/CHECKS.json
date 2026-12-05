@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "stage": "all",
+  "evidence": "synthetic_smoke",
+  "fixture_seed": 73,
+  "train_seed": 7,
+  "checks": [
+    "schema",
+    "artist_leakage_rejection",
+    "ranking_direction_and_ties",
+    "padding_invariance",
+    "finite_gradients",
+    "train_only_scaler",
+    "checkpoint_inference_roundtrip",
+    "unlabeled_inference_roundtrip"
+  ],
+  "warning": "No music-effectiveness evidence; random frame arrays, no human listeners."
+}

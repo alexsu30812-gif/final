@@ -1,0 +1,206 @@
+{
+  "mert_cosine": {
+    "auc_pooled_diagnostic": 0.4609375,
+    "matched_pair_accuracy": 0.5,
+    "matched_anchors": 4,
+    "by_negative_kind": {
+      "native_half_beat_offset": {
+        "auc_matched_positives": 0.484375,
+        "matched_pair_accuracy": 0.5,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      },
+      "native_same_clip_gap": {
+        "auc_matched_positives": 0.4375,
+        "matched_pair_accuracy": 0.5,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      }
+    },
+    "production_view_score_range_mean": 0.0015840839423626833,
+    "by_production_view": {
+      "clean": {
+        "auc_pooled_diagnostic": 0.46875,
+        "matched_pair_accuracy": 0.5,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.5,
+            "matched_pair_accuracy": 0.5,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.4375,
+            "matched_pair_accuracy": 0.5,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          }
+        },
+        "production_view_score_range_mean": null
+      },
+      "right_bandlimit": {
+        "auc_pooled_diagnostic": 0.46875,
+        "matched_pair_accuracy": 0.5,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.5,
+            "matched_pair_accuracy": 0.5,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.4375,
+            "matched_pair_accuracy": 0.5,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          }
+        },
+        "production_view_score_range_mean": null
+      }
+    }
+  },
+  "low_only_logistic": {
+    "auc_pooled_diagnostic": 0.75,
+    "matched_pair_accuracy": 0.875,
+    "matched_anchors": 4,
+    "by_negative_kind": {
+      "native_half_beat_offset": {
+        "auc_matched_positives": 0.84375,
+        "matched_pair_accuracy": 0.875,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      },
+      "native_same_clip_gap": {
+        "auc_matched_positives": 0.65625,
+        "matched_pair_accuracy": 0.875,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      }
+    },
+    "production_view_score_range_mean": 0.03393641931486872,
+    "by_production_view": {
+      "clean": {
+        "auc_pooled_diagnostic": 0.71875,
+        "matched_pair_accuracy": 0.75,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.8125,
+            "matched_pair_accuracy": 0.75,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.625,
+            "matched_pair_accuracy": 0.75,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          }
+        },
+        "production_view_score_range_mean": null
+      },
+      "right_bandlimit": {
+        "auc_pooled_diagnostic": 0.78125,
+        "matched_pair_accuracy": 1.0,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.875,
+            "matched_pair_accuracy": 1.0,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.6875,
+            "matched_pair_accuracy": 1.0,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          }
+        },
+        "production_view_score_range_mean": null
+      }
+    }
+  },
+  "artifact_only_logistic": {
+    "auc_pooled_diagnostic": 0.7109375,
+    "matched_pair_accuracy": 0.875,
+    "matched_anchors": 4,
+    "by_negative_kind": {
+      "native_half_beat_offset": {
+        "auc_matched_positives": 0.796875,
+        "matched_pair_accuracy": 1.0,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      },
+      "native_same_clip_gap": {
+        "auc_matched_positives": 0.625,
+        "matched_pair_accuracy": 0.75,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      }
+    },
+    "production_view_score_range_mean": 0.004031497844639187,
+    "by_production_view": {
+      "clean": {
+        "auc_pooled_diagnostic": 0.75,
+        "matched_pair_accuracy": 0.875,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.8125,
+            "matched_pair_accuracy": 1.0,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.6875,
+            "matched_pair_accuracy": 0.75,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          }
+        },
+        "production_view_score_range_mean": null
+      },
+      "right_bandlimit": {
+        "auc_pooled_diagnostic": 0.71875,
+        "matched_pair_accuracy": 0.875,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.8125,
+            "matched_pair_accuracy": 1.0,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.625,
+            "matched_pair_accuracy": 0.75,
+            "matched_anchors": 4,
+            "n_negative": 4,
+            "n_positive": 4
+          }
+        },
+        "production_view_score_range_mean": null
+      }
+    }
+  }
+}

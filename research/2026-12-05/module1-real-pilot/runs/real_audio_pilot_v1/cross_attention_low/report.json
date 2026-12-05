@@ -1,0 +1,311 @@
+{
+  "run_kind": "real_audio_pilot",
+  "data_audit": {
+    "examples": 108,
+    "feature_dim": 768,
+    "feature_recipe": "mert95m_last_24k_nominal75hz_4s_separate_fade25_low6_guard8_v1",
+    "split_policy": "clip_only_pilot",
+    "split_claim": "clip_disjoint_only",
+    "artist_identity_status": "unknown",
+    "evidence": [
+      "real_audio_pilot"
+    ],
+    "counts": [
+      {
+        "split": "test",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 4
+      },
+      {
+        "split": "test",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 4
+      },
+      {
+        "split": "test",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 4
+      },
+      {
+        "split": "test",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 4
+      },
+      {
+        "split": "test",
+        "kind": "natural",
+        "view": "clean",
+        "n": 4
+      },
+      {
+        "split": "test",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 4
+      },
+      {
+        "split": "train",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 10
+      },
+      {
+        "split": "train",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 10
+      },
+      {
+        "split": "train",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 10
+      },
+      {
+        "split": "train",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 10
+      },
+      {
+        "split": "train",
+        "kind": "natural",
+        "view": "clean",
+        "n": 10
+      },
+      {
+        "split": "train",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 10
+      },
+      {
+        "split": "valid",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 4
+      },
+      {
+        "split": "valid",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 4
+      },
+      {
+        "split": "valid",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 4
+      },
+      {
+        "split": "valid",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 4
+      },
+      {
+        "split": "valid",
+        "kind": "natural",
+        "view": "clean",
+        "n": 4
+      },
+      {
+        "split": "valid",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 4
+      }
+    ]
+  },
+  "config": {
+    "feature_dim": 768,
+    "architecture": "cross_attention",
+    "width": 64,
+    "use_low": true
+  },
+  "parameters": 133185,
+  "best_epoch": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6787078380584717,
+      "valid": {
+        "auc_pooled_diagnostic": 0.4140625,
+        "matched_pair_accuracy": 0.375,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.578125,
+            "matched_pair_accuracy": 0.5,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.25,
+            "matched_pair_accuracy": 0.25,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          }
+        },
+        "production_view_score_range_mean": 0.0009933797021706898
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6980512589216232,
+      "valid": {
+        "auc_pooled_diagnostic": 0.4375,
+        "matched_pair_accuracy": 0.4375,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.625,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.25,
+            "matched_pair_accuracy": 0.25,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          }
+        },
+        "production_view_score_range_mean": 0.002700244386990865
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6224728673696518,
+      "valid": {
+        "auc_pooled_diagnostic": 0.4375,
+        "matched_pair_accuracy": 0.4375,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.59375,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.28125,
+            "matched_pair_accuracy": 0.25,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          }
+        },
+        "production_view_score_range_mean": 0.002248550454775492
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6584034040570259,
+      "valid": {
+        "auc_pooled_diagnostic": 0.4296875,
+        "matched_pair_accuracy": 0.3125,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.59375,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.265625,
+            "matched_pair_accuracy": 0.0,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          }
+        },
+        "production_view_score_range_mean": 0.0017381347715854645
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6037478521466255,
+      "valid": {
+        "auc_pooled_diagnostic": 0.4453125,
+        "matched_pair_accuracy": 0.3125,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.59375,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.296875,
+            "matched_pair_accuracy": 0.0,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          }
+        },
+        "production_view_score_range_mean": 0.002202024062474569
+      }
+    }
+  ],
+  "test": {
+    "auc_pooled_diagnostic": 0.6328125,
+    "matched_pair_accuracy": 0.6875,
+    "matched_anchors": 4,
+    "by_negative_kind": {
+      "native_half_beat_offset": {
+        "auc_matched_positives": 0.671875,
+        "matched_pair_accuracy": 0.75,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      },
+      "native_same_clip_gap": {
+        "auc_matched_positives": 0.59375,
+        "matched_pair_accuracy": 0.625,
+        "matched_anchors": 4,
+        "n_negative": 8,
+        "n_positive": 8
+      }
+    },
+    "production_view_score_range_mean": 0.0037386765082677207,
+    "by_boundary_type": {
+      "interior": {
+        "auc_pooled_diagnostic": 0.6328125,
+        "matched_pair_accuracy": 0.6875,
+        "matched_anchors": 4,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.671875,
+            "matched_pair_accuracy": 0.75,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.59375,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 4,
+            "n_negative": 8,
+            "n_positive": 8
+          }
+        },
+        "production_view_score_range_mean": 0.0037386765082677207
+      }
+    }
+  },
+  "warning": "Weak labels are not human naturalness. Synthetic smoke metrics are not research results."
+}

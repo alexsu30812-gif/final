@@ -16,3 +16,26 @@ __pycache__/
 *.flac
 *.zip
 /third_party/
+/research/2026-12-04/revision/examples/
+/research/2026-12-04/pairs-landscape/data/
+
+# Per-machine research tooling and reproducible scratch outputs
+/.agents/
+/.aris/
+/AGENTS.md
+/MANIFEST.md
+**/runs/f0_smoke/
+**/runs/pipeline_20261204_165350_smoke/
+**/runs/pipeline_20261204_165630_smoke/
+**/runs/pipeline_20261205_034619_smoke/
+**/runs/pipeline_20261205_035028_smoke/
+**/runs/pipeline_20261205_232638_smoke/
+**/runs/pipeline_*_smoke/
+!/research/2026-12-04/cross-era-module1/runs/pipeline_20261204_170334_smoke/
+/research/2026-12-04/cross-era-module1/runs/pipeline_20261204_170334_smoke/*
+!/research/2026-12-04/cross-era-module1/runs/pipeline_20261204_170334_smoke/CHECKS.json
+**/runs/mert_real_*_smoke/*.npz
+**/*_20261205_040155.md
+
+# Deliberately shared, short listening stimuli for the current pilot
+!/research/2026-12-05/module1-real-pilot/runs/real_audio_pilot_v1/listening_audit/*.wav

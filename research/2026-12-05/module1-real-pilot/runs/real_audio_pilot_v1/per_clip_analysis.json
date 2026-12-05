@@ -1,0 +1,72 @@
+{
+  "mert_cosine": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 0.5,
+      "A_75873407bb36": 0.5,
+      "A_39c67e6be8a5": 0.5,
+      "A_afdeb040848c": 0.5
+    },
+    "production_rank_flips": 0,
+    "compared_content_pairs": 8
+  },
+  "low_only_logistic": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 1.0,
+      "A_75873407bb36": 0.75,
+      "A_39c67e6be8a5": 1.0,
+      "A_afdeb040848c": 0.75
+    },
+    "production_rank_flips": 2,
+    "compared_content_pairs": 8
+  },
+  "artifact_only_logistic": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 1.0,
+      "A_75873407bb36": 1.0,
+      "A_39c67e6be8a5": 1.0,
+      "A_afdeb040848c": 0.5
+    },
+    "production_rank_flips": 0,
+    "compared_content_pairs": 8
+  },
+  "mean_mlp_low": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 0.5,
+      "A_75873407bb36": 1.0,
+      "A_39c67e6be8a5": 1.0,
+      "A_afdeb040848c": 0.75
+    },
+    "production_rank_flips": 1,
+    "compared_content_pairs": 8
+  },
+  "mean_mlp_capacity_low": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 1.0,
+      "A_75873407bb36": 0.5,
+      "A_39c67e6be8a5": 0.5,
+      "A_afdeb040848c": 1.0
+    },
+    "production_rank_flips": 0,
+    "compared_content_pairs": 8
+  },
+  "cross_attention_low": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 1.0,
+      "A_75873407bb36": 0.0,
+      "A_39c67e6be8a5": 1.0,
+      "A_afdeb040848c": 0.75
+    },
+    "production_rank_flips": 1,
+    "compared_content_pairs": 8
+  },
+  "mean_mlp_no_low": {
+    "per_clip_accuracy": {
+      "A_202712fc8ed3": 0.0,
+      "A_75873407bb36": 0.0,
+      "A_39c67e6be8a5": 0.5,
+      "A_afdeb040848c": 1.0
+    },
+    "production_rank_flips": 0,
+    "compared_content_pairs": 8
+  }
+}

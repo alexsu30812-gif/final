@@ -1,0 +1,28 @@
+{
+  "undeclared": [],
+  "stale_rows": [
+    {
+      "site": "research/2026-12-05/module1-real-pilot/implement-stage/ASSUMPTIONS.md:7",
+      "row": "P-001",
+      "evidence": "Says split before seam generation. run_real_pilot.py:156–176 prepares all six cases and applies feature-validity gates before assigning 10/4/4 splits. P-016 correctly documents the implemented order.",
+      "fix": "Update P-001 to agree with P-016; this is documentation inconsistency, not demonstrated split leakage."
+    },
+    {
+      "site": "research/2026-12-05/module1-real-pilot/implement-stage/BUILD_NOTE.md:5",
+      "row": "P0–P4 and Run record",
+      "evidence": "All statuses remain pending and line 13 says not executed, while real_audio_pilot_v1 has completed summary and four model reports.",
+      "fix": "Record completed checks and run receipts; preserve any genuinely outstanding review status."
+    }
+  ],
+  "defects": [],
+  "semantic_undeclared": 0,
+  "verdict": "gaps",
+  "scope_limits": [
+    "Read all five specified implementation files, current pilot specification/ledger/build note, inherited assumption ledger, and completed run artifacts. No edits, downloads, or training performed.",
+    "Verified all 18 selected WAV SHA256 hashes and source records against the official manifest: all TRAIN/2010s; splits 10/4/4; 108 examples; artist_ids=[null,null]. All cached arrays are finite with 299×768 frame shapes and six low features.",
+    "Verified four model reports against saved test scores, train-only checkpoint scalers, and valid-only epoch selection. Independently reproduced diagnostic matched accuracy: MERT cosine 0.5, low-only 0.875, artifact-only 0.875.",
+    "Artifact-only performance exceeds every neural comparator. This is an unresolved shortcut warning already anticipated by P-006, not evidence of naturalness or attention effectiveness.",
+    "MERT runtime compatibility and whether the returned tensor genuinely represents the claimed final encoder layer were not independently established; parent is checking that issue separately.",
+    "Reviewer runtime model identity is not independently evidenced; treat this fresh review as provisional rather than a verified independent-model review."
+  ]
+}

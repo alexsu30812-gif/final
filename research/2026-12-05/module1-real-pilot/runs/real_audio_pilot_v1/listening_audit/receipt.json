@@ -1,0 +1,14 @@
+{
+  "status": "ready_for_manual_audit",
+  "human_ratings_collected": 0,
+  "pairs": 16,
+  "clips": 4,
+  "wav_files": 24,
+  "wav_seconds": 8,
+  "sample_rate": 24000,
+  "subtype": "FLOAT",
+  "shared_gain": 0.9260065258606435,
+  "pre_gain_peak": 1.069106936454773,
+  "candidate_order_seed": 31,
+  "warning": "Weak labels may be wrong; no listening claim or formal human evaluation."
+}

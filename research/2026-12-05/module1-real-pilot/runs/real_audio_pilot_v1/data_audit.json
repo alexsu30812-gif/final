@@ -1,0 +1,121 @@
+{
+  "examples": 108,
+  "feature_dim": 768,
+  "feature_recipe": "mert95m_last_24k_nominal75hz_4s_separate_fade25_low6_guard8_v1",
+  "split_policy": "clip_only_pilot",
+  "split_claim": "clip_disjoint_only",
+  "artist_identity_status": "unknown",
+  "evidence": [
+    "real_audio_pilot"
+  ],
+  "counts": [
+    {
+      "split": "test",
+      "kind": "native_half_beat_offset",
+      "view": "clean",
+      "n": 4
+    },
+    {
+      "split": "test",
+      "kind": "native_half_beat_offset",
+      "view": "right_bandlimit",
+      "n": 4
+    },
+    {
+      "split": "test",
+      "kind": "native_same_clip_gap",
+      "view": "clean",
+      "n": 4
+    },
+    {
+      "split": "test",
+      "kind": "native_same_clip_gap",
+      "view": "right_bandlimit",
+      "n": 4
+    },
+    {
+      "split": "test",
+      "kind": "natural",
+      "view": "clean",
+      "n": 4
+    },
+    {
+      "split": "test",
+      "kind": "natural",
+      "view": "right_bandlimit",
+      "n": 4
+    },
+    {
+      "split": "train",
+      "kind": "native_half_beat_offset",
+      "view": "clean",
+      "n": 10
+    },
+    {
+      "split": "train",
+      "kind": "native_half_beat_offset",
+      "view": "right_bandlimit",
+      "n": 10
+    },
+    {
+      "split": "train",
+      "kind": "native_same_clip_gap",
+      "view": "clean",
+      "n": 10
+    },
+    {
+      "split": "train",
+      "kind": "native_same_clip_gap",
+      "view": "right_bandlimit",
+      "n": 10
+    },
+    {
+      "split": "train",
+      "kind": "natural",
+      "view": "clean",
+      "n": 10
+    },
+    {
+      "split": "train",
+      "kind": "natural",
+      "view": "right_bandlimit",
+      "n": 10
+    },
+    {
+      "split": "valid",
+      "kind": "native_half_beat_offset",
+      "view": "clean",
+      "n": 4
+    },
+    {
+      "split": "valid",
+      "kind": "native_half_beat_offset",
+      "view": "right_bandlimit",
+      "n": 4
+    },
+    {
+      "split": "valid",
+      "kind": "native_same_clip_gap",
+      "view": "clean",
+      "n": 4
+    },
+    {
+      "split": "valid",
+      "kind": "native_same_clip_gap",
+      "view": "right_bandlimit",
+      "n": 4
+    },
+    {
+      "split": "valid",
+      "kind": "natural",
+      "view": "clean",
+      "n": 4
+    },
+    {
+      "split": "valid",
+      "kind": "natural",
+      "view": "right_bandlimit",
+      "n": 4
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Install PyTorch separately for the target CPU/CUDA platform; see the run guide.
+numpy==1.26.4
+scikit-learn==1.9.1
