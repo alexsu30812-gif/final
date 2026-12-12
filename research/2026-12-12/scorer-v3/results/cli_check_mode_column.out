@@ -1,0 +1,5 @@
+360 of 360 cuts scored with ['v3', 'v1'], mode full -> <scratch>\scores_v3.csv
+256 of 256 cuts scored with ['v1'], mode full -> <scratch>\scores_v1.csv
+D3 AB, v3: 360 cuts, max |CLI - evaluation| = 0.0002, Spearman = 1.00000
+D3 AB, v1: 360 cuts, max |CLI - evaluation| = 0.0003, Spearman = 1.00000
+listening batch, v1: 256 takes, max |CLI - frozen batch score| = 0.0000, Spearman = 1.00000

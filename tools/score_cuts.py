@@ -8,11 +8,12 @@ cuts.jsonl  one JSON object per line: {"id": "...", "wav": "path/to/file.wav", "
             phase gap and tempo step take their training means and the chroma compares half a second, as tools/score_seams.py does for
             music without a steady beat, and --beat reads 4 s a side; agreement with full-context scores: MODULE1_SCORER.md)
 scores.csv  id, score (the chosen scorer), one column per --also scorer, rms_jump_db (right side minus left side, .4 s next to the seam),
-            with --beat also rhythm_break and beat_ok (the strict beat rule of score_seams.py, Beat This!), and note (why a cut was skipped)
+            with --beat also rhythm_break and beat_ok (the strict beat rule of score_seams.py, Beat This!), mode (full or sides-only),
+            and note (why a cut was skipped)
 
-score: higher = the seam sounds more like a natural continuation. It is the mean of three networks (joint_attention, joint_mlp,
-apart_attention), each the mean of three seeds in SDs of the seams it was calibrated on (0 = their mean). It is not a probability; compare
-seams scored by the same scorer only. Scorers: models/seam_scorer_<name>/ (nine heads and scaling.json); the default is models/default.txt.
+score: higher = a higher learned seam score, not a calibrated naturalness rating. It is the mean of three networks (joint_attention,
+joint_mlp, apart_attention), each the mean of three seeds in SDs of the seams it was calibrated on (0 = their mean). It is not a
+probability; compare seams scored by the same scorer in the same mode (full or --sides-only) only. Scorers: models/seam_scorer_<name>/ (nine heads and scaling.json); the default is models/default.txt.
   v1  the listening test's scorer (2026-12-07): also rewards a new part for sounding like the same recording as B
   v3  2026-12-12: the same recipe trained on faults between two recordings instead (research/2026-12-12/scorer-v3/)
 
@@ -138,17 +139,18 @@ def main():
     with open(args.out, 'w', newline='', encoding='utf-8') as f:
         names = [args.scorer] + [a for a in args.also if a != args.scorer]
         w = csv.writer(f)
-        w.writerow(['id', 'score'] + names[1:] + ['rms_jump_db'] + (['rhythm_break', 'beat_ok'] if args.beat else []) + ['note'])
+        w.writerow(['id', 'score'] + names[1:] + ['rms_jump_db'] + (['rhythm_break', 'beat_ok'] if args.beat else []) + ['mode', 'note'])
+        mode = 'sides-only' if args.sides_only else 'full'
         for i, cut in enumerate(cuts):
             if i not in at:
-                w.writerow([cut['id'], ''] + [''] * (len(names) - 1) + [''] + (['', ''] if args.beat else []) + [notes[i]])
+                w.writerow([cut['id'], ''] + [''] * (len(names) - 1) + [''] + (['', ''] if args.beat else []) + [mode, notes[i]])
                 continue
             j = at[i]
             row = [cut['id']] + [f'{columns[name][j]:.4f}' for name in names] + [f'{low[j][6]:.2f}']
             if args.beat:
                 row += [f"{columns['rhythm_break'][j]:.2f}", int(columns['rhythm_break'][j] <= score_seams.BROKEN)]
-            w.writerow(row + [''])
-    print(f'{len(kept)} of {len(cuts)} cuts scored with {names} -> {args.out}')
+            w.writerow(row + [mode, ''])
+    print(f"{len(kept)} of {len(cuts)} cuts scored with {names}, mode {'sides-only' if args.sides_only else 'full'} -> {args.out}")
 
 
 if __name__ == '__main__':

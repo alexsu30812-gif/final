@@ -80,16 +80,25 @@ The difference also holds in every other setting:
 With 4 s a side, v3 wins .794 on the right and .772 on the left; v1 wins .711 and .708.
 
 **Checks:**
-- G and the three right-side faults reproduce v3's own valid rows: 876 rows, identical low features, scores within .0004.
+- G and the three right-side faults reproduce v3's own valid rows: 876 rows, identical low features, scores within .0005 (max .00041).
 - Levels: the fault versions differ from G by .02-.06 dB over 3.9 s on average. Over the 0.4 s next to the seam they differ by .4 dB (1.3 dB
-  for `off`, whose audio at the seam changes). Clamping the level features changes nothing.
-- The owner's check recounts every win from the stored scores and gets the same values. It redoes the primary interval with another
-  seed: [.047, .124]. It scores 240 rows through `score_cuts.network_score` and gets the same scores.
+  for `off`, whose audio at the seam changes). Clamping the level features moves the macro win rates by .014 at most and does not
+  change the conclusion.
+- **Owner's check, as widened after the round-2 review:**
+  - It recounts, from the stored scores, every win rate, macro and difference to v1 in all five tables: key rules both, own and all,
+    and the same-era and other-era partners.
+  - It redoes the primary interval with another seed and 4,000 draws: [.047, .124].
+  - It scores all 1,680 rows (G and faults) for v1 and v3 with all three inputs through `score_cuts.network_score`, rebuilding the
+    clamped features itself. Every check gives identical values.
+  - Its first version recounted only the primary table and scored only the 240 G rows.
 
 **Reading:**
-- v3's better detection of key, tempo and beat faults between two recordings is not tied to the right side or to its processing. It holds
-  when the fault sits on the left, which no scorer saw in training, with level features clamped, and with partners from the same or the
-  other era.
+- v3's better detection of key, tempo and beat faults between two recordings is not only a right-side cue. It persists when these
+  synthetic partner faults are moved to the left, with level features clamped, and with partners from the same or the other era.
+- "New to every scorer" means new for faults between two recordings. v1's within-recording key and tempo faults already sit on
+  either side.
+- This is not proof of side or processing invariance: there is no equivalence test, and the stretch sizes are symmetric around the
+  tempo match rather than equal. (Wording narrowed after the round-2 review.)
 - It also holds with 4 s a side, the m2a format.
 - It is still a synthetic test on Music4All valid anchors. It says nothing about listeners, and it does not show that v3 ignores timbre.
 - The right-side v3 numbers are mildly optimistic, because those valid rows chose v3's epoch.

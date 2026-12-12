@@ -18,3 +18,5 @@ The packet is kept locally (`packet/round2/`, not on GitHub) so the same review 
 **Owner's own check of the point the reviewer was on**: the beat rule reading 4 s a side, measured on D3 against 8 s
 (`results/beat_sides_check.out`; see `RUN_NOTES.md`). With 4 s the decision changes for 14-25 % of the cuts of each group, in both
 directions, so `MODULE1_SCORER.md` now calls the gate noisier there, not stricter as its first draft said.
+
+**Rerun:** with the owner's go-ahead, the review ran on 2026-12-13 06:25-06:30 with the challenge added: `round-2b-review.md` (7.95 / 10, REVISE).

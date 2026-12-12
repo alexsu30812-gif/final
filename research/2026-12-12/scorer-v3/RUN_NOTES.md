@@ -55,8 +55,21 @@ REVISE, keep the mechanism. It recomputed the gate decisions from `evaluation.js
 Summary and what was done about each point: `refine-logs/round-1-review.md`.
 
 Round 2 (22:28-22:29), on the corrected documents and the new CLI flag, stopped after about a minute on the workspace's spend cap,
-before any finding: REVIEW_UNAVAILABLE (`refine-logs/round-2-review.md`), not retried, no other reviewer. The fixes below are
-checked only by their author.
+before any finding: REVIEW_UNAVAILABLE (`refine-logs/round-2-review.md`), not retried, no other reviewer.
+
+**Round 2, rerun with the owner's go-ahead (2026-12-13 06:25-06:30):**
+- **Packet:** the same, plus the paired challenge and the G1-G6 table. **Score:** 7.95 / 10, REVISE, keep the mechanism; Validation
+  Focus 6 → 7.
+- **Confirmed:** every gate decision and the default, the `--sides-only` computation, the unchanged default mode, the beat summary,
+  and the challenge code and its primary reading.
+- **Asked for:** narrower wording, not new experiments:
+  - not only a right-side cue, rather than side-invariant;
+  - 12 s clips as an exploratory diagnostic;
+  - the beat gate tied to 8 s a side;
+  - honest G1-G6 rows;
+  - the checker's real scope;
+  - the same scorer and the same mode.
+- **Done:** all of it, plus a wider checker and a `mode` column. Details: `refine-logs/round-2b-review.md`.
 
 ## Deviations and corrections found after the evaluation
 
@@ -101,6 +114,11 @@ checked only by their author.
   called it a stricter gate (from `score_seams.py`'s note on real music); corrected to noisier.
 - **Smoke test** (`results/m2a_smoke.out`): 3 D3 files cut to 12 s with seams at 4 and 8 s. The default mode skips all 6 cuts with the note "needs 8 s of audio
   on each side of the seam (or use --sides-only)"; `--sides-only --beat --also v1` scores all 6 with finite values.
+- **`mode` column** (2026-12-13, after the round-2 review). `score_cuts.py` writes `mode` (full or sides-only) on every row. Its docstring
+  now calls the score a learned seam score, not a calibrated naturalness rating, and says to compare one scorer in one mode. The
+  sha256 starts `dc80c2e5fec8`. Both CLI checks rerun with the new file give the same differences as before:
+  - default mode (`results/cli_check_mode_column.out`): D3 v3 .0002, v1 .0003; batch v1 .0000;
+  - `--sides-only` (`results/sides_cli_check_mode_column.out`): v3 .0002, v1 .0003; none skipped.
 - **Picks, described only**: with the listening test's rule (beat rule first, then the highest score), v3 would pick a different take
   than v1 at 14 of the 32 seams and v2 at 6; the same code with v1 reproduces all 32 frozen picks. The listening test still tests v1's
   picks; no pick changed.
@@ -115,10 +133,13 @@ checked only by their author.
   - The difference holds with the level features clamped, with 4 s a side (+.064 [.021, .109]), under every key-filter rule, and with
     same-era and other-era partners.
 - **Checks:**
-  - G and the right-side faults reproduce v3's valid rows: 876 rows, identical low features, scores within .0004.
-  - Every win recounted from the stored scores.
-  - Primary interval redone with another seed: [.047, .124].
-  - The CLI's `network_score` gives the stored scores on 240 rows.
+  - G and the right-side faults reproduce v3's valid rows: 876 rows, identical low features, scores within .0005 (max .00041).
+  - Every win rate, macro and difference to v1 in all five tables (key rules both, own and all; same-era and other-era partners) is
+    recounted from the stored scores.
+  - Primary interval redone with another seed and 4,000 draws: [.047, .124].
+  - The CLI's `network_score` gives the stored scores on all 1,680 rows, for v1 and v3 and all three inputs, with the clamped features
+    rebuilt in the checker.
+  - The first version of the check, before the round-2 review, recounted only the primary table and scored only the 240 G rows.
 - Nothing was trained or changed; no test rows; no answers.
 
 ## Not done (as planned)
