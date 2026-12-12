@@ -14,28 +14,51 @@ For teammates who want to score seams (Module 2 picker, Module 3 reranker). Ques
 
 ```
 python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv --also v1 --beat
-# cuts.jsonl rows: {"id": "...", "wav": "path.wav", "t": 4.0}   (seam time in s; any sample rate; >= 8 s of audio on each side)
+# cuts.jsonl rows: {"id": "...", "wav": "path.wav", "t": 12.0}   (seam time in s; any sample rate; >= 8 s of audio on each side)
 # scores.csv:      id, score, v1, rms_jump_db, rhythm_break, beat_ok, note    (higher score = more natural continuation)
 ```
+
+A cut with less than 8 s of audio on either side is skipped, and its `note` says why. Module 2's 24 s demos (seam at 12 s) fit. The 12 s
+m2a clips (seams at 4 and 8 s) do not: give the scorer longer clips, or add `--sides-only` (next section).
 
 Needs a CUDA GPU, torch, transformers, librosa, soundfile, and for `--beat` Beat This! (CPJKU/beat_this, installed as its README says).
 MERT-v1-95M is read from the Hugging Face hub (revision `12af15fe…`) when there is no local copy. Scores compare seams scored by the same
 scorer; they are not probabilities. `rms_jump_db` is the signed level step at the seam (dB, the 0.4 s after the seam against the 0.4 s
 before it, the 25 ms fade left out); `rhythm_break` > 2 means the beat grids before and after the seam do not line up (`beat_ok` = 0).
 
+## Short clips: `--sides-only`
+
+With `--sides-only`, every cut of the run is scored from its two 4 s sides alone, so 4 s a side is enough. This is the path the scorer
+already takes for music without a steady beat: the beat's phase gap and tempo step take their training means, and the chroma compares
+half a second. Checked on D3's 360 real seams against the full 8 s context
+(`research/2026-12-12/scorer-v3/results/sides_only_check.out`):
+
+| D3, 360 real seams | v1 | v3 |
+|---|---|---|
+| Spearman, sides-only against full context | .985 | .934 |
+| same top take among one song's 5 takes (72 groups) | 89 % | 63 % |
+| T3 natural cut inside A > real seam, M0 / M1: sides-only (full context) | .99 / .97 (1.00 / .98) | .85 / .89 (.95 / .88) |
+| T3 M1 seam > M0 seam, raw / level-matched: sides-only (full context) | .625 / .550 (.625 / .575) | .458 / .450 (.517 / .508) |
+
+v1 hardly changes. v3 does: it picks a different take in about a third of the groups, and its M1-over-M0 numbers drop below .50, so it
+would fail T3 in this mode. Prefer 8 s a side. If you have to score 12 s clips, treat v3's ranking as rough and look at the v1 column
+too. `--beat` then also reads only 4 s a side, and with 4 s a side the rule rejects about 18 % of natural seams in real music
+(`tools/score_seams.py`), so it is a stricter gate there.
+
 ## What the scorers are
 
-| Scorer | Date | Trained on (Music4All, 1,152 recordings, 1960s-2010s, all eras) | Note |
+| Scorer | Date | Trained on (Music4All previews; anchors 768 train / 128 valid / 256 test; 1960s-1990s and 2010s, no 2000s) | Note |
 |---|---|---|---|
 | pilot | 12/05 | 18 clips, skip / half beat | obsolete |
 | **v1** | 12/07 | inside one recording: 5 or 7 beats skipped, half a beat, 1/4-3/4 beat late, key jump 1-6 semitones, tempo jump 5-12 %, level step 3-8 dB, gap, fade; plus *another recording* matched for key, tempo, level and beat as a bad seam | the listening test's scorer (picks frozen 12/08 and 12/10) |
 | v2 | 12/12 | v1 without the "another recording" rows | not adopted (its own rule) |
-| n4 | 12/12 | v1 without the other-era "another recording" rows (your guide's N4: another song of the same era stays a bad seam) | comparison |
+| n4 | 12/12 | v1 without the other-era "another recording" rows, so another song of the same era stays a bad seam. An ablation inside v1's recipe, inspired by your guide's N4; not your full guide (other data, transforms, features and training) | comparison |
 | **v3** | 12/12 | v2 plus faults **between two recordings**: another recording, matched and in time, is a good seam; the same recording in another key, at another tempo or off the beat is a bad one | see results |
 
 Why v3. Every project seam joins two recordings (generated A, real B). v1 learned "the same recording goes on", so it rewards an A that
-sounds like B; Module 3 counts that as era leakage, and your guide's G6 forbids it. In v3 both seams of every training contrast join the
-same two recordings, so sounding like B cannot help; half of the partners come from the other era, so era contrast sits on good seams.
+sounds like B; Module 3 counts that as era leakage, and your guide's G6 forbids it. In each new v3 contrast the good and the bad seam join
+the same two recordings, one in time and one with a musical fault, so the added partner contrasts reduce the direct identity shortcut
+(v1's rows inside one recording stay). Half of the partners come from the other era, so era contrast sits on good seams.
 
 Every seam, good or bad, generated or real, is read the same way (24 kHz mono, 4 s a side, 25 ms fade at the seam, MERT layer 4 over both
 sides in one 8 s pass and over each side alone, 15 low features with signed and absolute level steps). A generated seam gets the same
@@ -45,12 +68,18 @@ no side "sees" a true continuation it should not.
 
 ## Results (pre-registered gates, `research/2026-12-12/scorer-v3/PLAN.md`)
 
-Frozen 2026-12-12 21:56 and evaluated once on data no scorer was trained or tuned on: the FMA era set's test split (597 clips, three
-eras, artist-disjoint, D3 artists removed), D3 (24 songs x M0 / M1 / M8 x 5) and the 256 modern takes of our listening batch.
+Frozen 2026-12-12 21:56 and evaluated once; the default was then picked by the plan's fixed rule. The FMA era set's test split (597 clips,
+three eras, artist-disjoint, D3 artists removed) and D3 (24 songs x M0 / M1 / M8 x 5) were used here for the first time. The 256 modern
+takes of our listening batch were not new: they informed the earlier v2 analysis, so their numbers are a check, not a fresh confirmation.
 Every scorer passes 3 of the 5 gates; the plan's tie rule (fault detection on FMA) makes **v3 the default**. It is not a scorer that
 passed everything.
 
-| | v1 | v2 | n4 (your N4) | **v3** |
+In one paragraph: replacing identity negatives with between-recording musical contrasts improved the FMA partner-fault macro AUC from .575
+to .653 and reduced the preference for the EQ-toward-B version from .762 to .484. v3 passed three of five pre-registered point-estimate
+gates and became the default through the fallback tie-break. It failed the fault-detection and era-spread gates; general harmonic
+compatibility and agreement with listeners are not established.
+
+| | v1 | v2 | n4 (N4-inspired) | **v3** |
 |---|---|---|---|---|
 | T1 faults on FMA, AUC macro of 9 kinds | .705 | .706 | .706 | **.728** |
 | &nbsp;&nbsp;inside one recording (key, tempo, beat, level, skipped beats, half beat) | .770 | .770 | .769 | .766 |
@@ -62,27 +91,40 @@ passed everything.
 | &nbsp;&nbsp;batch rho with Module 3's tone-balance RRI (pass < .20); D3 rho | .22 (fail); .09 | .08; .03 | .16; .05 | .11; -.06 |
 | T5 shortcuts (artifact-only .50, low features only .59, level-matched drop) | pass | pass | pass | pass |
 
-T1 fails for every scorer: on FMA, the 1/4-3/4 beat offset (about .71), skipped beats (v3 .65, v1 .71) and the between-recording kinds
-(v3 .60-.70) are below the planned floors. On v1's own Music4All test split the between-recording macro is .67 for v1 and .81 for v3,
-with the within-recording macro unchanged (.86).
+Every AUC is pooled, as for v1: all good seams of a kind against all bad seams of it (on Music4All both renders together; FMA has the
+clean render only). It is not the share of same-anchor pairs that the right continuation won.
+
+T1 fails for every scorer. On FMA the 1/4-3/4 beat offset is below its .80 floor for all four (.70-.72), and so is the tempo jump for
+v1, v2 and n4 (.78-.79; v3 .82 passes). Skipped beats are below .70 for v2 (.68), n4 (.6999) and v3 (.65); v1 passes (.71). The three
+between-recording kinds are below .70 for all four (v1 .53-.60, v3 .60-.70). On v1's own Music4All test split the between-recording macro
+is .67 for v1 and .81 for v3, with the within-recording macro unchanged (.86).
 
 What this means for you:
-- **v3 is the only scorer that keeps natural cuts above real seams (T3) and does not reward A for sounding like B (T4).** n4 (your guide's
-  N4) still scores the EQ-toward-B version higher in 74 % of pairs, so "another song of the same era" as a negative does not stop that push.
+- **v3 alone passes both the full T3 and the full T4 gate (point estimates).** v2 also passes T4 and the natural-cut part of T3; it fails
+  T3 only on the level-matched M1/M0 comparison (.475). v3's own M1-over-M0 numbers (.517 [.41, .63]; .508 level-matched) pass the rule
+  without showing a reliable preference for M1.
+- n4, the N4-inspired ablation, still scores the EQ-toward-B version higher in 74 % of pairs: inside v1's recipe, keeping same-era other
+  songs as bad seams does not stop that push. This does not test your complete guide.
 - v3 hears key, tempo and beat faults between A and B better than v1, the faults every project seam can have. It hears skipped beats
   worse (.65 vs .71), and faults in pre-2000 songs a little worse (.73 vs .77-.79 for later eras).
 - No scorer tells a key-matched other recording from a key-clashing one well (.53-.59, Music4All test). Harmony is not solved here.
 - Gate with `--beat` first: on D3's real seams the beat rule passes 14 % of M0, 51 % of M1 and 59 % of M8 candidates.
-- Your `seam_z` and `seam_dB` put natural cuts above real seams too (.79-.90), and `seam_z` prefers M1 over M0 (.79): it rewards the
-  timbre match that Module 3 counts as leakage (see below).
-- Every number, with intervals: `research/2026-12-12/scorer-v3/results/evaluation.json` (summary in Chinese: `EXPERIMENT_RESULTS.md`).
-  An independent recomputation of every gate and a round trip of `score_cuts.py` against the evaluation (max difference .0003)
-  are in `research/2026-12-12/scorer-v3/RUN_NOTES.md`.
+- Your `seam_z` and `seam_dB` put natural cuts above real seams too (.79-.90), and `seam_z` prefers M1 over M0 (.79). Why is not shown:
+  its correlation with how close A's tone balance is to B's (D3) is .09 [-.03, .22], and no EQ test was run on it. Their level-matched
+  M1/M0 numbers in `evaluation.json` are copies of the raw ones and are withdrawn (`research/2026-12-12/scorer-v3/RUN_NOTES.md`).
+- Numbers: `research/2026-12-12/scorer-v3/results/evaluation.json` (summary in Chinese: `EXPERIMENT_RESULTS.md`). D3 and batch results
+  have song-bootstrap intervals; FMA and Music4All numbers are point estimates. An independent recomputation of every gate and a round
+  trip of `score_cuts.py` against the evaluation (max difference .0003) are in `RUN_NOTES.md`.
+- An outside review (Codex, 12/12) agreed with every gate decision and the default and asked for the corrections in this version
+  (`research/2026-12-12/scorer-v3/refine-logs/round-1-review.md`).
 
 ## What it does not do
 
 - **Timbre mismatch is not a bad seam here.** It is where Module 2 (fit the join) and Module 3 (no era leak) disagree. Keep `seam_z`
   (MFCC jump) and `seam_dB` (level step) as separate, visible numbers and decide their weight as a team.
-- Agreement with listeners is not shown yet: on 44 earlier choices between ACE-Step takes of the same B, no scorer did better than chance.
-  The listening test of 12/15-19 tests v1's frozen picks; your guide's G5 (m2a pool) would test the default scorer.
+- **The tone-balance tests are proxies.** v3's training does not make it blind to timbre: every new fault is made on the right side
+  (a pitch shift also changes the spectral balance, tempo matching adds processing), and matching 4 s levels leaves shorter level
+  differences. v3 passed the tests; that does not prove it ignores how close A sounds to B.
+- **Synthetic faults are not listeners.** On 44 earlier choices between ACE-Step takes of the same B, no scorer did better than chance.
+  The listening test of 12/15-19 tests v1's frozen picks, so it cannot validate v3; your guide's G5 (m2a pool) would test the default.
 - Training data are Music4All previews (research use); the FMA era set and D3 were used only as test data.

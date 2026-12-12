@@ -1,9 +1,12 @@
 r"""Module 1's seam scorer for any audio: the teammates' interface (MODULE1_GUIDE.md, section 6).
 
-  python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv [--scorer NAME] [--also NAME ...] [--beat]
+  python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv [--scorer NAME] [--also NAME ...] [--beat] [--sides-only]
 
 cuts.jsonl  one JSON object per line: {"id": "...", "wav": "path/to/file.wav", "t": 4.0}  (seam time in seconds; any sample rate,
-            mono or stereo; at least 8 s of audio on each side of t, because the low features read an 8 s beat context)
+            mono or stereo; at least 8 s of audio on each side of t, because the low features read an 8 s beat context; with --sides-only
+            4 s, for short clips such as the 12 s m2a clips: then every cut of the run is scored from its two 4 s sides alone, the beat
+            phase gap and tempo step take their training means and the chroma compares half a second, as tools/score_seams.py does for
+            music without a steady beat, and --beat reads 4 s a side; agreement with full-context scores: MODULE1_SCORER.md)
 scores.csv  id, score (the chosen scorer), one column per --also scorer, rms_jump_db (right side minus left side, .4 s next to the seam),
             with --beat also rhythm_break and beat_ok (the strict beat rule of score_seams.py, Beat This!), and note (why a cut was skipped)
 
@@ -44,6 +47,16 @@ class HubEncoder(c.Encoder):
         from transformers import AutoModel, Wav2Vec2FeatureExtractor
         self.processor = Wav2Vec2FeatureExtractor.from_pretrained('m-a-p/MERT-v1-95M', revision=MERT_REVISION)
         self.model = AutoModel.from_pretrained('m-a-p/MERT-v1-95M', revision=MERT_REVISION, trust_remote_code=True).eval().cuda()
+
+
+def sides_only(y, k):
+    """score_seams.rendered from the two 4 s sides alone (its branch for music without a steady beat): left, right, 15 low features."""
+    import audio_features as audio
+    side = c.SIDE * c.SR
+    left, right = audio.render_sides(y[k - side:k], y[k:k + side])
+    low = [audio.rms_jump_db(left, right), audio.centroid_delta_norm(left, right), audio._seam_flux(left, right)[0], .193, 0.,
+           audio.chroma_cosine_distance(left, right, .5, .5)]
+    return left, right, c.with_levels(low, left, right)
 
 
 def load_scorer(name):
@@ -87,17 +100,19 @@ def main():
     parser.add_argument('--scorer', default=default, help=f'default: {default}')
     parser.add_argument('--also', nargs='*', default=[], help='more scorers, one column each')
     parser.add_argument('--beat', action='store_true', help='add the strict beat rule (needs Beat This!)')
+    parser.add_argument('--sides-only', action='store_true', help='score from the two 4 s sides alone (clips with less than 8 s on a side)')
     args = parser.parse_args()
     cuts = [json.loads(line) for line in args.cuts.read_text(encoding='utf-8').splitlines() if line.strip()]
-    n = c.CONTEXT * c.SR
+    need = c.SIDE if args.sides_only else c.CONTEXT
+    n = need * c.SR
     lefts, rights, low, kept, notes, clips = [], [], [], [], {}, []
     for i, cut in enumerate(cuts):
         y, _ = librosa.load(cut['wav'], sr=c.SR, mono=True)
         k = round(float(cut['t']) * c.SR)
         if k < n or k + n > len(y):
-            notes[i] = f'needs {c.CONTEXT} s of audio on each side of the seam'
+            notes[i] = f'needs {need} s of audio on each side of the seam' + ('' if args.sides_only else ' (or use --sides-only)')
             continue
-        left, right, lo = score_seams.rendered(y, k)
+        left, right, lo = sides_only(y, k) if args.sides_only else score_seams.rendered(y, k)
         lefts.append(left)
         rights.append(right)
         low.append(lo)
@@ -106,7 +121,7 @@ def main():
             from published_measures import RATE
             yb = librosa.load(cut['wav'], sr=RATE, mono=True)[0]
             kb = round(float(cut['t']) * RATE)
-            clips.append(yb[kb - c.CONTEXT * RATE:kb + c.CONTEXT * RATE])
+            clips.append(yb[kb - need * RATE:kb + need * RATE])
     columns = {}
     if kept:
         encoder = c.Encoder() if c.MERT.exists() else HubEncoder()

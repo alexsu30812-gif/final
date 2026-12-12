@@ -1,0 +1,6 @@
+v1: full scores reproduced (max diff 0.0000); AB cuts: Spearman(full, sides-only) = 0.985, mean |difference| = 0.103 SD; within song x method (5 candidates): mean Spearman 0.946, same top candidate 0.889 of 72 groups
+   full       A_int>AB M0 1.0 M1 0.975 | M1>M0 AB 0.625 AB_lm 0.575
+   sides-only A_int>AB M0 0.992 M1 0.967 | M1>M0 AB 0.625 AB_lm 0.55
+v3: full scores reproduced (max diff 0.0000); AB cuts: Spearman(full, sides-only) = 0.934, mean |difference| = 0.119 SD; within song x method (5 candidates): mean Spearman 0.835, same top candidate 0.625 of 72 groups
+   full       A_int>AB M0 0.95 M1 0.883 | M1>M0 AB 0.517 AB_lm 0.508
+   sides-only A_int>AB M0 0.85 M1 0.892 | M1>M0 AB 0.458 AB_lm 0.45

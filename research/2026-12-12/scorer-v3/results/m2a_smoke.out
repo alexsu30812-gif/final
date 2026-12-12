@@ -1,0 +1,17 @@
+# 3 D3 files cut to 12 s, seams at 4 s (AtoB) and 8 s (BtoA); default mode, then --sides-only --beat --also v1
+## default mode
+id,score,v1,rms_jump_db,note
+d3_101896_AtoB,,,,needs 8 s of audio on each side of the seam (or use --sides-only)
+d3_101896_BtoA,,,,needs 8 s of audio on each side of the seam (or use --sides-only)
+d3_10552_AtoB,,,,needs 8 s of audio on each side of the seam (or use --sides-only)
+d3_10552_BtoA,,,,needs 8 s of audio on each side of the seam (or use --sides-only)
+d3_113576_AtoB,,,,needs 8 s of audio on each side of the seam (or use --sides-only)
+d3_113576_BtoA,,,,needs 8 s of audio on each side of the seam (or use --sides-only)
+## --sides-only --beat --also v1
+id,score,v1,rms_jump_db,rhythm_break,beat_ok,note
+d3_101896_AtoB,-1.6100,-1.5265,21.78,0.68,1,
+d3_101896_BtoA,0.5159,0.7723,2.46,0.00,1,
+d3_10552_AtoB,0.0926,-1.2265,2.73,1.33,1,
+d3_10552_BtoA,0.2711,0.3098,1.64,0.92,1,
+d3_113576_AtoB,-1.9303,-1.8617,32.36,1.88,1,
+d3_113576_BtoA,0.3573,0.7377,-0.88,0.02,1,
