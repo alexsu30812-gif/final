@@ -80,9 +80,10 @@ Summary and what was done about each point: `refine-logs/round-1-review.md`.
 - **`tools/score_cuts.py --sides-only`** (about 22:14, after the review). The review found that the 12 s m2a clips of the guide
   (seams at 4 and 8 s) are skipped, because the default mode needs 8 s a side. The new flag scores every cut of a run from its two 4 s
   sides alone, the path `score_seams.rendered` already takes for music without a steady beat. The frozen file's sha256 starts
-  `4d5afdfb3ebc` (`results/freeze.json`); the new one starts `88ce0e0860d1`. The default mode is unchanged: the CLI check, rerun with the
-  new file, gives the same differences (`results/cli_check_after_fix.out`: D3 v3 .0002, v1 .0003; batch v1 < .00005).
-  `results/freeze_check.out` was run before this change.
+  `4d5afdfb3ebc` (`results/freeze.json`); the new one, with the same LF line endings, starts `94f9751ff840`. The default mode is
+  unchanged: the CLI check, rerun with the new file, gives the same differences (`results/cli_check_after_fix.out`: D3 v3 .0002, v1
+  .0003; batch v1 < .00005). Later the docstring's example seam moved from 4 s to 12 s (text only). `results/freeze_check.out` was run
+  before these changes.
 - **Sides-only agreement on D3** (`results/sides_only_check.out`, cached frames, low features from the two sides only): v1 Spearman
   with the full context .985, same top take in 89 % of the 72 song x method groups, T3 numbers nearly unchanged; v3 Spearman .934, same
   top take in 63 %, natural cut > real seam M0 .85 / M1 .89, M1 > M0 .458 / .450 level-matched (T3 would fail in this mode).

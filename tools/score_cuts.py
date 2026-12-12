@@ -2,7 +2,7 @@ r"""Module 1's seam scorer for any audio: the teammates' interface (MODULE1_GUID
 
   python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv [--scorer NAME] [--also NAME ...] [--beat] [--sides-only]
 
-cuts.jsonl  one JSON object per line: {"id": "...", "wav": "path/to/file.wav", "t": 4.0}  (seam time in seconds; any sample rate,
+cuts.jsonl  one JSON object per line: {"id": "...", "wav": "path/to/file.wav", "t": 12.0}  (seam time in seconds; any sample rate,
             mono or stereo; at least 8 s of audio on each side of t, because the low features read an 8 s beat context; with --sides-only
             4 s, for short clips such as the 12 s m2a clips: then every cut of the run is scored from its two 4 s sides alone, the beat
             phase gap and tempo step take their training means and the chroma compares half a second, as tools/score_seams.py does for
