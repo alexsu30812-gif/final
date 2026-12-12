@@ -1,0 +1,4 @@
+360 of 360 cuts scored with ['v3', 'v1'] -> <scratch>/scores_sides.csv
+CLI --sides-only: 360 cuts written, 0 skipped
+D3 AB, v3: 360 cuts, max |CLI sides-only - cached sides-only| = 0.0002, Spearman = 1.00000
+D3 AB, v1: 360 cuts, max |CLI sides-only - cached sides-only| = 0.0003, Spearman = 1.00000

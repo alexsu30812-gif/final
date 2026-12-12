@@ -31,7 +31,8 @@ before it, the 25 ms fade left out); `rhythm_break` > 2 means the beat grids bef
 With `--sides-only`, every cut of the run is scored from its two 4 s sides alone, so 4 s a side is enough. This is the path the scorer
 already takes for music without a steady beat: the beat's phase gap and tempo step take their training means, and the chroma compares
 half a second. Checked on D3's 360 real seams against the full 8 s context
-(`research/2026-12-12/scorer-v3/results/sides_only_check.out`):
+(`research/2026-12-12/scorer-v3/results/sides_only_check.out`; the CLI in this mode writes the same scores, max difference .0003,
+`sides_cli_check.out`):
 
 | D3, 360 real seams | v1 | v3 |
 |---|---|---|

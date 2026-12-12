@@ -32,7 +32,7 @@ What was run, in order, and every deviation from `PLAN.md`. Times are local (UTC
 - `cli_check.out`: `tools/score_cuts.py`, run on the exported heads, against the evaluation's cached-frame scores: D3 AB cuts, v3 and
   v1, max |difference| .0002 and .0003 (Spearman 1.0, 360 cuts); the 256 modern batch takes, v1, max |difference| < .00005.
 - `freeze_check.out`: none of the 54 frozen files changed after the freeze; the exported heads are byte-identical to the frozen heads.
-- The check scripts are in `checks/` (`verify_v3.py`, `cli_check.py`, `pretest_cli.py`, `sides_only_check.py`; the first argument is
+- The check scripts are in `checks/` (`verify_v3.py`, `cli_check.py`, `pretest_cli.py`, `sides_only_check.py`, `sides_cli_check.py`; the first argument is
   the module1-gpu folder or the output folder, see each docstring). They read local outputs that are not on GitHub.
 - Per-row scores (`outputs/scorer_v3_20261212/scores.json`) stay local: the listening batch's per-take scores would show the frozen picks
   of the listening test before it runs.
@@ -86,6 +86,8 @@ Summary and what was done about each point: `refine-logs/round-1-review.md`.
 - **Sides-only agreement on D3** (`results/sides_only_check.out`, cached frames, low features from the two sides only): v1 Spearman
   with the full context .985, same top take in 89 % of the 72 song x method groups, T3 numbers nearly unchanged; v3 Spearman .934, same
   top take in 63 %, natural cut > real seam M0 .85 / M1 .89, M1 > M0 .458 / .450 level-matched (T3 would fail in this mode).
+  The CLI itself, run with `--sides-only` on the 360 AB cuts, writes the same scores as this cached computation (max |difference|
+  .0002 v3, .0003 v1, Spearman 1.0, none skipped: `results/sides_cli_check.out`).
 - **Smoke test** (`results/m2a_smoke.out`): 3 D3 files cut to 12 s with seams at 4 and 8 s. The default mode skips all 6 cuts with the note "needs 8 s of audio
   on each side of the seam (or use --sides-only)"; `--sides-only --beat --also v1` scores all 6 with finite values.
 - **Picks, described only**: with the listening test's rule (beat rule first, then the highest score), v3 would pick a different take
