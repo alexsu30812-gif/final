@@ -32,7 +32,8 @@ What was run, in order, and every deviation from `PLAN.md`. Times are local (UTC
 - `cli_check.out`: `tools/score_cuts.py`, run on the exported heads, against the evaluation's cached-frame scores: D3 AB cuts, v3 and
   v1, max |difference| .0002 and .0003 (Spearman 1.0, 360 cuts); the 256 modern batch takes, v1, max |difference| < .00005.
 - `freeze_check.out`: none of the 54 frozen files changed after the freeze; the exported heads are byte-identical to the frozen heads.
-- The check scripts are in `checks/` (`verify_v3.py`, `cli_check.py`, `pretest_cli.py`, `sides_only_check.py`, `sides_cli_check.py`; the first argument is
+- The check scripts are in `checks/` (`verify_v3.py`, `cli_check.py`, `pretest_cli.py`, `sides_only_check.py`, `sides_cli_check.py`, `beat_sides_check.py`; the first
+  argument is
   the module1-gpu folder or the output folder, see each docstring). They read local outputs that are not on GitHub.
 - Per-row scores (`outputs/scorer_v3_20261212/scores.json`) stay local: the listening batch's per-take scores would show the frozen picks
   of the listening test before it runs.
@@ -52,6 +53,10 @@ What was run, in order, and every deviation from `PLAN.md`. Times are local (UTC
 A fresh Codex thread (read-only, a redacted packet: code, plan, results, notes; no audio, no answers, no picks) scored the work 7.90/10,
 REVISE, keep the mechanism. It recomputed the gate decisions from `evaluation.json` and agreed with all of them and with the default.
 Summary and what was done about each point: `refine-logs/round-1-review.md`.
+
+Round 2 (22:28-22:29), on the corrected documents and the new CLI flag, stopped after about a minute on the workspace's spend cap,
+before any finding: REVIEW_UNAVAILABLE (`refine-logs/round-2-review.md`), not retried, no other reviewer. The fixes below are
+checked only by their author.
 
 ## Deviations and corrections found after the evaluation
 
@@ -89,6 +94,11 @@ Summary and what was done about each point: `refine-logs/round-1-review.md`.
   top take in 63 %, natural cut > real seam M0 .85 / M1 .89, M1 > M0 .458 / .450 level-matched (T3 would fail in this mode).
   The CLI itself, run with `--sides-only` on the 360 AB cuts, writes the same scores as this cached computation (max |difference|
   .0002 v3, .0003 v1, Spearman 1.0, none skipped: `results/sides_cli_check.out`).
+- **Beat rule with 4 s a side** (`results/beat_sides_check.out`, `checks/beat_sides_check.py`): the strict beat rule on D3's AB and
+  A_int cuts read with 8 s and with 4 s a side. The 8 s pass rates reproduce the evaluation (AB M0 .142, M1 .508, M8 .592). With 4 s
+  the decision changes for 14-25 % of the cuts of each group, both ways: A_int passes less often (M0 .825 to .742, M1 .717 to .642,
+  M8 .767 to .717), AB M0 more often (.142 to .217), AB M1 and M8 a little less (.483, .542). An earlier draft of `MODULE1_SCORER.md`
+  called it a stricter gate (from `score_seams.py`'s note on real music); corrected to noisier.
 - **Smoke test** (`results/m2a_smoke.out`): 3 D3 files cut to 12 s with seams at 4 and 8 s. The default mode skips all 6 cuts with the note "needs 8 s of audio
   on each side of the seam (or use --sides-only)"; `--sides-only --beat --also v1` scores all 6 with finite values.
 - **Picks, described only**: with the listening test's rule (beat rule first, then the highest score), v3 would pick a different take

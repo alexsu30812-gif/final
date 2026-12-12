@@ -1,0 +1,7 @@
+720 cuts; pass rate of the strict beat rule with 8 s / 4 s a side, and agreement between the two
+  AB    M0: n 120  8 s 0.142  4 s 0.217  same decision 0.858  (pass at 8 s, fail at 4 s: 4; fail at 8 s, pass at 4 s: 13)
+  AB    M1: n 120  8 s 0.508  4 s 0.483  same decision 0.792  (pass at 8 s, fail at 4 s: 14; fail at 8 s, pass at 4 s: 11)
+  AB    M8: n 120  8 s 0.592  4 s 0.542  same decision 0.783  (pass at 8 s, fail at 4 s: 16; fail at 8 s, pass at 4 s: 10)
+  A_int M0: n 120  8 s 0.825  4 s 0.742  same decision 0.800  (pass at 8 s, fail at 4 s: 17; fail at 8 s, pass at 4 s: 7)
+  A_int M1: n 120  8 s 0.717  4 s 0.642  same decision 0.792  (pass at 8 s, fail at 4 s: 17; fail at 8 s, pass at 4 s: 8)
+  A_int M8: n 120  8 s 0.767  4 s 0.717  same decision 0.750  (pass at 8 s, fail at 4 s: 18; fail at 8 s, pass at 4 s: 12)

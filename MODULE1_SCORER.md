@@ -43,8 +43,9 @@ half a second. Checked on D3's 360 real seams against the full 8 s context
 
 v1 hardly changes. v3 does: it picks a different take in about a third of the groups, and its M1-over-M0 numbers drop below .50, so it
 would fail T3 in this mode. Prefer 8 s a side. If you have to score 12 s clips, treat v3's ranking as rough and look at the v1 column
-too. `--beat` then also reads only 4 s a side, and with 4 s a side the rule rejects about 18 % of natural seams in real music
-(`tools/score_seams.py`), so it is a stricter gate there.
+too. `--beat` then also reads only 4 s a side, which makes the beat rule noisier, not just stricter: on D3 its decision differs from the
+8 s decision for about one cut in five, in both directions. Natural cuts inside A pass less often (.64-.74 against .72-.83), real M0
+seams pass more often (.22 against .14), M1 and M8 seams a little less often (`research/2026-12-12/scorer-v3/results/beat_sides_check.out`).
 
 ## What the scorers are
 
