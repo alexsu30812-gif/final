@@ -1,0 +1,11 @@
+PASS seven versions per anchor-partner pair  (240 pairs)
+PASS a score per row for every scorer and input  (12 columns)
+PASS every win rate recounted from the stored scores  (largest gap 0.0000 (stored scores are rounded to 1e-5))
+PASS primary point estimate  (0.0840 vs 0.084)
+PASS primary interval with another seed  ([0.0467, 0.1237] vs [0.0465, 0.1233])
+PASS primary reading follows the rule  (survives)
+PASS v1: the CLI path gives the stored scores  (max gap 0.00000 on 240 rows)
+PASS v3: the CLI path gives the stored scores  (max gap 0.00000 on 240 rows)
+info: right-side faults, |level gap over 3.9 s| against G: mean 0.05 dB, 95th percentile 0.15 dB
+info: left-side faults, |level gap over 3.9 s| against G: mean 0.04 dB, 95th percentile 0.15 dB
+ALL PASS

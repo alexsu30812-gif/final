@@ -105,7 +105,22 @@ checked only by their author.
   than v1 at 14 of the 32 seams and v2 at 6; the same code with v1 reproduces all 32 frozen picks. The listening test still tests v1's
   picks; no pick changed.
 
+## Paired partner challenge (after the review, with the owner's go-ahead, 12/12 23:46-23:51)
+
+- **What:** the review's suggested check: frozen heads, valid split only, fault side counterbalanced, processing and levels balanced.
+  Plan (written before the run) and result: `CHALLENGE.md`. Code: `tools/paired_challenge.py`. Summary: `results/challenge.json`.
+  Owner's check: `checks/challenge_check.py` → `results/challenge_check.out`.
+- **Result:** primary v3 − v1 on the left side, full input: +.084 [.047, .123], reading "survives".
+  - v3 wins .810 on the right and .802 on the left; v1 .734 and .718.
+  - The difference holds with the level features clamped, with 4 s a side (+.064 [.021, .109]), under every key-filter rule, and with
+    same-era and other-era partners.
+- **Checks:**
+  - G and the right-side faults reproduce v3's valid rows: 876 rows, identical low features, scores within .0004.
+  - Every win recounted from the stored scores.
+  - Primary interval redone with another seed: [.047, .124].
+  - The CLI's `network_score` gives the stored scores on 240 rows.
+- Nothing was trained or changed; no test rows; no answers.
+
 ## Not done (as planned)
 
-The guide's G5 (listener agreement on the m2a pool) and FMA training. Timbre mismatch is not a training negative. The review's suggested
-extra check (a frozen-head, validation-only paired partner challenge with the fault side counterbalanced) was not run.
+The guide's G5 (listener agreement on the m2a pool) and FMA training. Timbre mismatch is not a training negative.

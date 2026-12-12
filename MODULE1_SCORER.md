@@ -42,8 +42,10 @@ half a second. Checked on D3's 360 real seams against the full 8 s context
 | T3 M1 seam > M0 seam, raw / level-matched: sides-only (full context) | .625 / .550 (.625 / .575) | .458 / .450 (.517 / .508) |
 
 v1 hardly changes. v3 does: it picks a different take in about a third of the groups, and its M1-over-M0 numbers drop below .50, so it
-would fail T3 in this mode. Prefer 8 s a side. If you have to score 12 s clips, treat v3's ranking as rough and look at the v1 column
-too. `--beat` then also reads only 4 s a side, which makes the beat rule noisier, not just stricter: on D3 its decision differs from the
+would fail T3 in this mode. On clear faults it holds up: in the paired check below, with 4 s a side, v3 still prefers the in-time,
+in-key version of the same two recordings in 77-79 % of pairs (v1: 71 %). So in this mode v3 is fine for catching key, tempo and beat
+faults between A and B, and rough for ranking takes that have no clear fault. Prefer 8 s a side. If you have to score 12 s clips, treat
+v3's ranking as rough and look at the v1 column too. `--beat` then also reads only 4 s a side, which makes the beat rule noisier, not just stricter: on D3 its decision differs from the
 8 s decision for about one cut in five, in both directions. Natural cuts inside A pass less often (.64-.74 against .72-.83), real M0
 seams pass more often (.22 against .14), M1 and M8 seams a little less often (`research/2026-12-12/scorer-v3/results/beat_sides_check.out`).
 
@@ -120,13 +122,52 @@ What this means for you:
 - An outside review (Codex, 12/12) agreed with every gate decision and the default and asked for the corrections in this version
   (`research/2026-12-12/scorer-v3/refine-logs/round-1-review.md`).
 
+## Check after the review: is v3's gain tied to the side it was trained on?
+
+Every between-recording fault in v3's training sits on the right side, so its gain could have come from a right-side processing cue.
+The outside review suggested a check, run 12/12 night with frozen heads on the valid split only
+(`research/2026-12-12/scorer-v3/CHALLENGE.md`, plan written before the run).
+
+- **Construction:** for each of 121 anchors and its two partners (240 pairs), one good seam and six faulted ones. Each faulted seam has a
+  key, tempo or beat fault on one side only, the other side being the good seam's own audio. Every side goes through the same
+  processing; levels are matched over 4 s.
+- **Measure:** how often the good seam scores above its faulted twin.
+
+| matched-pair wins (key, tempo, beat; 95 % intervals over anchors) | fault on the right (v3's training side) | fault on the left (new to all) |
+|---|---|---|
+| v1 | .73 [.69, .78] | .72 [.67, .76] |
+| **v3** | **.81** [.77, .85] | **.80** [.76, .84] |
+| v3, 4 s a side (`--sides-only`) | .79 | .77 |
+
+- **Result:** v3 − v1 on the left side is +.084 [.047, .123], so the gain is not a right-side cue. It holds with the level features
+  clamped, with 4 s a side, and with same-era and other-era partners alike.
+- **Limits:** it is still synthetic, and it does not show that v3 ignores timbre.
+
+## Your guide's gates (G1-G6) against these results
+
+| Guide | What we measured | v3 |
+|---|---|---|
+| G1 fault AUC: >= .80 key / tempo / level, >= .70 jump | FMA test: key .81, tempo .82, level .88; skipped beats .65 (closest to your N1); N4 left out on purpose (next section) | key, tempo, level pass; jump fails |
+| G2 not a shortcut | FMA: artifact-only .50, low-only .59 against v3 .73 (+.13), drop with every side level-matched (RMS, not LUFS) -.003 | pass |
+| G3 era-fair (within .05) | FMA per-era fault macro: spread .053 (pre-2000 .73, 2000s .79, 2010s .77) | fails by .003 |
+| G4 natural cut and M1 > M0 on D3 | .95 / .88 against your .75 / .55; M1 > M0 .517, level-matched .508 | pass (point estimates) |
+| G5 agrees with listeners on m2a pairs | not run: the m2a pairs are on the server | open: needs P3's 40 pairs |
+| G6 does not push era | tone-balance proxies instead of the era model: EQ toward B wins .48; rho with tone-balance RRI .11 (batch), -.06 (D3) | pass on the proxies; the era-model version needs P3 |
+
+Not done from your guide: training on the FMA era set, InfoNCE, the learnable layer mix and a `train.py` for the server. FMA was used
+only as test data. Your interface works with one change: `--scorer v3` (or `v1`) where your guide says `--ckpt best.pt`; `scores.csv`
+has your `id,score` columns first, then extra ones.
+
 ## What it does not do
 
-- **Timbre mismatch is not a bad seam here.** It is where Module 2 (fit the join) and Module 3 (no era leak) disagree. Keep `seam_z`
-  (MFCC jump) and `seam_dB` (level step) as separate, visible numbers and decide their weight as a team.
+- **Timbre mismatch is not a bad seam here.** It is where Module 2 (fit the join) and Module 3 (no era leak) disagree. Your guide's N4
+  (another song of the same era as a bad seam) is the closest thing to a timbre negative. Inside v1's recipe it kept the scorer
+  preferring an A that sounds like B (n4: EQ toward B wins .74), which your own G6 and Module 3 rule out. Keep `seam_z` (MFCC jump) and
+  `seam_dB` (level step) as separate, visible numbers and decide their weight as a team.
 - **The tone-balance tests are proxies.** v3's training does not make it blind to timbre: every new fault is made on the right side
   (a pitch shift also changes the spectral balance, tempo matching adds processing), and matching 4 s levels leaves shorter level
-  differences. v3 passed the tests; that does not prove it ignores how close A sounds to B.
+  differences. v3 passed the tests; that does not prove it ignores how close A sounds to B. The paired check above shows that its
+  fault detection does not depend on the side; it does not test timbre.
 - **Synthetic faults are not listeners.** On 44 earlier choices between ACE-Step takes of the same B, no scorer did better than chance.
   The listening test of 12/15-19 tests v1's frozen picks, so it cannot validate v3; your guide's G5 (m2a pool) would test the default.
 - Training data are Music4All previews (research use); the FMA era set and D3 were used only as test data.
