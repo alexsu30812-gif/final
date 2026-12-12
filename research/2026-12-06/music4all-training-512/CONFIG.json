@@ -1,0 +1,47 @@
+{
+  "started_at": "2026-12-06T22:06:27.130823+08:00",
+  "source_quotas": {
+    "train": 384,
+    "valid": 64,
+    "test": 64
+  },
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "epochs": 20,
+  "batch_groups": 32,
+  "feature_recipe": "mert95m_12af_tf447_batch7_24k4s_fade25_low6_guard8_music4all_v1",
+  "split_policy": "music4all_metadata_groups",
+  "mert_revision": "12af15fef9d0ac838c3f475bfbbf26d2060dd4f5",
+  "selection": {
+    "excluded_known_groups": 932,
+    "eligible_source_rows": 83781,
+    "candidate_groups": 10892,
+    "candidate_split_counts": {
+      "train": 8169,
+      "valid": 1361,
+      "test": 1362
+    },
+    "source_catalog_sha256": "1ef5e865ec4867ce3656a37658330cd2433dd934f614fa8feb850c40b3975042",
+    "source_group_index_sha256": "9fb26a0c9ca9237472c85f72e2c1880d9587307be09f1679a3100c8d107c0ede",
+    "artist_claim": "metadata names only; aliases and recording families not certified"
+  },
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "numpy": "1.26.4",
+    "transformers": "4.47.1",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scipy": "1.15.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "free_disk_bytes_before": 151258243072,
+  "limitations": [
+    "Metadata-name and known audio groups, not certified real-world artist identities.",
+    "Interior seams with natural/gap/half-beat weak labels, not human ratings.",
+    "Release metadata is not verified original-recording era.",
+    "No full-song or generated-continuation evaluation in this run."
+  ]
+}

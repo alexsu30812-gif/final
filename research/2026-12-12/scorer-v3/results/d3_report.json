@@ -1,0 +1,22 @@
+{
+ "files": 360,
+ "rows": {
+  "M0 AB": 120,
+  "M0 BA": 85,
+  "M0 A_int": 120,
+  "M0 B_int": 85,
+  "M0 AB_lm": 120,
+  "M1 AB": 120,
+  "M1 BA": 85,
+  "M1 A_int": 120,
+  "M1 B_int": 85,
+  "M1 AB_lm": 120,
+  "M8 AB": 120,
+  "M8 BA": 85,
+  "M8 A_int": 120,
+  "M8 B_int": 85,
+  "M8 AB_lm": 120
+ },
+ "unique_sides": 2820,
+ "seconds": 150
+}

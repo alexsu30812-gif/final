@@ -1,0 +1,208 @@
+{
+  "status": "passed",
+  "source_rows": 512,
+  "rows": 3072,
+  "split_sources": {
+    "train": 384,
+    "valid": 64,
+    "test": 64
+  },
+  "split_rows": {
+    "train": 2304,
+    "valid": 384,
+    "test": 384
+  },
+  "known_group_count": 512,
+  "source_mp3_sha256_verified": 512,
+  "feature_files_checked": 3072,
+  "feature_bytes": 2622397289,
+  "all_feature_shapes": [
+    299,
+    768
+  ],
+  "low_dimensions": 6,
+  "finite_features": true,
+  "all_models_completed": 12,
+  "all_epochs_per_model": 20,
+  "all_test_scores_reloaded_and_checked": true,
+  "all_checkpoint_selection_uses_valid": true,
+  "all_artist_ids_remain_unknown": true,
+  "manifest_sha256": "1cd780cbad20936c24b3face2eb6e361b500a8d271ba8908fc1d10fc31b96d15",
+  "audit": {
+    "examples": 3072,
+    "feature_dim": 768,
+    "feature_recipe": "mert95m_12af_tf447_batch7_24k4s_fade25_low6_guard8_music4all_v1",
+    "split_policy": "music4all_metadata_groups",
+    "split_claim": "metadata_name_and_known_audio_group_disjoint",
+    "artist_identity_status": "unknown",
+    "evidence": [
+      "music4all_weak"
+    ],
+    "counts": [
+      {
+        "split": "test",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "natural",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "train",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "natural",
+        "view": "clean",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 384
+      },
+      {
+        "split": "valid",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "natural",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 64
+      }
+    ]
+  },
+  "checkpoints": {
+    "mean_mlp_low_s7": {
+      "sha256": "dc556373676c8648f8ce23d0f8802f90b44e89a79c407954ad97a03408142a4b",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_low_s17": {
+      "sha256": "0290e029bd745ea04507c0ef746780b3b0949a055affe02b89e1f6031b591b0e",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_low_s27": {
+      "sha256": "25d0b692a816d76b735e570e5a7e2ba8a434d6021e3d60c84c5980ffb6ea1b28",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_capacity_low_s7": {
+      "sha256": "c2ff7f9267daf6674427cdd062426053d06aa912a9b6a8dfc9576a89e733e8f7",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_capacity_low_s17": {
+      "sha256": "f855e11f472adb39b3c9784188c1047f246e0e382bc39d4fe323c3aea160273f",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_capacity_low_s27": {
+      "sha256": "f2703f6d920bd82d5c9973d99d3ee4c74d3ee84334ad8223037f105404b10668",
+      "reload_max_abs_error": 0.0
+    },
+    "cross_attention_low_s7": {
+      "sha256": "ae37ba71bc648f4b949dc67e4cd3cd39582391a5143c34b382cf6b75c6813ece",
+      "reload_max_abs_error": 0.0
+    },
+    "cross_attention_low_s17": {
+      "sha256": "962a280a91d774b1d5473fd56d86da7646f8a0d42909684d3149ecdcfae0ef6c",
+      "reload_max_abs_error": 0.0
+    },
+    "cross_attention_low_s27": {
+      "sha256": "3f6045974b090fe53284dce0ddffa1083e58e447b7c26323c8d050e37f0f35a8",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_no_low_s7": {
+      "sha256": "ebecc461e08a5b49d3638ebb319416b49dc8c52301f5ce2c0b8ece73b39f6b3d",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_no_low_s17": {
+      "sha256": "07ce2a5ece54edc2e3660cba1508afd050aac7d4e0dc807f7257b81b934b3476",
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_no_low_s27": {
+      "sha256": "51c8953e7e7c6100ce0b71a8589298f17197b560b6a1cc8246ca8d99a1150dbe",
+      "reload_max_abs_error": 0.0
+    }
+  },
+  "limitations": [
+    "Metadata-name and known audio groups, not certified real-world artist identities.",
+    "Interior seams with natural/gap/half-beat weak labels, not human ratings.",
+    "Release metadata is not verified original-recording era.",
+    "No full-song or generated-continuation evaluation in this run."
+  ]
+}

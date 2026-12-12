@@ -1,0 +1,905 @@
+{
+  "status": "completed",
+  "models": {
+    "mean_mlp_low_s7": {
+      "seconds": 105.01500000001397,
+      "seed": 7,
+      "best_epoch": 5,
+      "parameters": 66113,
+      "test": {
+        "auc_pooled_diagnostic": 0.715484619140625,
+        "matched_pair_accuracy": 0.7421875,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.83599853515625,
+            "matched_pair_accuracy": 0.859375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.594970703125,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.014137590866691122,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.715484619140625,
+            "matched_pair_accuracy": 0.7421875,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.83599853515625,
+                "matched_pair_accuracy": 0.859375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.594970703125,
+                "matched_pair_accuracy": 0.625,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.014137590866691122
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_low_s17": {
+      "seconds": 105.76500000001397,
+      "seed": 17,
+      "best_epoch": 9,
+      "parameters": 66113,
+      "test": {
+        "auc_pooled_diagnostic": 0.7122802734375,
+        "matched_pair_accuracy": 0.73046875,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.83087158203125,
+            "matched_pair_accuracy": 0.8515625,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.59368896484375,
+            "matched_pair_accuracy": 0.609375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.015456979001858903,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.7122802734375,
+            "matched_pair_accuracy": 0.73046875,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.83087158203125,
+                "matched_pair_accuracy": 0.8515625,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.59368896484375,
+                "matched_pair_accuracy": 0.609375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.015456979001858903
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_low_s27": {
+      "seconds": 103.92200000002049,
+      "seed": 27,
+      "best_epoch": 5,
+      "parameters": 66113,
+      "test": {
+        "auc_pooled_diagnostic": 0.725128173828125,
+        "matched_pair_accuracy": 0.7578125,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.8424072265625,
+            "matched_pair_accuracy": 0.859375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.60784912109375,
+            "matched_pair_accuracy": 0.65625,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.014560026989784092,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.725128173828125,
+            "matched_pair_accuracy": 0.7578125,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.8424072265625,
+                "matched_pair_accuracy": 0.859375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.60784912109375,
+                "matched_pair_accuracy": 0.65625,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.014560026989784092
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_capacity_low_s7": {
+      "seconds": 103.31299999999464,
+      "seed": 7,
+      "best_epoch": 3,
+      "parameters": 130573,
+      "test": {
+        "auc_pooled_diagnostic": 0.705657958984375,
+        "matched_pair_accuracy": 0.73828125,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.8228759765625,
+            "matched_pair_accuracy": 0.8515625,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.58843994140625,
+            "matched_pair_accuracy": 0.625,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.010650086255433658,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.705657958984375,
+            "matched_pair_accuracy": 0.73828125,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.8228759765625,
+                "matched_pair_accuracy": 0.8515625,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.58843994140625,
+                "matched_pair_accuracy": 0.625,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.010650086255433658
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_capacity_low_s17": {
+      "seconds": 103.43700000000536,
+      "seed": 17,
+      "best_epoch": 11,
+      "parameters": 130573,
+      "test": {
+        "auc_pooled_diagnostic": 0.6983642578125,
+        "matched_pair_accuracy": 0.7265625,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.79632568359375,
+            "matched_pair_accuracy": 0.84375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.60040283203125,
+            "matched_pair_accuracy": 0.609375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.018233132025514465,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.6983642578125,
+            "matched_pair_accuracy": 0.7265625,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.79632568359375,
+                "matched_pair_accuracy": 0.84375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.60040283203125,
+                "matched_pair_accuracy": 0.609375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.018233132025514465
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_capacity_low_s27": {
+      "seconds": 104.53099999998813,
+      "seed": 27,
+      "best_epoch": 5,
+      "parameters": 130573,
+      "test": {
+        "auc_pooled_diagnostic": 0.716766357421875,
+        "matched_pair_accuracy": 0.7734375,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.837158203125,
+            "matched_pair_accuracy": 0.84375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.59637451171875,
+            "matched_pair_accuracy": 0.703125,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.013463749317452312,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.716766357421875,
+            "matched_pair_accuracy": 0.7734375,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.837158203125,
+                "matched_pair_accuracy": 0.84375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.59637451171875,
+                "matched_pair_accuracy": 0.703125,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.013463749317452312
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "cross_attention_low_s7": {
+      "seconds": 114.95300000000861,
+      "seed": 7,
+      "best_epoch": 5,
+      "parameters": 133185,
+      "test": {
+        "auc_pooled_diagnostic": 0.722869873046875,
+        "matched_pair_accuracy": 0.75390625,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.86553955078125,
+            "matched_pair_accuracy": 0.8359375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.5802001953125,
+            "matched_pair_accuracy": 0.671875,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.008142014577363929,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.722869873046875,
+            "matched_pair_accuracy": 0.75390625,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.86553955078125,
+                "matched_pair_accuracy": 0.8359375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.5802001953125,
+                "matched_pair_accuracy": 0.671875,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.008142014577363929
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "cross_attention_low_s17": {
+      "seconds": 111.76600000000326,
+      "seed": 17,
+      "best_epoch": 3,
+      "parameters": 133185,
+      "test": {
+        "auc_pooled_diagnostic": 0.716552734375,
+        "matched_pair_accuracy": 0.78125,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.82550048828125,
+            "matched_pair_accuracy": 0.84375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.60760498046875,
+            "matched_pair_accuracy": 0.71875,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.004819617141038179,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.716552734375,
+            "matched_pair_accuracy": 0.78125,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.82550048828125,
+                "matched_pair_accuracy": 0.84375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.60760498046875,
+                "matched_pair_accuracy": 0.71875,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.004819617141038179
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "cross_attention_low_s27": {
+      "seconds": 111.90600000001723,
+      "seed": 27,
+      "best_epoch": 5,
+      "parameters": 133185,
+      "test": {
+        "auc_pooled_diagnostic": 0.73626708984375,
+        "matched_pair_accuracy": 0.76171875,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.86199951171875,
+            "matched_pair_accuracy": 0.84375,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.61053466796875,
+            "matched_pair_accuracy": 0.6796875,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.007535992655903101,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.73626708984375,
+            "matched_pair_accuracy": 0.76171875,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.86199951171875,
+                "matched_pair_accuracy": 0.84375,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.61053466796875,
+                "matched_pair_accuracy": 0.6796875,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.007535992655903101
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_no_low_s7": {
+      "seconds": 102.90600000001723,
+      "seed": 7,
+      "best_epoch": 3,
+      "parameters": 65729,
+      "test": {
+        "auc_pooled_diagnostic": 0.521240234375,
+        "matched_pair_accuracy": 0.59765625,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.5201416015625,
+            "matched_pair_accuracy": 0.6328125,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.5223388671875,
+            "matched_pair_accuracy": 0.5625,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.002278253979360064,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.521240234375,
+            "matched_pair_accuracy": 0.59765625,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.5201416015625,
+                "matched_pair_accuracy": 0.6328125,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.5223388671875,
+                "matched_pair_accuracy": 0.5625,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.002278253979360064
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_no_low_s17": {
+      "seconds": 102.82800000000861,
+      "seed": 17,
+      "best_epoch": 1,
+      "parameters": 65729,
+      "test": {
+        "auc_pooled_diagnostic": 0.503143310546875,
+        "matched_pair_accuracy": 0.515625,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.51611328125,
+            "matched_pair_accuracy": 0.578125,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.49017333984375,
+            "matched_pair_accuracy": 0.453125,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.0015515376192828019,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.503143310546875,
+            "matched_pair_accuracy": 0.515625,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.51611328125,
+                "matched_pair_accuracy": 0.578125,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.49017333984375,
+                "matched_pair_accuracy": 0.453125,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.0015515376192828019
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    },
+    "mean_mlp_no_low_s27": {
+      "seconds": 103.40599999998813,
+      "seed": 27,
+      "best_epoch": 12,
+      "parameters": 65729,
+      "test": {
+        "auc_pooled_diagnostic": 0.53692626953125,
+        "matched_pair_accuracy": 0.6484375,
+        "matched_anchors": 64,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.54803466796875,
+            "matched_pair_accuracy": 0.7421875,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          },
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.52581787109375,
+            "matched_pair_accuracy": 0.5546875,
+            "matched_anchors": 64,
+            "n_negative": 128,
+            "n_positive": 128
+          }
+        },
+        "production_view_score_range_mean": 0.011760992691658126,
+        "by_boundary_type": {
+          "interior": {
+            "auc_pooled_diagnostic": 0.53692626953125,
+            "matched_pair_accuracy": 0.6484375,
+            "matched_anchors": 64,
+            "by_negative_kind": {
+              "native_half_beat_offset": {
+                "auc_matched_positives": 0.54803466796875,
+                "matched_pair_accuracy": 0.7421875,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              },
+              "native_same_clip_gap": {
+                "auc_matched_positives": 0.52581787109375,
+                "matched_pair_accuracy": 0.5546875,
+                "matched_anchors": 64,
+                "n_negative": 128,
+                "n_positive": 128
+              }
+            },
+            "production_view_score_range_mean": 0.011760992691658126
+          }
+        }
+      },
+      "runtime": {
+        "torch_version": "2.11.0+cu128",
+        "device_requested": "cuda",
+        "device_resolved": "cuda:0",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "reload_max_abs_error": 0.0
+    }
+  },
+  "manifest_sha256": "1cd780cbad20936c24b3face2eb6e361b500a8d271ba8908fc1d10fc31b96d15",
+  "run_kind": "music4all_group_training",
+  "data_audit": {
+    "examples": 3072,
+    "feature_dim": 768,
+    "feature_recipe": "mert95m_12af_tf447_batch7_24k4s_fade25_low6_guard8_music4all_v1",
+    "split_policy": "music4all_metadata_groups",
+    "split_claim": "metadata_name_and_known_audio_group_disjoint",
+    "artist_identity_status": "unknown",
+    "evidence": [
+      "music4all_weak"
+    ],
+    "counts": [
+      {
+        "split": "test",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "natural",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "test",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "train",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "natural",
+        "view": "clean",
+        "n": 384
+      },
+      {
+        "split": "train",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 384
+      },
+      {
+        "split": "valid",
+        "kind": "native_half_beat_offset",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "native_half_beat_offset",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "native_same_clip_gap",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "native_same_clip_gap",
+        "view": "right_bandlimit",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "natural",
+        "view": "clean",
+        "n": 64
+      },
+      {
+        "split": "valid",
+        "kind": "natural",
+        "view": "right_bandlimit",
+        "n": 64
+      }
+    ]
+  },
+  "source_counts": {
+    "train": 384,
+    "valid": 64,
+    "test": 64
+  },
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "epochs": 20,
+  "batch_groups": 32,
+  "limitations": [
+    "Metadata-name and known audio groups, not certified real-world artist identities.",
+    "Interior seams with natural/gap/half-beat weak labels, not human ratings.",
+    "Release metadata is not verified original-recording era.",
+    "No full-song or generated-continuation evaluation in this run."
+  ],
+  "aggregate": {
+    "mean_mlp_low": {
+      "matched_pair_accuracy_seeds": [
+        0.7421875,
+        0.73046875,
+        0.7578125
+      ],
+      "mean": 0.7434895833333334,
+      "sample_std": 0.013718299157360338
+    },
+    "mean_mlp_capacity_low": {
+      "matched_pair_accuracy_seeds": [
+        0.73828125,
+        0.7265625,
+        0.7734375
+      ],
+      "mean": 0.74609375,
+      "sample_std": 0.024394523431243743
+    },
+    "cross_attention_low": {
+      "matched_pair_accuracy_seeds": [
+        0.75390625,
+        0.78125,
+        0.76171875
+      ],
+      "mean": 0.765625,
+      "sample_std": 0.014084184669781208
+    },
+    "mean_mlp_no_low": {
+      "matched_pair_accuracy_seeds": [
+        0.59765625,
+        0.515625,
+        0.6484375
+      ],
+      "mean": 0.5872395833333334,
+      "sample_std": 0.06701619391905089
+    }
+  },
+  "training_seconds": 1283.0310000000172
+}

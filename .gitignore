@@ -39,3 +39,8 @@ __pycache__/
 
 # Deliberately shared, short listening stimuli for the current pilot
 !/research/2026-12-05/module1-real-pilot/runs/real_audio_pilot_v1/listening_audit/*.wav
+
+# Reviewer packets and raw reviewer logs stay local (copies of code and results, account names)
+**/refine-logs/raw/
+/research/2026-12-12/scorer-v2/packet/
+/research/2026-12-12/scorer-v3/packet/

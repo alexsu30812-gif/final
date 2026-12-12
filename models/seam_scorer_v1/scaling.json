@@ -1,0 +1,43 @@
+{
+ "scorer": "v1",
+ "source": "outputs/key_tempo_20261207",
+ "note": "per head (mean, SD) of the logits that 0 and 1 stand for; v1: its synthetic test seams, others: R_cal",
+ "scaling": {
+  "joint_attention_s7": [
+   -4.258847860433329,
+   5.9218516184845615
+  ],
+  "joint_attention_s17": [
+   -5.510041478604945,
+   8.478554055490052
+  ],
+  "joint_attention_s27": [
+   -11.457601039849544,
+   14.678074766269038
+  ],
+  "joint_mlp_s7": [
+   -7.113818617480208,
+   10.866360302196414
+  ],
+  "joint_mlp_s17": [
+   -3.574521742819403,
+   6.4757530774105785
+  ],
+  "joint_mlp_s27": [
+   -19.081385316294757,
+   26.15523246541168
+  ],
+  "apart_attention_s7": [
+   -5.087714763722167,
+   8.292349174908482
+  ],
+  "apart_attention_s17": [
+   -9.61394420261181,
+   13.755187618929149
+  ],
+  "apart_attention_s27": [
+   -14.682285787337321,
+   18.491662892744944
+  ]
+ }
+}

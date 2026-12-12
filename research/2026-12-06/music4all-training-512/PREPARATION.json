@@ -1,0 +1,19 @@
+{
+  "status": "prepared",
+  "accepted": {
+    "train": 384,
+    "valid": 64,
+    "test": 64
+  },
+  "quotas": {
+    "train": 384,
+    "valid": 64,
+    "test": 64
+  },
+  "examples": 3072,
+  "rejected": 4,
+  "elapsed_seconds": 150.65700000000652,
+  "seconds_per_source": 0.29425195312501273,
+  "feature_bytes": 2622397289,
+  "manifest_sha256": "1cd780cbad20936c24b3face2eb6e361b500a8d271ba8908fc1d10fc31b96d15"
+}

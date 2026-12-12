@@ -1,0 +1,44 @@
+{
+  "scope": "dataset release metadata only, not verified original recording era",
+  "by_split": {
+    "train": {
+      "sources": 384,
+      "release_decades": {
+        "2010s": 240,
+        "1990s": 38,
+        "1980s": 23,
+        "2000s": 68,
+        "1970s": 11,
+        "1960s": 4
+      },
+      "languages": {
+        "en": 384
+      }
+    },
+    "valid": {
+      "sources": 64,
+      "release_decades": {
+        "2010s": 37,
+        "1990s": 8,
+        "2000s": 14,
+        "1970s": 3,
+        "1980s": 2
+      },
+      "languages": {
+        "en": 64
+      }
+    },
+    "test": {
+      "sources": 64,
+      "release_decades": {
+        "2000s": 16,
+        "2010s": 38,
+        "1970s": 4,
+        "1990s": 6
+      },
+      "languages": {
+        "en": 64
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+v1 {'T1': False, 'T2': True, 'T3': True, 'T4': False, 'T5': True} passed 3
+v2 {'T1': False, 'T2': True, 'T3': False, 'T4': True, 'T5': True} passed 3
+n4 {'T1': False, 'T2': True, 'T3': True, 'T4': False, 'T5': True} passed 3
+v3 {'T1': False, 'T2': False, 'T3': True, 'T4': True, 'T5': True} passed 3
+checked; problems: none

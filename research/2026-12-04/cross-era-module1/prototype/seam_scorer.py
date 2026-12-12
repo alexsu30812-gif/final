@@ -53,7 +53,7 @@ def load_features(row):
 
 
 def audit(rows, require_labels=True, split_policy="artist_disjoint"):
-    if split_policy not in {"artist_disjoint", "clip_only_pilot"}:
+    if split_policy not in {"artist_disjoint", "clip_only_pilot", "music4all_metadata_groups"}:
         raise ValueError("unknown split policy")
     owners, contents, anchors, ids, views, dimensions = {}, {}, {}, set(), set(), set()
     production_params, unknown_artists = {}, False
@@ -66,8 +66,23 @@ def audit(rows, require_labels=True, split_policy="artist_disjoint"):
             raise ValueError("split must be train/valid/test; label must be binary")
         if row["boundary_type"] not in {"boundary", "interior"}:
             raise ValueError("boundary_type must be boundary/interior")
-        if row["evidence"] not in {"synthetic_smoke", "real_cached", "real_audio_pilot"}:
+        if row["evidence"] not in {"synthetic_smoke", "real_cached", "real_audio_pilot", "music4all_weak"}:
             raise ValueError("unknown evidence type")
+        metadata_policy = split_policy == "music4all_metadata_groups"
+        if (row["evidence"] == "music4all_weak") != metadata_policy:
+            raise ValueError("music4all_weak requires explicit music4all_metadata_groups policy")
+        if metadata_policy:
+            if row.get("artist_identity_status") != "metadata_name_only" or row["artist_ids"] != [None, None]:
+                raise ValueError("Music4All artist identity must remain explicitly unknown")
+            for key in ["source_group_ids", "artist_name_keys", "source_audio_sha256"]:
+                values = row.get(key)
+                if not isinstance(values, list) or len(values) != 2 or not all(isinstance(v, str) and v.strip() for v in values):
+                    raise ValueError(f"{key} requires two nonempty evidence values")
+                for value in values:
+                    identity = (key, value)
+                    if identity in owners and owners[identity] != row["split"]:
+                        raise ValueError(f"cross-split leakage: {identity}")
+                    owners[identity] = row["split"]
         if row["evidence"] == "real_audio_pilot" and split_policy != "clip_only_pilot":
             raise ValueError("real_audio_pilot requires explicit clip_only_pilot policy")
         if split_policy == "clip_only_pilot" and row["evidence"] != "real_audio_pilot":
@@ -76,7 +91,7 @@ def audit(rows, require_labels=True, split_policy="artist_disjoint"):
             if not isinstance(row[key], list) or len(row[key]) != 2:
                 raise ValueError(f"{key} must contain ordered left/right IDs")
             for item in row[key]:
-                if key == "artist_ids" and item is None and split_policy == "clip_only_pilot":
+                if key == "artist_ids" and item is None and split_policy in {"clip_only_pilot", "music4all_metadata_groups"}:
                     unknown_artists = True
                     continue
                 if not isinstance(item, str) or not item.strip():
@@ -122,7 +137,9 @@ def audit(rows, require_labels=True, split_policy="artist_disjoint"):
     return {"examples": len(rows), "feature_dim": dimensions.pop(),
             "feature_recipe": recipes.pop(),
             "split_policy": split_policy,
-            "split_claim": "clip_disjoint_only" if split_policy == "clip_only_pilot" else "artist_disjoint_by_declared_ids",
+            "split_claim": ("clip_disjoint_only" if split_policy == "clip_only_pilot"
+                            else "metadata_name_and_known_audio_group_disjoint" if split_policy == "music4all_metadata_groups"
+                            else "artist_disjoint_by_declared_ids"),
             "artist_identity_status": "unknown" if unknown_artists else "declared",
             "evidence": sorted({r["evidence"] for r in rows}),
             "counts": [{"split": k[0], "kind": k[1], "view": k[2], "n": v}
@@ -359,7 +376,8 @@ def train(manifest, out, architecture="mean_mlp", epochs=5, seed=7, width=64,
                           [s for r, s in zip(splits["test"], test_scores) if r["boundary_type"] == boundary])
         for boundary in sorted({r["boundary_type"] for r in splits["test"]})}
     run_kind = ("pipeline_validation" if "synthetic_smoke" in audited["evidence"]
-                else "real_audio_pilot" if split_policy == "clip_only_pilot" else "weak_label_experiment")
+                else "real_audio_pilot" if split_policy == "clip_only_pilot"
+                else "music4all_group_training" if split_policy == "music4all_metadata_groups" else "weak_label_experiment")
     report = {"run_kind": run_kind,
               "runtime": runtime,
               "data_audit": audited, "config": config, "parameters": sum(p.numel() for p in model.parameters()),
@@ -412,7 +430,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-low", action="store_true")
     parser.add_argument("--invariance-weight", type=float, default=0.2)
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--split-policy", choices=["artist_disjoint", "clip_only_pilot"], default="artist_disjoint")
+    parser.add_argument("--split-policy", choices=["artist_disjoint", "clip_only_pilot", "music4all_metadata_groups"], default="artist_disjoint")
     args = parser.parse_args()
     torch.set_num_threads(2)
     if args.command == "spine":

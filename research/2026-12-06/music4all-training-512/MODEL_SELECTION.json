@@ -1,0 +1,13 @@
+{
+  "criterion": "neural family: mean best-valid matched pair accuracy across predeclared seeds; seed7 fixed for example checkpoint",
+  "neural_valid_means": {
+    "mean_mlp_low": 0.74609375,
+    "mean_mlp_capacity_low": 0.7486979166666666,
+    "cross_attention_low": 0.7890625,
+    "mean_mlp_no_low": 0.5572916666666666
+  },
+  "selected_neural_family": "cross_attention_low",
+  "example_seed": 7,
+  "checkpoint_relative_to_run": "cross_attention_low_s7/checkpoint.pt",
+  "test_used_to_select": false
+}

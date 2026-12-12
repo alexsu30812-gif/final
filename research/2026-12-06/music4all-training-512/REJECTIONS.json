@@ -1,0 +1,26 @@
+[
+  {
+    "accepted": false,
+    "source_id": "EeK8RGT57AXJii2A",
+    "split": "train",
+    "reason": "ValueError: beat estimate rejected: interval MAD/median 0.139535 > 0.12"
+  },
+  {
+    "accepted": false,
+    "source_id": "oy8PuH9r2l1J4QAG",
+    "split": "train",
+    "reason": "ValueError: beat estimate rejected: interval MAD/median 0.133333 > 0.12"
+  },
+  {
+    "accepted": false,
+    "source_id": "SgtbPu9T1YJCIJKC",
+    "split": "train",
+    "reason": "ValueError: beat estimate rejected: silent audio"
+  },
+  {
+    "accepted": false,
+    "source_id": "zRaqhNFPOT5Foudn",
+    "split": "train",
+    "reason": "ValueError: beat estimate rejected: fewer than four beats (3)"
+  }
+]

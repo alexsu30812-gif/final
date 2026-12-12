@@ -1,0 +1,38 @@
+{
+ "counts": {
+  "train anchors": 768,
+  "train no key_tempo draw (rejected there)": 22,
+  "train partner_key dropped (shift did not lower chroma similarity)": 505,
+  "train rejected: beat estimate rejected: interval MAD/median 0.1250": 1,
+  "train rejected: beat estimate rejected: interval MAD/median 0.1282": 1,
+  "train rejected: beat estimate rejected: interval MAD/median 0.1304": 1,
+  "train rejected: beat estimate rejected: interval MAD/median 0.1538": 1,
+  "valid anchors": 128,
+  "valid cross partner tempo gap over 6 %": 2,
+  "valid no key_tempo draw (rejected there)": 6,
+  "valid partner_key dropped (shift did not lower chroma similarity)": 84,
+  "valid same partner tempo gap over 6 %": 2
+ },
+ "rows": {
+  "train cross partner_key": 492,
+  "train cross partner_moved": 744,
+  "train cross partner_off": 744,
+  "train cross partner_tempo": 744,
+  "train same partner_key": 491,
+  "train same partner_moved": 744,
+  "train same partner_off": 744,
+  "train same partner_tempo": 744,
+  "valid cross partner_key": 78,
+  "valid cross partner_moved": 120,
+  "valid cross partner_off": 120,
+  "valid cross partner_tempo": 120,
+  "valid same partner_key": 78,
+  "valid same partner_moved": 120,
+  "valid same partner_off": 120,
+  "valid same partner_tempo": 120
+ },
+ "unique_sides": 12007,
+ "valid_cross_clean_rows_matching_controls": 438,
+ "max_low_feature_gap_to_controls": 0.0,
+ "seconds": 444
+}

@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-06",
+  "source": "User-provided local Downloads/music4all.zip",
+  "archive_bytes": 51727515191,
+  "archive_entries": 218548,
+  "audio_ids": 109269,
+  "lyric_ids": 109269,
+  "audio_lyric_unpaired": 0,
+  "metadata_tables": [
+    {
+      "name": "id_information.csv",
+      "rows": 109269,
+      "columns": [
+        "id",
+        "artist",
+        "song",
+        "album_name"
+      ],
+      "bytes": 7000455,
+      "sha256": "11b7638e54c6f1bbb69746a087dcc62622cc9f04a7d3de13e98ffd073685be59",
+      "zip_crc32": "4fcfd860",
+      "duplicate_ids": 0,
+      "rows_with_extra_columns": 0,
+      "audio_ids_missing_from_table": 0,
+      "table_ids_without_audio": 0
+    },
+    {
+      "name": "id_metadata.csv",
+      "rows": 109269,
+      "columns": [
+        "id",
+        "spotify_id",
+        "popularity",
+        "release",
+        "danceability",
+        "energy",
+        "key",
+        "mode",
+        "valence",
+        "tempo",
+        "duration_ms"
+      ],
+      "bytes": 10623829,
+      "sha256": "7870141a7ebb88165c8cc48753afc846429b2aa22a7737dfcfc4114d504808c0",
+      "zip_crc32": "e22dd41a",
+      "duplicate_ids": 0,
+      "rows_with_extra_columns": 0,
+      "audio_ids_missing_from_table": 0,
+      "table_ids_without_audio": 0
+    },
+    {
+      "name": "id_genres.csv",
+      "rows": 109269,
+      "columns": [
+        "id",
+        "genres"
+      ],
+      "bytes": 4217908,
+      "sha256": "bc66fd15269726887acd74fe9cab25689fb52bd6da066fa97fb215164aec3cae",
+      "zip_crc32": "5d6fd656",
+      "duplicate_ids": 0,
+      "rows_with_extra_columns": 0,
+      "audio_ids_missing_from_table": 0,
+      "table_ids_without_audio": 0
+    },
+    {
+      "name": "id_lang.csv",
+      "rows": 109269,
+      "columns": [
+        "id",
+        "lang"
+      ],
+      "bytes": 2270153,
+      "sha256": "4d622b8a8f25130c2737a383e70ee1bfd117f21174483e618fab928d3634091b",
+      "zip_crc32": "8f42498f",
+      "duplicate_ids": 0,
+      "rows_with_extra_columns": 0,
+      "audio_ids_missing_from_table": 0,
+      "table_ids_without_audio": 0
+    },
+    {
+      "name": "id_tags.csv",
+      "rows": 109269,
+      "columns": [
+        "id",
+        "tags"
+      ],
+      "bytes": 6485756,
+      "sha256": "df763fa4034efd811d4721338e060be2bf7dd963ba76516b721d92fc5c21ff1a",
+      "zip_crc32": "c7436493",
+      "duplicate_ids": 0,
+      "rows_with_extra_columns": 0,
+      "audio_ids_missing_from_table": 0,
+      "table_ids_without_audio": 0
+    }
+  ],
+  "source_catalog_rows": 109269,
+  "artist_name_groups": 16265,
+  "english_rows": 84103,
+  "metadata_grouping": {
+    "spotify_duplicate_groups": 3999,
+    "rows_in_spotify_duplicate_groups": 8332,
+    "duplicate_groups_with_different_artist_names": 230,
+    "duplicate_groups_with_different_song_names": 3790,
+    "artist_name_groups": 16265,
+    "source_rows": 109269,
+    "split_assigned": false
+  },
+  "release_decades": {
+    "1890s": 1,
+    "1900s": 1,
+    "1920s": 7,
+    "1930s": 28,
+    "1940s": 13,
+    "1950s": 365,
+    "1960s": 2187,
+    "1970s": 5133,
+    "1980s": 6345,
+    "1990s": 11269,
+    "2000s": 25409,
+    "2010s": 58511
+  },
+  "sample_audio": [
+    {
+      "source_id": "Se5kfHlNvAygLjYA",
+      "seconds": 30,
+      "sample_rate": 48000,
+      "channels": 2,
+      "finite": true,
+      "sha256": "a95fbc903fe16c2e50dc89a6249eb7303e8d4a967709e2aac7bca94ed68d5124",
+      "release_year_metadata": 1969
+    },
+    {
+      "source_id": "qxgl2POAqWAMmLyV",
+      "seconds": 30,
+      "sample_rate": 48000,
+      "channels": 2,
+      "finite": true,
+      "sha256": "b7bf656158f5212b70ba32765dd6200a8ef6d71cc9c831a9bfa22e77da760469",
+      "release_year_metadata": 1973
+    },
+    {
+      "source_id": "8cY5YVAla8W42yDI",
+      "seconds": 30,
+      "sample_rate": 48000,
+      "channels": 2,
+      "finite": true,
+      "sha256": "ad7e2c8daccbd54f3576d4a9a13f11678bd36254f13df8eb541e0ae8c3af992d",
+      "release_year_metadata": 1985
+    },
+    {
+      "source_id": "5NYUSHtddfc97uzx",
+      "seconds": 30,
+      "sample_rate": 44100,
+      "channels": 2,
+      "finite": true,
+      "sha256": "c54de9af6e4f0de9ede1105d41c5206cbee0281501a871d9d3f4cba8433f0259",
+      "release_year_metadata": 1998
+    },
+    {
+      "source_id": "L03rVuzJmEYWQnMV",
+      "seconds": 30,
+      "sample_rate": 48000,
+      "channels": 2,
+      "finite": true,
+      "sha256": "daa77413728c37957da4c9c17e734b229bf8b2f8ff036c58a40c6fad33f57110",
+      "release_year_metadata": 2008
+    },
+    {
+      "source_id": "vSbDiQWwWjo6GuXC",
+      "seconds": 30,
+      "sample_rate": 44100,
+      "channels": 2,
+      "finite": true,
+      "sha256": "dfedc85ec540cf8e85e7419a4d07e1100b2f45bbf8d16796ad2f30f0fe70d52d",
+      "release_year_metadata": 2015
+    },
+    {
+      "source_id": "CVmc1u3DeSkZfKxG",
+      "seconds": 30,
+      "sample_rate": 48000,
+      "channels": 2,
+      "finite": true,
+      "sha256": "57a7f67e0f5065f5fb4e9bee3d97b4ba17a51aa5bd23f8da71f8cc0e4e9343b5",
+      "release_year_metadata": 2015
+    },
+    {
+      "source_id": "CzlZnPblFAlKi8rd",
+      "seconds": 30,
+      "sample_rate": 48000,
+      "channels": 2,
+      "finite": true,
+      "sha256": "275af573401f25e4ce586c4d60f5973eef283a27c4504c6acf033723407e9c0c",
+      "release_year_metadata": 2014
+    }
+  ],
+  "local_data_root": "data/local/music4all",
+  "source_catalog": "data/local/music4all/sources.jsonl",
+  "decoded_audio_probes": 8,
+  "full_archive_integrity_tested": false,
+  "source_splits_assigned": false,
+  "verified_recording_families_assigned": false,
+  "formal_data_status": "metadata import complete; family identities and verified section boundaries still pending",
+  "feature_probe": {
+    "status": "passed",
+    "device": "cuda",
+    "mert_revision": "12af15fef9d0ac838c3f475bfbbf26d2060dd4f5",
+    "left_shape": [
+      299,
+      768
+    ],
+    "right_shape": [
+      299,
+      768
+    ],
+    "low_status": "passed",
+    "finite": true,
+    "cache_recipe": "music4all_import_mert95m12af_tf447_smoke_v1",
+    "runtime": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.47.1",
+      "librosa": "0.11.0",
+      "soundfile": "0.14.0",
+      "scipy": "1.15.3"
+    },
+    "same_runtime_as_prior_pilot": false,
+    "scope": "one fixed interior anchor engineering smoke; no training or scoring"
+  }
+}

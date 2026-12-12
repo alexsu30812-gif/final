@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "entrypoint": "tools/module1.py score-cached",
+  "checkpoint": "cross_attention_low_s7/checkpoint.pt",
+  "device": "cuda",
+  "examples": 384,
+  "all_finite": true,
+  "all_ids_match": true,
+  "max_abs_score_difference": 0,
+  "split_policy": "music4all_metadata_groups"
+}

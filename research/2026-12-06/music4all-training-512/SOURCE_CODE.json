@@ -1,0 +1,14 @@
+{
+  "base_commit": "12f0b7141fe2ff8c1c1e7930522a2fd083130d04",
+  "working_tree": "module1-gpu",
+  "changes_committed": false,
+  "source_sha256": {
+    "tools/music4all_training.py": "40d5a5aab468d9d7ae4eaeeb8290af7c0db8144fe260b4fb12d57eeaf976d89b",
+    "tools/test_music4all_training.py": "85ef6f5861c7a8ea341bbc50eff97d9344c19e68121576b72a1da14b8f3a2484",
+    "research/2026-12-04/cross-era-module1/prototype/seam_scorer.py": "57ca27335fbf231502b1daa3280a5c9d24d140adb37200e1f239862767db64ee",
+    "research/2026-12-04/cross-era-module1/prototype/audio_features.py": "6c1537cd32f6401ba2393ebc8723cc00b4036cabc37daaa3b44d6271f1c0946b",
+    "research/2026-12-04/cross-era-module1/prototype/run_real_pilot.py": "57a7b7ec6dd11f72f5f6e14cf0f4b44b408f38c3e2514d2746cd068a111f6e1e"
+  },
+  "launch_cache_override": ".cache/torchinductor",
+  "source_and_feature_inputs_unchanged_after_training_started": true
+}

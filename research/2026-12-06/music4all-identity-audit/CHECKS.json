@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "verified_on": "2026-12-06",
+  "source_rows": 109269,
+  "candidate_groups": 1532,
+  "candidate_files_hashed": 3258,
+  "candidate_bytes_hashed": 1556537618,
+  "exact_byte_groups": 1531,
+  "source_rows_in_exact_groups": 3256,
+  "redundant_exact_byte_rows": 1725,
+  "audio_units_after_known_byte_dedup": 107544,
+  "exact_groups_across_spotify_ids": 611,
+  "exact_groups_different_artist_text": 207,
+  "exact_groups_different_song_text": 1344,
+  "exact_groups_different_artist_and_song_text": 43,
+  "metadata_review_groups": 1508,
+  "crc_size_false_positive_groups": [
+    {
+      "crc32": "8308c3af",
+      "bytes": 480621,
+      "source_ids": [
+        "5jMqi9NLmuzz3xER",
+        "CDvYRwpqML7rTr76"
+      ],
+      "sha256_by_source": {
+        "5jMqi9NLmuzz3xER": "aea8c98490cccca302ddcaeaf881c1f8671d2f1706c1e69ff111f766aff9c40a",
+        "CDvYRwpqML7rTr76": "6fc59d5d0f3aff2f357a7bdbff7c22d74665be292f230e088048a05ea273954e"
+      }
+    }
+  ],
+  "metadata_artist_name_groups": 16265,
+  "leakage_blocks": 16084,
+  "source_to_block_rows": 109269,
+  "largest_block_source_rows": 2321,
+  "largest_block_artist_name_keys": 58,
+  "spotify_review_groups": 3999,
+  "cross_block_spotify_groups": 65,
+  "cross_block_spotify_source_rows": 141,
+  "diagnostic_pairs": 26,
+  "diagnostic_decoded_files": 52,
+  "diagnostic_equal_pairs": 16,
+  "diagnostic_duration_seconds_min": 29.999954648526078,
+  "diagnostic_duration_seconds_max": 30.0,
+  "known_constraint_violations": 0,
+  "all_split_fields_null": true,
+  "verified_artist_identity_claim": false,
+  "recording_family_identity_claim": false,
+  "formal_split_ready": false,
+  "whole_archive_payload_checked": false,
+  "whole_archive_decode_checked": false,
+  "checks": [
+    "candidate IDs match ZIP CRC+size candidates",
+    "per-file bytes agree with ZIP index and CRC checks",
+    "exact groups recomputed from saved SHA-256 file measurements",
+    "all 109269 canonical mappings checked",
+    "all 109269 leakage mappings checked",
+    "normalized artist-name metadata groups and exact byte groups stay in one block",
+    "Spotify review membership and cross-block flags recomputed",
+    "52 diagnostic decodes finite/non-silent; 26 equality flags checked; overlapping byte hashes cross-checked"
+  ],
+  "local_artifact_sha256": {
+    "exact_byte_audit_20261206/hashed_files.jsonl": "f7e635e8bdea91bcccc790b974771f1ecd2bb04e2731a11ca39d6479f1b41e92",
+    "exact_byte_audit_20261206/exact_byte_groups.jsonl": "f867697076c781af4156fb7d77650c1b0348e38087c976baaad97c560495ce9e",
+    "exact_byte_audit_20261206/source_audio_canonical_map.jsonl": "815b110fea83186b09f6e6553a83e0eeefde742d08ed5d966a8c908545847f85",
+    "exact_byte_audit_20261206/SUMMARY.json": "b5be1a91eb42ea4f56e40aae27beb4fe3faccdebaf781e9afa172df2b3b6d58a",
+    "leakage_blocks_20261206/leakage_blocks.jsonl": "eda91601257689efa7ee5e21833853d5698b2ab2323c2bfaaa829dd2644acdc9",
+    "leakage_blocks_20261206/source_leakage_index.jsonl": "9fb26a0c9ca9237472c85f72e2c1880d9587307be09f1679a3100c8d107c0ede",
+    "leakage_blocks_20261206/spotify_identity_review_queue.jsonl": "591886fbbc0251027fa178e88b45078aa645e160f5bec18ac8d5a735d4c8edf2",
+    "leakage_blocks_20261206/SUMMARY.json": "0e9f3ba4b015672d2956123c56bc6d2a744b40ae6708aa70e7801a59ffd7eee7",
+    "leakage_blocks_20261206/exact_audio_metadata_review.jsonl": "263d28a920d4bcf25e01d8d12de79353ccf8dcca7b69df09833dc211953d55a5",
+    "leakage_blocks_20261206/cross_block_spotify_review.tsv": "67e0b47d1dc588ef8efc339019b13f9889f81b51bbefeca3072f00acfd4c15d0",
+    "identity_audit_20261206/file_measurements.json": "b33423cbed3e59800e1a8cfeb0333649849972ae1da0cc630dc8d2979e78c467",
+    "identity_audit_20261206/pair_results.json": "bc0ebfc1997d2b36ae768ba2a926672cd5711117a56ebbacef9fbee0930aa7d7",
+    "identity_audit_20261206/SUMMARY.json": "0258cedf7e85f6ea836f29b60b034ebe8d4b9618c1d39d546566cf4561cbd509"
+  }
+}

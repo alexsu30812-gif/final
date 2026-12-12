@@ -1,0 +1,110 @@
+{
+  "native_same_clip_gap": {
+    "test_anchor_views": 128,
+    "locally_matched_anchor_views": 81,
+    "rms_delta_abs_median_db": 1.1233580112457275,
+    "difference_energy_delta_abs_median_db": 0.9201751396789792,
+    "criterion": "abs candidate-vs-natural RMS-jump delta <=2dB and seam difference-energy ratio <=3dB; post-hoc diagnostic only",
+    "baseline_subset": {
+      "mert_cosine": {
+        "auc_pooled_diagnostic": 0.46044810242341105,
+        "matched_pair_accuracy": 0.3902439024390244,
+        "matched_anchors": 41,
+        "by_negative_kind": {
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.46044810242341105,
+            "matched_pair_accuracy": 0.3902439024390244,
+            "matched_anchors": 41,
+            "n_negative": 81,
+            "n_positive": 81
+          }
+        },
+        "production_view_score_range_mean": 0.001709601902412028
+      },
+      "low_only_logistic": {
+        "auc_pooled_diagnostic": 0.6218564243255602,
+        "matched_pair_accuracy": 0.7195121951219512,
+        "matched_anchors": 41,
+        "by_negative_kind": {
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.6218564243255602,
+            "matched_pair_accuracy": 0.7195121951219512,
+            "matched_anchors": 41,
+            "n_negative": 81,
+            "n_positive": 81
+          }
+        },
+        "production_view_score_range_mean": 0.008960137632409352
+      },
+      "artifact_only_logistic": {
+        "auc_pooled_diagnostic": 0.5194330132601738,
+        "matched_pair_accuracy": 0.6341463414634146,
+        "matched_anchors": 41,
+        "by_negative_kind": {
+          "native_same_clip_gap": {
+            "auc_matched_positives": 0.5194330132601738,
+            "matched_pair_accuracy": 0.6341463414634146,
+            "matched_anchors": 41,
+            "n_negative": 81,
+            "n_positive": 81
+          }
+        },
+        "production_view_score_range_mean": 0.0010145138433709656
+      }
+    }
+  },
+  "native_half_beat_offset": {
+    "test_anchor_views": 128,
+    "locally_matched_anchor_views": 79,
+    "rms_delta_abs_median_db": 1.2291603684425354,
+    "difference_energy_delta_abs_median_db": 0.6832958825609976,
+    "criterion": "abs candidate-vs-natural RMS-jump delta <=2dB and seam difference-energy ratio <=3dB; post-hoc diagnostic only",
+    "baseline_subset": {
+      "mert_cosine": {
+        "auc_pooled_diagnostic": 0.5058484217272873,
+        "matched_pair_accuracy": 0.5952380952380952,
+        "matched_anchors": 42,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.5058484217272873,
+            "matched_pair_accuracy": 0.5952380952380952,
+            "matched_anchors": 42,
+            "n_negative": 79,
+            "n_positive": 79
+          }
+        },
+        "production_view_score_range_mean": 0.001997669236744053
+      },
+      "low_only_logistic": {
+        "auc_pooled_diagnostic": 0.8913635635314853,
+        "matched_pair_accuracy": 0.8571428571428571,
+        "matched_anchors": 42,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.8913635635314853,
+            "matched_pair_accuracy": 0.8571428571428571,
+            "matched_anchors": 42,
+            "n_negative": 79,
+            "n_positive": 79
+          }
+        },
+        "production_view_score_range_mean": 0.00797079102317932
+      },
+      "artifact_only_logistic": {
+        "auc_pooled_diagnostic": 0.5153020349302997,
+        "matched_pair_accuracy": 0.6190476190476191,
+        "matched_anchors": 42,
+        "by_negative_kind": {
+          "native_half_beat_offset": {
+            "auc_matched_positives": 0.5153020349302997,
+            "matched_pair_accuracy": 0.6190476190476191,
+            "matched_anchors": 42,
+            "n_negative": 79,
+            "n_positive": 79
+          }
+        },
+        "production_view_score_range_mean": 0.0007210476409422927
+      }
+    }
+  }
+}

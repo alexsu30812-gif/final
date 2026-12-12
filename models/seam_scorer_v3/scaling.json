@@ -1,0 +1,43 @@
+{
+ "scorer": "v3",
+ "source": "outputs/scorer_v3_20261212/v3",
+ "note": "per head (mean, SD) of the logits that 0 and 1 stand for; v1: its synthetic test seams, others: R_cal",
+ "scaling": {
+  "joint_attention_s17": [
+   -2.975158214569092,
+   6.757174968719482
+  ],
+  "joint_attention_s27": [
+   -1.1276100873947144,
+   3.0346922874450684
+  ],
+  "joint_attention_s7": [
+   -1.7137588262557983,
+   5.457406520843506
+  ],
+  "joint_mlp_s17": [
+   -6.185011863708496,
+   13.696846961975098
+  ],
+  "joint_mlp_s27": [
+   -4.131858825683594,
+   8.576454162597656
+  ],
+  "joint_mlp_s7": [
+   -2.595021963119507,
+   6.61223840713501
+  ],
+  "apart_attention_s17": [
+   -0.681064248085022,
+   2.4849977493286133
+  ],
+  "apart_attention_s27": [
+   -2.027142286300659,
+   4.908575534820557
+  ],
+  "apart_attention_s7": [
+   -1.819204330444336,
+   4.574860572814941
+  ]
+ }
+}

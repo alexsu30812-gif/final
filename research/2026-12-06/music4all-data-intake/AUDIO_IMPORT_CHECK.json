@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "scope": "one source audio import / MERT extraction engineering smoke",
+  "source_id": "Se5kfHlNvAygLjYA",
+  "source_relative_to_repo": "data\\local\\music4all\\audio_probe\\Se5kfHlNvAygLjYA.mp3",
+  "original_audio_seconds": 30,
+  "original_audio_sample_rate": 48000,
+  "converted_sample_rate": 24000,
+  "converted_channels": 1,
+  "left_range_seconds": [
+    8,
+    12
+  ],
+  "right_range_seconds": [
+    12,
+    16
+  ],
+  "anchor_seconds": 12,
+  "boundary_status": "fixed interior smoke anchor, not a verified section boundary",
+  "mert_revision": "12af15fef9d0ac838c3f475bfbbf26d2060dd4f5",
+  "mert_calls": 2,
+  "left_shape": [
+    299,
+    768
+  ],
+  "right_shape": [
+    299,
+    768
+  ],
+  "finite": true,
+  "low_status": "passed",
+  "low_error": null,
+  "low_values": [
+    -7.5499467849731445,
+    0.07704760879278183,
+    0.2490287721157074,
+    0.3308139443397522,
+    -0.07232066243886948,
+    0.032452668994665146
+  ],
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.47.1",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scipy": "1.15.3"
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "seconds_including_imported_model_load": 15.99043159998837,
+  "cache_recipe": "music4all_import_mert95m12af_tf447_smoke_v1",
+  "same_runtime_as_20261205_mac_pilot": false,
+  "labels_or_splits_created": false,
+  "training_or_scoring_performed": false,
+  "warning": "Reuses existing audio environment; transformer runtime differs from the new handoff. This probe is not mixed into the pilot or a formal evaluation."
+}

@@ -1,0 +1,882 @@
+[
+  {
+    "stratum": "mixed_crc_size/different_artist_names/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "0JkXXPqPwK0cBINS4eBj8B",
+    "left": "19zbaYKjR2UaPfBJ",
+    "right": "HIon1AMiKfDZzk9K",
+    "full_group_size": 3,
+    "left_info": {
+      "id": "19zbaYKjR2UaPfBJ",
+      "artist": "Cheryl Cole",
+      "song": "Raindrops",
+      "album_name": "Messy Little Raindrops"
+    },
+    "right_info": {
+      "id": "HIon1AMiKfDZzk9K",
+      "artist": "Cheryl",
+      "song": "Promise This",
+      "album_name": "Messy Little Raindrops"
+    },
+    "left_archive_member": "music4all/audios/19zbaYKjR2UaPfBJ.mp3",
+    "right_archive_member": "music4all/audios/HIon1AMiKfDZzk9K.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": -0.0019900861812112464,
+      "strongest_signed_correlation": -0.03109811913110924,
+      "lag_seconds": -0.756875
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/different_artist_names/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "0WrRlCHmD7LzpJa8chDz2h",
+    "left": "58P78yVCETEdAeX4",
+    "right": "q9TZUhafAgCJ4uZz",
+    "full_group_size": 4,
+    "left_info": {
+      "id": "58P78yVCETEdAeX4",
+      "artist": "Belle and Sebastian",
+      "song": "Dear Catastrophe Waitress",
+      "album_name": "Dear Catastrophe Waitress"
+    },
+    "right_info": {
+      "id": "q9TZUhafAgCJ4uZz",
+      "artist": "Belle & Sebastian",
+      "song": "Piazza, New York Catcher",
+      "album_name": "Dear Catastrophe Waitress"
+    },
+    "left_archive_member": "music4all/audios/58P78yVCETEdAeX4.mp3",
+    "right_archive_member": "music4all/audios/q9TZUhafAgCJ4uZz.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": -0.005585525238171125,
+      "strongest_signed_correlation": 0.021762180638361214,
+      "lag_seconds": 0.19775
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/different_artist_names/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "0uEp9E98JB5awlA084uaIg",
+    "left": "3WzY2boz2RCGFZLK",
+    "right": "Gh4yUdMJrPrPAJjb",
+    "full_group_size": 3,
+    "left_info": {
+      "id": "3WzY2boz2RCGFZLK",
+      "artist": "Lauryn Hill",
+      "song": "The Miseducation of Lauryn Hill",
+      "album_name": "The Miseducation of Lauryn Hill"
+    },
+    "right_info": {
+      "id": "Gh4yUdMJrPrPAJjb",
+      "artist": "Ms. Lauryn Hill",
+      "song": "Doo Wop (That Thing)",
+      "album_name": "The Miseducation of Lauryn Hill"
+    },
+    "left_archive_member": "music4all/audios/3WzY2boz2RCGFZLK.mp3",
+    "right_archive_member": "music4all/audios/Gh4yUdMJrPrPAJjb.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.003761995573226535,
+      "strongest_signed_correlation": -0.02139446173166213,
+      "lag_seconds": 0.60725
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/different_artist_names/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "01hJnhpAmjzg85Etnz2ECH",
+    "left": "kaMe1vzFKmFe1h2y",
+    "right": "kxkZ2m8PPDqmKF3J",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "kaMe1vzFKmFe1h2y",
+      "artist": "Tony Bennett",
+      "song": "Body and Soul",
+      "album_name": "Duets II"
+    },
+    "right_info": {
+      "id": "kxkZ2m8PPDqmKF3J",
+      "artist": "Tony Bennett & Amy Winehouse",
+      "song": "Body and Soul",
+      "album_name": "Duets II"
+    },
+    "left_archive_member": "music4all/audios/kaMe1vzFKmFe1h2y.mp3",
+    "right_archive_member": "music4all/audios/kxkZ2m8PPDqmKF3J.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": -0.0013316218105102592,
+      "strongest_signed_correlation": -0.017873929282582104,
+      "lag_seconds": -0.549375
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/different_artist_names/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "01k24g94i1JvkFLQmVEdCd",
+    "left": "URaenK8075LAqt4S",
+    "right": "zWqtGBXMC9lk9ZOk",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "URaenK8075LAqt4S",
+      "artist": "Years & Years",
+      "song": "If You're Over Me",
+      "album_name": "If You're Over Me"
+    },
+    "right_info": {
+      "id": "zWqtGBXMC9lk9ZOk",
+      "artist": "Years  Years",
+      "song": "If You're Over Me",
+      "album_name": "If You're Over Me"
+    },
+    "left_archive_member": "music4all/audios/URaenK8075LAqt4S.mp3",
+    "right_archive_member": "music4all/audios/zWqtGBXMC9lk9ZOk.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.004818902767647444,
+      "strongest_signed_correlation": 0.27677826746264395,
+      "lag_seconds": -1.8005
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/different_artist_names/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "09Ubc4yXymJr5eIxA5DuIe",
+    "left": "DAgXkff2XaNETPqt",
+    "right": "dRhDexp5AyVfPMFB",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "DAgXkff2XaNETPqt",
+      "artist": "seeyouspacecowboy",
+      "song": "Fashion Statements of the Socially Aware",
+      "album_name": "Songs for the Firing Squad"
+    },
+    "right_info": {
+      "id": "dRhDexp5AyVfPMFB",
+      "artist": "SeeYouSpaceCowboy...",
+      "song": "Fashion Statements of the Socially Aware",
+      "album_name": "Songs for the Firing Squad"
+    },
+    "left_archive_member": "music4all/audios/DAgXkff2XaNETPqt.mp3",
+    "right_archive_member": "music4all/audios/dRhDexp5AyVfPMFB.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.024297432761844217,
+      "strongest_signed_correlation": -0.02747364664721202,
+      "lag_seconds": -0.050375
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/same_artist_name/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "005lwxGU1tms6HGELIcUv9",
+    "left": "DgRKwcViR1h461OP",
+    "right": "NKjiXWheZKlWcPZR",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "DgRKwcViR1h461OP",
+      "artist": "Katy Perry",
+      "song": "I Kissed a Girl",
+      "album_name": "One Of The Boys"
+    },
+    "right_info": {
+      "id": "NKjiXWheZKlWcPZR",
+      "artist": "Katy Perry",
+      "song": "One of the Boys",
+      "album_name": "One Of The Boys"
+    },
+    "left_archive_member": "music4all/audios/DgRKwcViR1h461OP.mp3",
+    "right_archive_member": "music4all/audios/NKjiXWheZKlWcPZR.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.0041955788744714,
+      "strongest_signed_correlation": 0.023518306905364696,
+      "lag_seconds": -0.758375
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/same_artist_name/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "00QAndVDVfNqNWYdWAhEan",
+    "left": "0HC74wPDBjTDRbbt",
+    "right": "HP98eSvtDiTt4YnS",
+    "full_group_size": 3,
+    "left_info": {
+      "id": "0HC74wPDBjTDRbbt",
+      "artist": "Queen",
+      "song": "Forever",
+      "album_name": "Greatest Hits II"
+    },
+    "right_info": {
+      "id": "HP98eSvtDiTt4YnS",
+      "artist": "Queen",
+      "song": "Who Wants To Live Forever - Remastered 2011",
+      "album_name": "Greatest Hits II"
+    },
+    "left_archive_member": "music4all/audios/0HC74wPDBjTDRbbt.mp3",
+    "right_archive_member": "music4all/audios/HP98eSvtDiTt4YnS.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.008376893087046132,
+      "strongest_signed_correlation": -0.02613351088744508,
+      "lag_seconds": -1.37475
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/same_artist_name/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "00SmB7n85SKROGjybsyq5i",
+    "left": "QQbEgUUoZjYRg2F8",
+    "right": "sLNWV0kpmxklO5Bf",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "QQbEgUUoZjYRg2F8",
+      "artist": "Manu Chao",
+      "song": "Clandestino",
+      "album_name": "Clandestino"
+    },
+    "right_info": {
+      "id": "sLNWV0kpmxklO5Bf",
+      "artist": "Manu Chao",
+      "song": "Bongo Bong",
+      "album_name": "Clandestino"
+    },
+    "left_archive_member": "music4all/audios/QQbEgUUoZjYRg2F8.mp3",
+    "right_archive_member": "music4all/audios/sLNWV0kpmxklO5Bf.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": -0.004245661128233845,
+      "strongest_signed_correlation": 0.01534064674059079,
+      "lag_seconds": -1.406875
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "mixed_crc_size/same_artist_name/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "30yg7X6Ja1TIB8dSsWmySm",
+    "left": "Djt03A2EMFv4UOiC",
+    "right": "nIGre1Noh6z9ASqL",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "Djt03A2EMFv4UOiC",
+      "artist": "Slint",
+      "song": "for dinner…",
+      "album_name": "Spiderland"
+    },
+    "right_info": {
+      "id": "nIGre1Noh6z9ASqL",
+      "artist": "Slint",
+      "song": "For Dinner...",
+      "album_name": "Spiderland"
+    },
+    "left_archive_member": "music4all/audios/Djt03A2EMFv4UOiC.mp3",
+    "right_archive_member": "music4all/audios/nIGre1Noh6z9ASqL.mp3",
+    "raw_mp3_bytes_equal": false,
+    "decoded_native_pcm_equal": false,
+    "model_input_mono24k_equal": false,
+    "both_non_silent": true,
+    "evidence": "not_confirmed_equal",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": -0.03343726995147507,
+      "strongest_signed_correlation": 0.9727692747797849,
+      "lag_seconds": -1.30175
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_artist_names/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "0Hf4aIJpsN4Os2f0y0VqWl",
+    "left": "Ba5jGkW4PHSICsLn",
+    "right": "IrUpJueVJsUdav7c",
+    "full_group_size": 3,
+    "left_info": {
+      "id": "Ba5jGkW4PHSICsLn",
+      "artist": "Pitbull feat. Christina Aguilera",
+      "song": "Feel This Moment",
+      "album_name": "Global Warming: Meltdown (Deluxe Version)"
+    },
+    "right_info": {
+      "id": "IrUpJueVJsUdav7c",
+      "artist": "Pitbull",
+      "song": "Feel This Moment (feat. Christina Aguilera)",
+      "album_name": "Global Warming: Meltdown (Deluxe Version)"
+    },
+    "left_archive_member": "music4all/audios/Ba5jGkW4PHSICsLn.mp3",
+    "right_archive_member": "music4all/audios/IrUpJueVJsUdav7c.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0000000000000002,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_artist_names/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "0aZLDUlV4XMnz2ueJ0cS8q",
+    "left": "9YPSLpAMQkaJqVZv",
+    "right": "sV25piUPnRJt7d9w",
+    "full_group_size": 3,
+    "left_info": {
+      "id": "9YPSLpAMQkaJqVZv",
+      "artist": "Wanna One",
+      "song": "11",
+      "album_name": "1÷x=1 (UNDIVIDED)"
+    },
+    "right_info": {
+      "id": "sV25piUPnRJt7d9w",
+      "artist": "Wanna One - No.1",
+      "song": "11 (Eleven) [Prod. Dynamic Duo]",
+      "album_name": "1÷x=1 (UNDIVIDED)"
+    },
+    "left_archive_member": "music4all/audios/9YPSLpAMQkaJqVZv.mp3",
+    "right_archive_member": "music4all/audios/sV25piUPnRJt7d9w.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0000000000000002,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_artist_names/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "1YaVmBh7EAeR54FIjuFcb5",
+    "left": "Sq5K5JaPOTrhI8k6",
+    "right": "fXB5mYnTQ7afk6Fz",
+    "full_group_size": 3,
+    "left_info": {
+      "id": "Sq5K5JaPOTrhI8k6",
+      "artist": "Selena Gomez",
+      "song": "Naturally",
+      "album_name": "Kiss & Tell"
+    },
+    "right_info": {
+      "id": "fXB5mYnTQ7afk6Fz",
+      "artist": "Selena Gomez & The Scene",
+      "song": "Kiss & Tell",
+      "album_name": "Kiss & Tell"
+    },
+    "left_archive_member": "music4all/audios/Sq5K5JaPOTrhI8k6.mp3",
+    "right_archive_member": "music4all/audios/fXB5mYnTQ7afk6Fz.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.9999999999999999,
+      "strongest_signed_correlation": 0.9999999999999998,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_artist_names/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "008nTxjKDnheEr15MMJf2P",
+    "left": "DSyED6HBbPo2udNl",
+    "right": "j1WKjJC36yhhrxgr",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "DSyED6HBbPo2udNl",
+      "artist": "Cheryl Cole",
+      "song": "Don't Talk About This Love",
+      "album_name": "3 Words"
+    },
+    "right_info": {
+      "id": "j1WKjJC36yhhrxgr",
+      "artist": "Cheryl",
+      "song": "Don't Talk About This Love",
+      "album_name": "3 Words"
+    },
+    "left_archive_member": "music4all/audios/DSyED6HBbPo2udNl.mp3",
+    "right_archive_member": "music4all/audios/j1WKjJC36yhhrxgr.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_artist_names/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "05mAIVLkIWc2d1UBYZBCp8",
+    "left": "CT1UbaiMg15kpsUC",
+    "right": "LPDMx981Xn1Hpmrz",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "CT1UbaiMg15kpsUC",
+      "artist": "Charli XCX, Troye Sivan",
+      "song": "1999",
+      "album_name": "1999"
+    },
+    "right_info": {
+      "id": "LPDMx981Xn1Hpmrz",
+      "artist": "Charli XCX",
+      "song": "1999",
+      "album_name": "1999"
+    },
+    "left_archive_member": "music4all/audios/CT1UbaiMg15kpsUC.mp3",
+    "right_archive_member": "music4all/audios/LPDMx981Xn1Hpmrz.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 0.9999999999999998,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_artist_names/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "05wFHt1ZAsFU8GKbHV7nxo",
+    "left": "3pD7wlcbDB6t9OfG",
+    "right": "wdCTeyEZIKvnp802",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "3pD7wlcbDB6t9OfG",
+      "artist": "Belle and Sebastian",
+      "song": "The Party Line",
+      "album_name": "Girls in Peacetime Want to Dance"
+    },
+    "right_info": {
+      "id": "wdCTeyEZIKvnp802",
+      "artist": "Belle & Sebastian",
+      "song": "The Party Line",
+      "album_name": "Girls in Peacetime Want to Dance"
+    },
+    "left_archive_member": "music4all/audios/3pD7wlcbDB6t9OfG.mp3",
+    "right_archive_member": "music4all/audios/wdCTeyEZIKvnp802.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.9999999999999999,
+      "strongest_signed_correlation": 0.9999999999999998,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/same_artist_name/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "006pMMCuRo2TFjh8sNGSov",
+    "left": "BmeqIVwczC4gwBZi",
+    "right": "qvsu0ReL3EtWndHs",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "BmeqIVwczC4gwBZi",
+      "artist": "Charlie Brown JR.",
+      "song": "Dias De Luta, Dias De Glória",
+      "album_name": "Imunidade Musical"
+    },
+    "right_info": {
+      "id": "qvsu0ReL3EtWndHs",
+      "artist": "Charlie Brown JR.",
+      "song": "Dias De Luta, Dias De Gloria",
+      "album_name": "Imunidade Musical"
+    },
+    "left_archive_member": "music4all/audios/BmeqIVwczC4gwBZi.mp3",
+    "right_archive_member": "music4all/audios/qvsu0ReL3EtWndHs.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0000000000000002,
+      "strongest_signed_correlation": 1.0000000000000004,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/same_artist_name/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "00bWqt93aqLXqKtzZoq7Jw",
+    "left": "Dbqtz1kcwWsdFPAw",
+    "right": "RAk7KYVnNvydTCpq",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "Dbqtz1kcwWsdFPAw",
+      "artist": "Doja Cat",
+      "song": "Mooo",
+      "album_name": "MOOO!"
+    },
+    "right_info": {
+      "id": "RAk7KYVnNvydTCpq",
+      "artist": "Doja Cat",
+      "song": "Mooo!",
+      "album_name": "MOOO!"
+    },
+    "left_archive_member": "music4all/audios/Dbqtz1kcwWsdFPAw.mp3",
+    "right_archive_member": "music4all/audios/RAk7KYVnNvydTCpq.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/same_artist_name/different_song_names",
+    "kind": "shared_spotify_id",
+    "spotify_id": "00oZhqZIQfL9P5CjOP6JsO",
+    "left": "1quCF1KF6U1EMPDY",
+    "right": "m2847Gm6ypYwQH3e",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "1quCF1KF6U1EMPDY",
+      "artist": "The Beatles",
+      "song": "Tomorrow Never Knows",
+      "album_name": "Revolver (Remastered)"
+    },
+    "right_info": {
+      "id": "m2847Gm6ypYwQH3e",
+      "artist": "The Beatles",
+      "song": "Tomorrow Never Knows - Remastered",
+      "album_name": "Revolver (Remastered)"
+    },
+    "left_archive_member": "music4all/audios/1quCF1KF6U1EMPDY.mp3",
+    "right_archive_member": "music4all/audios/m2847Gm6ypYwQH3e.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/same_artist_name/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "06iiULr7UigQfjuRf01PQ7",
+    "left": "0i2ewDXfecn0Xtx8",
+    "right": "QW4h7QDAV2OanvyC",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "0i2ewDXfecn0Xtx8",
+      "artist": "Pitty",
+      "song": "Água Contida",
+      "album_name": "Chiaroscuro"
+    },
+    "right_info": {
+      "id": "QW4h7QDAV2OanvyC",
+      "artist": "Pitty",
+      "song": "água contida",
+      "album_name": "Chiaroscuro"
+    },
+    "left_archive_member": "music4all/audios/0i2ewDXfecn0Xtx8.mp3",
+    "right_archive_member": "music4all/audios/QW4h7QDAV2OanvyC.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.9999999999999998,
+      "strongest_signed_correlation": 0.9999999999999997,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/same_artist_name/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "07gP6EgikcXS6aZZbtPD6x",
+    "left": "D22saAN127hvYypU",
+    "right": "jO2xh0Kwia6yl2RG",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "D22saAN127hvYypU",
+      "artist": "JARDS MACALÉ",
+      "song": "Movimento dos Barcos",
+      "album_name": "Anos 70"
+    },
+    "right_info": {
+      "id": "jO2xh0Kwia6yl2RG",
+      "artist": "Jards Macalé",
+      "song": "Movimento dos Barcos",
+      "album_name": "Anos 70"
+    },
+    "left_archive_member": "music4all/audios/D22saAN127hvYypU.mp3",
+    "right_archive_member": "music4all/audios/jO2xh0Kwia6yl2RG.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.9999999999999998,
+      "strongest_signed_correlation": 0.9999999999999993,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/same_artist_name/same_song_name",
+    "kind": "shared_spotify_id",
+    "spotify_id": "0ja80k9GL9aR5IZ79tQHVX",
+    "left": "1ESydVoKrBlM6Y6W",
+    "right": "JfPo1x30hUahJaRj",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "1ESydVoKrBlM6Y6W",
+      "artist": "Arlindo Cruz",
+      "song": "Será que é Amor",
+      "album_name": "Pagode do Arlindo (Ao vivo)"
+    },
+    "right_info": {
+      "id": "JfPo1x30hUahJaRj",
+      "artist": "Arlindo Cruz",
+      "song": "Será Que É Amor",
+      "album_name": "Pagode do Arlindo (Ao vivo)"
+    },
+    "left_archive_member": "music4all/audios/1ESydVoKrBlM6Y6W.mp3",
+    "right_archive_member": "music4all/audios/JfPo1x30hUahJaRj.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0000000000000002,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_spotify_ids",
+    "kind": "different_spotify_ids",
+    "left": "4m8NAO4cK86t9DTN",
+    "right": "ZyYqsjDXfsUzGUOG",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "4m8NAO4cK86t9DTN",
+      "artist": "Lady Gaga",
+      "song": "G.U.Y. (Lovelife Remix)",
+      "album_name": "G.U.Y. (Remixes)"
+    },
+    "right_info": {
+      "id": "ZyYqsjDXfsUzGUOG",
+      "artist": "Lady Gaga",
+      "song": "G.U.Y.",
+      "album_name": "ARTPOP"
+    },
+    "left_archive_member": "music4all/audios/4m8NAO4cK86t9DTN.mp3",
+    "right_archive_member": "music4all/audios/ZyYqsjDXfsUzGUOG.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 0.9999999999999999,
+      "strongest_signed_correlation": 1.0,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_spotify_ids",
+    "kind": "different_spotify_ids",
+    "left": "WK1xF9ZhjJfdGF7H",
+    "right": "nrjLQM51RbiZgoCv",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "WK1xF9ZhjJfdGF7H",
+      "artist": "Wilco",
+      "song": "Summer Teeth",
+      "album_name": "Summerteeth"
+    },
+    "right_info": {
+      "id": "nrjLQM51RbiZgoCv",
+      "artist": "Wilco",
+      "song": "I Got You (At The End Of The Century)",
+      "album_name": "Being There"
+    },
+    "left_archive_member": "music4all/audios/WK1xF9ZhjJfdGF7H.mp3",
+    "right_archive_member": "music4all/audios/nrjLQM51RbiZgoCv.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 0.9999999999999998,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_spotify_ids",
+    "kind": "different_spotify_ids",
+    "left": "3ZH7VWmYU38K1w3Z",
+    "right": "MVJz8MafpJSw5gOK",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "3ZH7VWmYU38K1w3Z",
+      "artist": "Jessica Mauboy",
+      "song": "We Got Love (Eurovision 2018 - Australia)",
+      "album_name": "Eurovision Song Contest Lisbon 2018 (Karaoke Version)"
+    },
+    "right_info": {
+      "id": "MVJz8MafpJSw5gOK",
+      "artist": "Jessica Mauboy",
+      "song": "We Got Love",
+      "album_name": "We Got Love"
+    },
+    "left_archive_member": "music4all/audios/3ZH7VWmYU38K1w3Z.mp3",
+    "right_archive_member": "music4all/audios/MVJz8MafpJSw5gOK.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 1.0000000000000002,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  },
+  {
+    "stratum": "same_crc_size/different_spotify_ids",
+    "kind": "different_spotify_ids",
+    "left": "TisBJxOjoefQ3023",
+    "right": "hx4KVY6YtXBE2Utl",
+    "full_group_size": 2,
+    "left_info": {
+      "id": "TisBJxOjoefQ3023",
+      "artist": "Dead Can Dance",
+      "song": "The Song of the Sibyl",
+      "album_name": "Aion (Remastered)"
+    },
+    "right_info": {
+      "id": "hx4KVY6YtXBE2Utl",
+      "artist": "Dead Can Dance",
+      "song": "The Garden of Zephirus",
+      "album_name": "Aion (Remastered)"
+    },
+    "left_archive_member": "music4all/audios/TisBJxOjoefQ3023.mp3",
+    "right_archive_member": "music4all/audios/hx4KVY6YtXBE2Utl.mp3",
+    "raw_mp3_bytes_equal": true,
+    "decoded_native_pcm_equal": true,
+    "model_input_mono24k_equal": true,
+    "both_non_silent": true,
+    "evidence": "confirmed_identical_mp3_bytes",
+    "wave_diagnostic": {
+      "method": "zero-mean mono 8k, FFT cross-correlation normalized by full-clip energy, maximum absolute correlation within +/-2s; diagnostic only",
+      "zero_lag_cosine": 1.0,
+      "strongest_signed_correlation": 0.9999999999999998,
+      "lag_seconds": 0.0
+    },
+    "identity_scope": "audio equality only; not proof that artist credits denote one real-world person"
+  }
+]

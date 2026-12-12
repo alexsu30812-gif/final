@@ -1,0 +1,3 @@
+pretest_cli.py (before the freeze, 2026-12-12 ~21:42): tools/score_cuts.py with v1's heads copied as export would, 24 listening-batch takes (every 11th modern take), --beat
+24 takes: max |CLI score - frozen key+tempo mean| = 0.0000; max |rhythm_break + same_tempo| = 0.005; beat_ok agrees on 24/24
+columns: ['id', 'score', 'rms_jump_db', 'rhythm_break', 'beat_ok', 'note']

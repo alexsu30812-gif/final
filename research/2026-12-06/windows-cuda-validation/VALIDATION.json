@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-06",
+  "source_commit": "12f0b7141fe2ff8c1c1e7930522a2fd083130d04",
+  "source_protocol": "HANDOFF.md Windows + NVIDIA GPU; PROGRESS.md next step 1",
+  "scope": "cached Module 1 Windows/CUDA engineering validation",
+  "status": "passed",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_build": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "installed_packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "cloudpickle": "3.1.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "joblib": "1.6.0",
+      "mpmath": "1.3.0",
+      "narwhals": "2.30.0",
+      "networkx": "3.6.1",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pip": "26.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.11.0+cu128",
+      "typing_extensions": "4.16.0",
+      "wheel": "0.48.0"
+    }
+  },
+  "cache": {
+    "rows": 108,
+    "cache_files": 108,
+    "bytes": 92185637,
+    "splits": {
+      "train": 60,
+      "valid": 24,
+      "test": 24
+    },
+    "clip_counts": {
+      "train": 10,
+      "valid": 4,
+      "test": 4
+    },
+    "shapes": {
+      "((299, 768), (299, 768), (6,))": 108
+    },
+    "nonfinite_files": []
+  },
+  "checks": {
+    "doctor_cuda": "passed",
+    "cuda_forward_backward": "passed",
+    "model_stage_cpu_checks": "passed",
+    "pip_check": "passed",
+    "independent_agent_follows_doc": "passed"
+  },
+  "training": {
+    "seed": 7,
+    "epochs_per_system": 5,
+    "systems": [
+      {
+        "system": "mean_mlp_low",
+        "parameters": 66113,
+        "originalBestEpoch": 1,
+        "cudaBestEpoch": 1,
+        "originalPairAccuracy": 0.8125,
+        "cudaPairAccuracy": 0.8125,
+        "pairAccuracyMatches": true,
+        "cudaDevice": "cuda:0",
+        "epochs": 5,
+        "testRows": 24,
+        "maxTestScoreAbsDifference": 1.1920928955078125e-7
+      },
+      {
+        "system": "mean_mlp_capacity_low",
+        "parameters": 130573,
+        "originalBestEpoch": 3,
+        "cudaBestEpoch": 3,
+        "originalPairAccuracy": 0.75,
+        "cudaPairAccuracy": 0.75,
+        "pairAccuracyMatches": true,
+        "cudaDevice": "cuda:0",
+        "epochs": 5,
+        "testRows": 24,
+        "maxTestScoreAbsDifference": 2.980232238769531e-7
+      },
+      {
+        "system": "cross_attention_low",
+        "parameters": 133185,
+        "originalBestEpoch": 2,
+        "cudaBestEpoch": 2,
+        "originalPairAccuracy": 0.6875,
+        "cudaPairAccuracy": 0.6875,
+        "pairAccuracyMatches": true,
+        "cudaDevice": "cuda:0",
+        "epochs": 5,
+        "testRows": 24,
+        "maxTestScoreAbsDifference": 1.1920928955078125e-7
+      },
+      {
+        "system": "mean_mlp_no_low",
+        "parameters": 65729,
+        "originalBestEpoch": 1,
+        "cudaBestEpoch": 1,
+        "originalPairAccuracy": 0.375,
+        "cudaPairAccuracy": 0.375,
+        "pairAccuracyMatches": true,
+        "cudaDevice": "cuda:0",
+        "epochs": 5,
+        "testRows": 24,
+        "maxTestScoreAbsDifference": 5.960464477539063e-8
+      }
+    ],
+    "wall_seconds_including_imports": 17.202207900001667,
+    "excludes": [
+      "downloads",
+      "environment setup",
+      "raw-audio/MERT extraction"
+    ]
+  },
+  "existing_checkpoint_inference": {
+    "checkpoint": "research/2026-12-05/module1-real-pilot/runs/real_audio_pilot_v1/mean_mlp_low/checkpoint.pt",
+    "cpu_rows": 108,
+    "gpu_rows": 108,
+    "nonfinite": 0,
+    "source_test_rows_compared": 24,
+    "max_cpu_vs_original_test_abs_difference": 5.960464477539063e-8,
+    "max_gpu_vs_original_test_abs_difference": 5.960464477539063e-8,
+    "max_cpu_vs_gpu_abs_difference": 5.960464477539063e-8
+  },
+  "independent_verification": {
+    "result": "PASS",
+    "doctor_exit": 0,
+    "scoring_exit": 0,
+    "rows": 108,
+    "nonfinite": 0,
+    "documentation_mismatches": [],
+    "scope": "setup and cached inference only; not scientific acceptance"
+  },
+  "data_and_method_unchanged": true,
+  "scientific_limitations": [
+    "Existing 18-clip anonymous clip-disjoint pilot; artist identity unknown.",
+    "Only 4 test clips and one prior human ratings form.",
+    "No new human ratings, raw audio features or formal cross-era/artist-disjoint evidence.",
+    "Do not use this portability run as a new independent confirmation set."
+  ],
+  "next_required_inputs": [
+    "Server dataset path or locally accessible manifest",
+    "Artist and recording-family identifiers",
+    "Real section boundaries",
+    "Actual generated candidates with matched source identities"
+  ],
+  "formal_data_readiness": {
+    "status": "local_music4all_metadata_available; formal identities/boundaries/generated candidates pending",
+    "expected_pilot_rejection": true,
+    "formal_default_error": "ValueError: real_audio_pilot requires explicit clip_only_pilot policy",
+    "prototype_runner_scope": "Anonymous official TRAIN 2010s clip-only interior-boundary pilot",
+    "metadata_not_fabricated": true,
+    "music4all_sources": 109269,
+    "music4all_intake_report": "research/2026-12-06/music4all-data-intake/README.md"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "exact_bytes": {
+    "status": "passed",
+    "source_count": 109269,
+    "candidate_files_hashed": 3258,
+    "candidate_bytes_hashed": 1556537618,
+    "crc_size_candidate_groups": 1532,
+    "exact_byte_groups": 1531,
+    "source_rows_in_exact_byte_groups": 3256,
+    "redundant_exact_byte_rows": 1725,
+    "canonical_audio_units_with_crc_singletons": 107544,
+    "exact_groups_across_spotify_ids": 611,
+    "exact_groups_with_different_artist_names": 207,
+    "crc_size_candidates_not_sha_equal_groups": 1,
+    "all_candidate_files_crc_checked": true,
+    "workers": 4,
+    "seconds": 136.92598830000497,
+    "split_assigned": false,
+    "artist_aliases_assigned": false,
+    "recording_families_assigned": false,
+    "archive_scope": "All duplicate CRC32+size candidate MP3 files hashed; CRC-size singletons not decrypted or decoded by this audit.",
+    "not_proven": [
+      "different encodings, offsets or excerpts of the same recording",
+      "artist aliases/collaborator entity resolution",
+      "full archive audio decode integrity",
+      "verified section boundaries"
+    ]
+  },
+  "leakage_blocks": {
+    "status": "passed",
+    "source_rows": 109269,
+    "metadata_artist_name_groups": 16265,
+    "leakage_blocks": 16084,
+    "blocks_connecting_multiple_artist_credit_keys": 115,
+    "largest_block_source_rows": 2321,
+    "exact_byte_groups_preserved": 1531,
+    "spotify_review_groups": 3999,
+    "spotify_review_groups_crossing_blocks": 65,
+    "known_constraint_violations": 0,
+    "train_valid_test_assigned": false,
+    "formal_artist_disjoint_certified": false,
+    "recording_families_inferred": false,
+    "limits": [
+      "aliases/collaborators without exact-audio links are unresolved",
+      "covers/remasters not resolved by byte hashes",
+      "section boundaries absent",
+      "cross-block shared Spotify IDs require resolution or withholding before split"
+    ]
+  },
+  "diagnostic": {
+    "scope": "stratified diagnostic only, not population prevalence or a formal train/test split",
+    "selection": "First three groups per metadata/CRC stratum plus up to four cross-Spotify CRC candidate groups; contrast-prioritized pair within a group; diagnostic, not representative prevalence estimation.",
+    "pairs": 26,
+    "unique_audio_files": 52,
+    "raw_mp3_equal_pairs": 16,
+    "native_pcm_equal_pairs": 16,
+    "mono24k_equal_pairs": 16,
+    "not_confirmed_equal_pairs": 10,
+    "all_non_silent": true,
+    "runtime": {
+      "numpy": "1.26.4",
+      "librosa": "0.11.0",
+      "scipy": "1.15.3",
+      "soundfile": "0.14.0"
+    },
+    "no_aliases_or_splits_assigned": true,
+    "no_credentials_saved": true
+  }
+}

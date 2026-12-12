@@ -1,0 +1,42 @@
+{
+  "scope": "exploratory weak-label comparison; source-cluster bootstrap, not human-naturalness or family-wise confidence",
+  "sources": 64,
+  "bootstrap_draws": 10000,
+  "rng_seed": 19,
+  "seed_aggregation": "average per-source pair accuracy over the three training seeds, not ensemble scores",
+  "reference": "low_only_logistic",
+  "comparisons": {
+    "mean_mlp_low": {
+      "mean_difference": -0.02604166666666667,
+      "source_bootstrap_95pct": [
+        -0.07291666666666669,
+        0.02083333333333333
+      ],
+      "contains_zero": true
+    },
+    "mean_mlp_capacity_low": {
+      "mean_difference": -0.0234375,
+      "source_bootstrap_95pct": [
+        -0.06380208333333334,
+        0.01565755208333287
+      ],
+      "contains_zero": true
+    },
+    "cross_attention_low": {
+      "mean_difference": -0.0039062499999999965,
+      "source_bootstrap_95pct": [
+        -0.03776041666666666,
+        0.029947916666666668
+      ],
+      "contains_zero": true
+    },
+    "mean_mlp_no_low": {
+      "mean_difference": -0.18229166666666669,
+      "source_bootstrap_95pct": [
+        -0.27737630208333336,
+        -0.08333333333333334
+      ],
+      "contains_zero": false
+    }
+  }
+}

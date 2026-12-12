@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "selected_sources_checked": 512,
+  "frozen_candidate_plan_rows": 10892,
+  "source_split_and_group_mismatches": [],
+  "source_catalog_hash_unchanged": true,
+  "group_index_hash_unchanged": true,
+  "candidate_plan_sha256": "9adcc1d071665faa72b667f1da63e637378de7e3834414fc8928eb17ccf0635f"
+}
