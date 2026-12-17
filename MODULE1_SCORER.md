@@ -1,4 +1,4 @@
-# Module 1 seam scorer: what to use and how (2026-12-12, updated 12/13)
+# Module 1 seam scorer: what to use and how (2026-12-12, updated 12/17)
 
 For teammates who want to score seams (Module 2 picker, Module 3 reranker). Questions: ask the Module 1 owner.
 
@@ -8,11 +8,14 @@ For teammates who want to score seams (Module 2 picker, Module 3 reranker). Ques
   18 clips from the 2010s, its only bad seams were a skip and half a beat, and on D3 it learned a loudness shortcut. Your guide
   (`MODULE1_GUIDE.md` on the team Drive) was written for that pilot.
 - Use **`tools/score_cuts.py`**: it takes the `cuts.jsonl` your guide asks for and writes `scores.csv`. The default scorer is the one named in
-  `models/default.txt` (chosen by the pre-registered gates below); `--also v1` adds the listening-test scorer as a second column.
+  `models/default.txt` (chosen by the pre-registered gates below); `--also v1` adds the 12/07 scorer as a second column.
 - `--beat` adds the strict beat rule (one beat grid at one tempo must run through the seam). The networks do not hear half- or double-time
-  seams well; ACE-Step makes them often. With 8 s a side, use the rule as a gate before ranking. With 4 s a side (`--sides-only`) it
+  seams well; ACE-Step makes them often. With 8 s a side the rule can gate a ranking, but in the final system use it to flag Module 3's
+  pick rather than to filter (section *One take per B*: the D3 integration result). With 4 s a side (`--sides-only`) it
   fails 26-36 % of the natural cuts inside A on D3 (18-28 % with 8 s a side), so there treat `beat_ok` = 0 as a reason to listen, not
   as a rejection.
+- To pick one take per B, from these scores alone or together with Module 3's numbers, use **`tools/pick_takes.py`**
+  (section *One take per B* below).
 
 ```
 python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv --also v1 --beat
@@ -52,12 +55,60 @@ side. `--beat` then also reads only 4 s a side, which makes the beat rule noisie
 8 s decision for about one cut in five, in both directions. Natural cuts inside A pass less often (.64-.74 against .72-.83), real M0
 seams pass more often (.22 against .14), M1 and M8 seams a little less often (`research/2026-12-12/scorer-v3/results/beat_sides_check.out`).
 
+## One take per B: `tools/pick_takes.py`
+
+The merged pipeline's last step. For each B it keeps the takes that pass the beat rule, then ranks them by the seam score and, if you
+give them, by Module 3's numbers. The seam score does not judge era or harmony with B (between two recordings v3 tells harmony apart
+only at about .55), so those come from Module 3. It also does not push toward B (EQ toward B wins .48 for v3, .76 for v1), so the two
+can be combined without pulling against each other.
+
+```
+python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv --beat      # cut ids "B/take", or "B/take@in" and "B/take@out"
+python tools/pick_takes.py --m1 scores.csv --rank score --out picks.csv    # the seam alone
+python tools/pick_takes.py --m1 scores.csv --m3 m3.csv --m3-id "{b_id}/{take}" \
+       --rank score harmony_rri years_older --lower years_older --weight score=1 harmony_rri=1 years_older=1 --out picks.csv
+```
+
+- For each B:
+  - A take is out if one of its cuts was skipped or if it lacks a ranked number.
+  - With 8 s a side and `--beat`, a take stays only if every seam passes the beat rule. If none does, all stay and `b_note` says so.
+  - Each ranked column ranks the takes that are left (1 = best; ties share the mean rank), and the lowest weighted mean rank wins.
+- It averages ranks, not raw values, so the units do not matter (the seam score is in SDs, harmony RRI runs 0-1, era is in years).
+  Module 2's v2 judge already averages ranks this way. The weights are a team decision.
+- A take with two seams is as good as its worse seam.
+- `--m3` holds one row per take. `--m3-id` names the column that holds "B/take", or builds the id from columns. Module 3's reranker
+  score can go in as one column (`--rank score m3_score`), or harmony and era can go in separately.
+- With `--sides-only` scores (4 s a side) the tool refuses to rank by the seam score or the beat rule (previous section). There is no
+  gate, but both are still written out so that you can listen to the flagged takes.
+- `picks.csv` lists every take with picked, place, status (picked, kept, or out and the reason), mean rank, and each ranked value
+  and its rank.
+- Checked with `tools/test_pick_takes.py` (45 checks on made-up files). On our 32 listening-batch seams, `--rank score` picks the same
+  takes as the pipeline definition the listening test uses.
+
+**What the integration analysis supports (D3, 12/17): flag, do not filter.** On D3 M1 (24 songs, 5 takes each, the in-join only), letting
+the beat rule filter before Module 3's pick changed 4 of 24 picks and cost 0.52 model years of era on average (95 % interval -1.36 to
++0.07; the budget set before the run was 0.5); chord progression did not change. The rule also flags 28 % of the natural cuts inside
+generated A (the limit set before the run was 20 %), so it is not trustworthy enough to throw takes away automatically. In the final
+system Module 3 picks, and Module 1 flags a pick whose seam fails the beat rule, for a listen:
+
+```
+python tools/pick_takes.py --m1 scores.csv --m3 m3.csv --m3-id "{song}/{cand}" --rank m3_score --no-gate --out picks.csv
+```
+
+- `scores.csv`: `tools/score_cuts.py --beat` with 8 s a side; cut ids `song/candK@in`.
+- `m3.csv`: one method's rows of Module 3's `rerank_cands.csv`, with a column `m3_score = rri_sel - older` (Module 3's reranker
+  score; `older` is already max(0, -shift_ft) / 10).
+- In `picks.csv` the picked row has `listen` = 1 when its seam fails the beat rule, and `b_note` says how many other takes pass. On
+  D3, 10 of 24 picks are flagged; 4 of those have another take that passes.
+- D3 is development data (M1 takes, the in-join only, era judged by a model); the same check on it2 needs D5. Analysis code:
+  `research/2026-12-16/integration/`.
+
 ## What the scorers are
 
 | Scorer | Date | Trained on (Music4All previews; anchors 768 train / 128 valid / 256 test; 1960s-1990s and 2010s, no 2000s) | Note |
 |---|---|---|---|
 | pilot | 12/05 | 18 clips, skip / half beat | obsolete |
-| **v1** | 12/07 | inside one recording: 5 or 7 beats skipped, half a beat, 1/4-3/4 beat late, key jump 1-6 semitones, tempo jump 5-12 %, level step 3-8 dB, gap, fade; plus *another recording* matched for key, tempo, level and beat as a bad seam | the listening test's scorer (picks frozen 12/08 and 12/10) |
+| **v1** | 12/07 | inside one recording: 5 or 7 beats skipped, half a beat, 1/4-3/4 beat late, key jump 1-6 semitones, tempo jump 5-12 %, level step 3-8 dB, gap, fade; plus *another recording* matched for key, tempo, level and beat as a bad seam | the first listening design's scorer (12/08-12/11; replaced on 12/15 before any formal answer) |
 | v2 | 12/12 | v1 without the "another recording" rows | not adopted (its own rule) |
 | n4 | 12/12 | v1 without the other-era "another recording" rows, so another song of the same era stays a bad seam. An ablation inside v1's recipe, inspired by your guide's N4; not your full guide (other data, transforms, features and training) | comparison |
 | **v3** | 12/12 | v2 plus faults **between two recordings**: another recording, matched and in time, is a good seam; the same recording in another key, at another tempo or off the beat is a bad one | see results |
@@ -185,5 +236,7 @@ has your `id,score` columns first, then extra ones.
   differences. v3 passed the tests; that does not prove it ignores how close A sounds to B. The paired check above shows that its
   between-recording fault advantage is not only a right-side cue; it does not test timbre.
 - **Synthetic faults are not listeners.** On 44 earlier choices between ACE-Step takes of the same B, no scorer did better than chance.
-  The listening test of 12/15-19 tests v1's frozen picks, so it cannot validate v3; your guide's G5 (m2a pool) would test the default.
+  The listening test of 12/15-19 compares the pipeline's take (beat rule, then the highest v3) with a random other take of the same
+  seam; results come after 12/19. It tests the seam step only, not era or Module 3's numbers. Your guide's G5 (m2a pool) would test
+  the default on Module 2's clips. The D3 integration result above uses model-judged era and harmony, not listeners.
 - Training data are Music4All previews (research use); the FMA era set and D3 were used only as test data.

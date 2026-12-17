@@ -14,7 +14,7 @@ scores.csv  id, score (the chosen scorer), one column per --also scorer, rms_jum
 score: higher = a higher learned seam score, not a calibrated naturalness rating. It is the mean of three networks (joint_attention,
 joint_mlp, apart_attention), each the mean of three seeds in SDs of the seams it was calibrated on (0 = their mean). It is not a
 probability; compare seams scored by the same scorer in the same mode (full or --sides-only) only. Scorers: models/seam_scorer_<name>/ (nine heads and scaling.json); the default is models/default.txt.
-  v1  the listening test's scorer (2026-12-07): also rewards a new part for sounding like the same recording as B
+  v1  2026-12-07, the first listening design's scorer: also rewards a new part for sounding like the same recording as B
   v3  2026-12-12: the same recipe trained on faults between two recordings instead (research/2026-12-12/scorer-v3/)
 
 A seam is read exactly as in training and in tools/score_seams.py: 24 kHz mono, 4 s a side, each side faded over 25 ms at the seam (every
