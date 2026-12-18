@@ -157,4 +157,77 @@ r, text = run('--m1', f, '--rank', 'score')
 check('without beat_ok there is no gate', r['B/c2']['picked'] == '1' and 'no beat_ok column' in text)
 check('without beat_ok listen is empty and not counted', r['B/c2']['listen'] == '' and 'listen:' not in text)
 
+# 9. cuts that got the beat rule alone (score_cuts.py --beat-short) and beat_p
+def m1b(name, rows, mode='full'):
+    """rows: (id, score, rms_jump_db, rhythm_break, beat_p, window, note); an empty score with a rhythm_break is a --beat-short cut."""
+    path = DIR / name
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['id', 'score', 'rms_jump_db', 'rhythm_break', 'beat_ok', 'beat_p', 'beat_window', 'mode', 'note'])
+        for cut, score, step, brk, p, window, note in rows:
+            w.writerow([cut, score, step, brk, '' if brk == '' else int(float(brk) <= 2), p, window, mode, note])
+    return path
+
+
+ONLY = 'beat rule only (8 s before, 4 s after the seam): no seam score'
+SHORT_ROWS = [('B11/t1@out', '', '', 6, .2, '8,4', ONLY), ('B11/t2@out', '', '', 0, 1, '8,4', ONLY), ('B12/t1@in', '', '', 1, .8, '6,6', ONLY),
+              ('B17/t1@out', '', '', 7, .1, '8,4', ONLY)]
+FULL_ROWS = [('B11/t1@in', .5, 1, 0, .9, '8,8', ''), ('B11/t2@in', .3, -2, 0, .95, '8,8', ''), ('B12/t2@in', .2, 0, 0, 1, '8,8', ''),
+             ('B13/t1@in', .4, 0, 0, 1, '8,8', ''), ('B13/t1@out', '', '', '', '', '', 'needs 8 s of audio on each side of the seam'),
+             ('B16/t1@in', .6, 0, 4, .1, '8,8', ''), ('B16/t2@in', .5, 0, 0, 1, '8,8', ''),
+             ('B17/t1@in', .7, 0, 5, .05, '8,8', ''), ('B17/t2@in', .1, 0, 0, 1, '8,8', '')]
+f = m1b('short_out.csv', FULL_ROWS + SHORT_ROWS)
+f0 = m1b('short_left_out.csv', FULL_ROWS)
+g = m3('short_out_m3.csv', ['id', 'h'], [('B11/t1', 1), ('B11/t2', 0), ('B12/t1', 1), ('B12/t2', 0), ('B13/t1', 1), ('B16/t1', 1),
+                                          ('B16/t2', 0), ('B17/t1', 1), ('B17/t2', 0)])
+r, text = run('--m1', f, '--m3', g, '--rank', 'h', '--no-gate')
+check('a beat-only cut keeps its take', r['B11/t1']['status'] == 'picked' and r['B11/t1']['beat_only_seams'] == '1' and r['B11/t1']['seams'] == '2')
+check('a failing beat-only cut flags the take, in its own columns', r['B11/t1']['listen'] == '1' and r['B11/t1']['short_beat_ok'] == '0'
+      and r['B11/t1']['short_rhythm_break'] == '6' and r['B11/t1']['short_beat_p'] == '0.2')
+check('beat_ok, rhythm_break and beat_p come only from the seams with a seam score', r['B11/t1']['beat_ok'] == '1'
+      and r['B11/t1']['rhythm_break'] == '0' and r['B11/t1']['beat_p'] == '0.9' and r['B11/t2']['beat_p'] == '0.95')
+check('seam scores come only from the cuts that have one', r['B11/t1']['score'] == '0.5' and r['B11/t1']['rms_jump_db'] == '1')
+check('listen_p is the lowest beat_p over every seam, scored or beat-only', r['B11/t1']['listen_p'] == '0.2' and r['B11/t2']['listen_p'] == '0.95'
+      and r['B16/t1']['listen_p'] == '0.1' and r['B12/t1']['listen_p'] == '0.8')
+check('b_note says a beat-only seam of the pick fails', r['B11/t1']['b_note'] == 'a beat-only seam of the pick fails the beat rule: listen')
+check('a failing scored seam keeps the old note', r['B16/t1']['b_note'] == 'the pick fails the beat check: listen (1 other takes pass)'
+      and r['B16/t1']['short_beat_ok'] == '')
+check('a scored and a beat-only failure give both notes', r['B17/t1']['b_note']
+      == 'the pick fails the beat check: listen (1 other takes pass); a beat-only seam of the pick fails the beat rule: listen')
+check('a take with only beat-only cuts is out', r['B12/t1']['status'] == 'out: no seam with a seam score (beat rule only)'
+      and r['B12/t2']['picked'] == '1' and r['B12/t1']['short_beat_ok'] == '1')
+check('a skipped cut still puts its take out', r['B13/t1']['status'].startswith('out: cut B13/t1@out skipped (needs 8 s'))
+check('the summary counts beat-only flags apart', 'listen: 3 of 4 picks fail the beat check' in text
+      and '2 of the 3 on a beat-only seam (flag only)' in text)
+r, text = run('--m1', f, '--m3', g, '--rank', 'score')
+check('the gate ignores beat-only cuts: a take whose short outro fails still passes it', r['B11/t1']['status'] == 'picked'
+      and r['B11/t1']['listen'] == '1' and r['B16/t1']['status'] == 'out: beat check' and r['B16/t2']['picked'] == '1'
+      and r['B17/t1']['status'] == 'out: beat check' and 'listen: 1 of 4 picks fail the beat check' in text)
+for argv in (('--rank', 'score'), ('--rank', 'score', '--no-gate'), ('--m3', g, '--rank', 'h'), ('--m3', g, '--rank', 'h', '--no-gate'),
+             ('--m3', g, '--rank', 'score', 'h', '--weight', 'h=2'), ('--rank', 'beat_p', '--no-gate'), ('--rank', 'rhythm_break', '--lower', 'rhythm_break')):
+    a, _ = run('--m1', f, *argv)
+    b, _ = run('--m1', f0, *argv)
+    same = all((a[t]['picked'], a[t]['place'], a[t]['status'], a[t]['mean_rank']) == (b[t]['picked'], b[t]['place'], b[t]['status'], b[t]['mean_rank'])
+               for t in b)
+    extra = set(a) - set(b)
+    check(f'beat-only cuts cannot change the pick: {" ".join(map(str, argv[-3:]))[-40:]}',
+          same and extra == {'B12/t1'} and a['B12/t1']['picked'] == '0')
+r, _ = run('--m1', f, '--rank', 'beat_p', '--no-gate')
+check('beat_p can rank in full mode (higher = less unusual), from scored seams only', r['B11/t2']['picked'] == '1'
+      and r['B11/t2']['rank_beat_p'] == '1' and r['B12/t2']['picked'] == '1')
+for col in ('short_beat_p', 'short_rhythm_break', 'short_beat_ok'):
+    refused('--m1', f, '--rank', col, '--no-gate', says='beat-only seams')
+refused('--m1', f, '--rank', 'listen_p', '--no-gate', says='a column of its own')
+clash = m3('clash_m3.csv', ['id', 'listen_p', 'rank_h', 'status'], [('B11/t1', .1, 1, 'x'), ('B11/t2', .9, 2, 'y')])
+for col in ('listen_p', 'rank_h', 'status'):
+    refused('--m1', f, '--m3', clash, '--rank', col, '--no-gate', says='a column of its own')
+r, _ = run('--m1', f0, '--rank', 'score')
+check('no short_ columns when no cut is beat-only', 'short_beat_ok' not in r['B11/t1'] and r['B11/t1']['beat_only_seams'] == '0')
+refused('--m1', m1b('short_sides.csv', [('B14/c1', .9, 0, 5, .1, '4,4', ''), ('B14/c2', .1, 0, 0, 1, '4,4', '')], mode='sides-only'),
+        '--rank', 'beat_p', says='sides-only mode')
+f = m1('old.csv', [('B15/c1', .5, 0, 0, 'full'), ('B15/c2', '', '', '', 'full', 'needs 8 s of audio on each side of the seam')])
+r, _ = run('--m1', f, '--rank', 'score')
+check('an older scores.csv (no beat_p) reads as before', r['B15/c1']['picked'] == '1' and r['B15/c2']['status'].startswith('out: cut B15/c2 skipped')
+      and r['B15/c1']['beat_only_seams'] == '0' and 'beat_p' not in r['B15/c1'])
+
 print(f'all {len(PASSED)} checks pass ({DIR})')

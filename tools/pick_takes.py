@@ -15,23 +15,32 @@ r"""Pick one take per B from Module 1's seam scores and, if given, Module 3's nu
 --no-gate rank every take, without the beat gate.
 
 For each B:
-  1. A take is out if one of its cuts was skipped (score_cuts.py's note says why) or if it lacks a ranked number.
+  1. A take is out if one of its cuts was skipped (score_cuts.py's note says why), if no cut of it has a seam score, or if it lacks a
+     ranked number. A cut that got the beat rule alone (score_cuts.py --beat-short: 4 to 8 s on a side, no seam score) is not skipped,
+     but it cannot change the pick: it never enters the gate or the ranking, and its beat values go to the short_ columns and to listen
+     only. So the picks are the same as with those cuts left out of cuts.jsonl.
   2. Beat gate (in full mode, when scores.csv has beat_ok and --no-gate is not given): a take stays only if every one of its seams
      passes the beat rule. If no take of the B passes, every take stays and b_note says so.
   3. Each ranked column ranks the takes that are left (1 = best; equal values share the mean rank). The take with the lowest weighted
      mean rank is picked. Ties go to the better value of the first ranked column, then of the next, then to the lower take id.
   With --rank score alone, this picks the highest score among the takes that pass the beat rule, and the highest score when none does.
-A take with several seams is as good as its worst seam: its scores are their minimum, rhythm_break their maximum, rms_jump_db the step
-with the largest size, and beat_ok needs every seam.
+A take with several seams is as good as its worst seam, over the seams that have a seam score (8 s a side): its scores are their
+minimum, rms_jump_db the step with the largest size, rhythm_break their maximum, beat_ok needs every one of them, and beat_p is their
+minimum (the most unusual break). Beat-only seams are summed up apart, in short_rhythm_break (maximum), short_beat_ok (all must pass)
+and short_beat_p (minimum); these columns flag, and --rank refuses them.
+A failed beat check flags a join to listen to; it is not proof of a broken join (about 30% of natural cuts in real music fail it too,
+MODULE1_SCORER.md). listen_p, the lowest of beat_p and short_beat_p (lower = rarer among natural cuts), says which flags to listen to
+first; it is written out only and cannot rank.
 
 Scores compare only within one scorer and one mode, so a file must hold one mode. In sides-only mode (4 s a side) the seam scores and the
 beat rule only flag takes for a listen (MODULE1_SCORER.md). There the tool refuses to rank by them, uses no beat gate, and still writes
 them out. The columns are then ranked by Module 3's numbers alone.
 
 picks.csv: one row per take, each B's takes in pick order. Columns: b, take, picked (1 = the pick), place, status (picked, kept, or out:
-the reason), listen (1 = a seam of the take fails the beat rule: listen before using it; empty without beat_ok), mean_rank, the ranked
-columns and their rank_ columns, Module 1's other numbers, seams, mode, b_note. Without the gate (--no-gate, or sides-only), b_note says
-when the pick fails the beat rule and how many other takes pass it. Needs only Python 3.
+the reason), listen (1 = a seam of the take, scored or beat-only, fails the beat rule: listen before using it; empty without beat_ok),
+listen_p (the lowest beat_p over all its seams, scored or beat-only; empty without beat_p), mean_rank, the ranked columns and their rank_ columns, Module 1's other numbers (the short_ columns when some cut is beat-only), seams,
+beat_only_seams (how many got the beat rule alone), mode, b_note. Without the gate (--no-gate, or sides-only), b_note says when the pick
+fails the beat rule and how many other takes pass it; it also says when a beat-only seam of the pick fails. Needs only Python 3.
 """
 import argparse
 import csv
@@ -40,7 +49,10 @@ from collections import defaultdict
 from pathlib import Path
 
 GATE_COLUMN = 'beat_ok'
-BEAT_COLUMNS = ('rhythm_break', 'beat_ok')
+BEAT_COLUMNS = ('rhythm_break', 'beat_ok', 'beat_p')
+BEAT_WORST = (('rhythm_break', max), (GATE_COLUMN, min), ('beat_p', min))
+SHORT_COLUMNS = tuple('short_' + c for c in BEAT_COLUMNS)  # beat-only seams (score_cuts.py --beat-short): flags, never gate or rank
+OWN_COLUMNS = ('b', 'take', 'picked', 'place', 'status', 'listen', 'listen_p', 'mean_rank', 'seams', 'beat_only_seams', 'mode', 'b_note')
 
 
 def number(value, where):
@@ -92,25 +104,32 @@ def read_m1(path):
         cuts[take_of(r['id'])].append(r)
     takes = {}
     for (b, take), rs in cuts.items():
-        t = dict(b=b, take=take, seams=len(rs), values={}, out='')
-        skipped = [r for r in rs if number(r['score'], f'{path}, {r["id"]}, score') is None]
+        t = dict(b=b, take=take, seams=len(rs), beat_only=0, values={}, out='')
+        scored = [r for r in rs if number(r['score'], f'{path}, {r["id"]}, score') is not None]
+        beat_only = [r for r in rs if r not in scored and 'rhythm_break' in head and number(r['rhythm_break'], f'{path}, {r["id"]}, rhythm_break') is not None]
+        skipped = [r for r in rs if r not in scored and r not in beat_only]
         if skipped:
             note = skipped[0].get('note', '') or 'no score'
             t['out'] = f'out: cut {skipped[0]["id"]} skipped ({note})'
             takes[take] = t
             continue
+        t['beat_only'] = len(beat_only)
+        # Everything that can gate or rank comes from the seams with a seam score; --beat-short seams only fill the short_ columns.
         for col in scorers:
-            got = [number(r[col], f'{path}, {r["id"]}, {col}') for r in rs]
-            t['values'][col] = None if None in got else min(got)
+            got = [number(r[col], f'{path}, {r["id"]}, {col}') for r in scored]
+            t['values'][col] = None if not got or None in got else min(got)
         if 'rms_jump_db' in head:
-            steps = [number(r['rms_jump_db'], f'{path}, {r["id"]}, rms_jump_db') for r in rs]
-            t['values']['rms_jump_db'] = None if None in steps else max(steps, key=abs)
-        if 'rhythm_break' in head:
-            got = [number(r['rhythm_break'], f'{path}, {r["id"]}, rhythm_break') for r in rs]
-            t['values']['rhythm_break'] = None if None in got else max(got)
-        if GATE_COLUMN in head:
-            got = [number(r[GATE_COLUMN], f'{path}, {r["id"]}, {GATE_COLUMN}') for r in rs]
-            t['values'][GATE_COLUMN] = None if None in got else min(got)
+            steps = [number(r['rms_jump_db'], f'{path}, {r["id"]}, rms_jump_db') for r in scored]
+            t['values']['rms_jump_db'] = None if not steps or None in steps else max(steps, key=abs)
+        for prefix, seams in (('', scored), ('short_', beat_only)):
+            if not seams:
+                continue
+            for col, worst in BEAT_WORST:
+                if col in head:
+                    got = [number(r[col], f'{path}, {r["id"]}, {col}') for r in seams]
+                    t['values'][prefix + col] = None if None in got else worst(got)
+        if not scored:
+            t['out'] = 'out: no seam with a seam score (beat rule only)'
         takes[take] = t
     return scorers, GATE_COLUMN in head, modes[0], takes
 
@@ -149,7 +168,7 @@ def ranks(values, higher):
 def pick(args):
     scorers, has_gate, mode, takes = read_m1(args.m1)
     m3_head, m3 = read_m3(args.m3, args.m3_id) if args.m3 else ([], {})
-    m1_columns = scorers + [c for c in ('rms_jump_db',) + BEAT_COLUMNS if any(c in t['values'] for t in takes.values())]
+    m1_columns = scorers + [c for c in ('rms_jump_db',) + BEAT_COLUMNS + SHORT_COLUMNS if any(c in t['values'] for t in takes.values())]
     if len(set(args.rank)) < len(args.rank):
         raise SystemExit('--rank names a column twice')
     lower, weights = set(args.lower), {}
@@ -167,6 +186,11 @@ def pick(args):
     for col in args.rank:
         if col == GATE_COLUMN:
             raise SystemExit(f'{GATE_COLUMN} is the gate, not a ranking column')
+        if col in SHORT_COLUMNS:
+            raise SystemExit(f'--rank {col}: beat-only seams (score_cuts.py --beat-short) only flag takes for a listen; they cannot rank '
+                             'or gate')
+        if col in OWN_COLUMNS or col.startswith('rank_'):
+            raise SystemExit(f'--rank {col}: picks.csv writes a column of its own with this name; rename it in the --m3 file')
         here = [name for name, cols in (('--m1', m1_columns), ('--m3', m3_head)) if col in cols]
         if not here:
             raise SystemExit(f'--rank {col}: no such column in --m1 ({", ".join(m1_columns)})' + (f' or --m3 ({", ".join(m3_head)})' if args.m3 else ''))
@@ -232,12 +256,18 @@ def pick(args):
         live.sort(key=better)
         for place, t in enumerate(live, 1):
             t['place'], t['status'] = place, 'picked' if place == 1 else 'kept'
-        if live and has_gate and live[0]['values'].get(GATE_COLUMN) == 0:
-            counts['listen'] += 1
-            if not gate:
+        if live:
+            full_fail = has_gate and live[0]['values'].get(GATE_COLUMN) == 0
+            short_fail = live[0]['values'].get('short_' + GATE_COLUMN) == 0
+            counts['listen'] += full_fail or short_fail
+            counts['listen, beat-only'] += short_fail
+            if full_fail and not gate:
                 alt = sum(t['values'].get(GATE_COLUMN) == 1 for t in live[1:])
                 counts['listen, another passes'] += bool(alt)
                 note = note or f'the pick fails the beat check: listen ({alt} other takes pass)'
+            if short_fail:
+                said = 'a beat-only seam of the pick fails the beat rule: listen'
+                note = f'{note}; {said}' if note else said
         for t in ts:
             t['b_note'] = note
             t.setdefault('status', t['out'])
@@ -245,26 +275,35 @@ def pick(args):
         counts['out'] += sum(bool(t['out']) and t['out'] != 'out: beat check' for t in ts)
 
     others = [c for c in m1_columns if c not in args.rank]
-    head = (['b', 'take', 'picked', 'place', 'status', 'listen', 'mean_rank'] + list(args.rank) + ['rank_' + c for c in args.rank] + others
-            + ['seams', 'mode', 'b_note'])
+    head = (['b', 'take', 'picked', 'place', 'status', 'listen', 'listen_p', 'mean_rank'] + list(args.rank) + ['rank_' + c for c in args.rank] + others
+            + ['seams', 'beat_only_seams', 'mode', 'b_note'])
+    assert len(set(head)) == len(head), f'picks.csv would repeat a column: {head}'
     fmt = lambda v: '' if v is None else f'{v:.6g}' if isinstance(v, float) else v  # noqa: E731
-    listen = lambda t: '' if t['values'].get(GATE_COLUMN) is None else int(t['values'][GATE_COLUMN] != 1)  # noqa: E731
+    def listen(t):
+        flags = [v for v in (t['values'].get(GATE_COLUMN), t['values'].get('short_' + GATE_COLUMN)) if v is not None]
+        return int(any(v != 1 for v in flags)) if flags else ''
+
+    def listen_p(t):
+        ps = [v for v in (t['values'].get('beat_p'), t['values'].get('short_beat_p')) if v is not None]
+        return fmt(min(ps)) if ps else ''
     with open(args.out, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(head)
         for b in sorted(by_b):
             for t in sorted(by_b[b], key=lambda t: (t.get('place', 10 ** 9), t['take'])):
-                w.writerow([b, t['take'], int(t.get('place') == 1), t.get('place', ''), t['status'], listen(t), fmt(t.get('mean_rank'))]
+                w.writerow([b, t['take'], int(t.get('place') == 1), t.get('place', ''), t['status'], listen(t), listen_p(t), fmt(t.get('mean_rank'))]
                            + [fmt(t['values'].get(c)) for c in args.rank] + [fmt(t.get('rank_' + c)) for c in args.rank]
-                           + [fmt(t['values'].get(c)) for c in others] + [t['seams'], mode, t['b_note']])
+                           + [fmt(t['values'].get(c)) for c in others] + [t['seams'], t['beat_only'], mode, t['b_note']])
     picked = len(by_b) - counts['no pick']
     print(f'{len(by_b)} B, {counts["takes"]} takes, mode {mode}; ranked by '
           + ', '.join(f'{c} ({"lower" if c in lower else "higher"} better, weight {weights.get(c, 1.):g})' for c in args.rank))
     print(f'picked {picked} of {len(by_b)} B' + (f'; beat gate: {counts["beat"]} takes out, {counts["none pass"]} B with no passing take (all kept)' if gate else '; no beat gate')
           + f'; out for other reasons: {counts["out"]} takes -> {args.out}')
     if has_gate:
+        short = any(t['beat_only'] for t in takes.values())
         print(f'listen: {counts["listen"]} of {picked} picks fail the beat check'
-              + ('' if gate else f', {counts["listen, another passes"]} of them with another take that passes'))
+              + ('' if gate else f', {counts["listen, another passes"]} of them with another take that passes')
+              + (f'; {counts["listen, beat-only"]} of the {counts["listen"]} on a beat-only seam (flag only)' if short else ''))
     for n in notes:
         print('note:', n)
     if unmatched:

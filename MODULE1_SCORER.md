@@ -1,4 +1,4 @@
-# Module 1 seam scorer: what to use and how (2026-12-12, updated 12/17)
+# Module 1 seam scorer: what to use and how (2026-12-12, updated 12/18)
 
 For teammates who want to score seams (Module 2 picker, Module 3 reranker). Questions: ask the Module 1 owner.
 
@@ -11,22 +11,29 @@ For teammates who want to score seams (Module 2 picker, Module 3 reranker). Ques
   `models/default.txt` (chosen by the pre-registered gates below); `--also v1` adds the 12/07 scorer as a second column.
 - `--beat` adds the strict beat rule (one beat grid at one tempo must run through the seam). The networks do not hear half- or double-time
   seams well; ACE-Step makes them often. With 8 s a side the rule can gate a ranking, but in the final system use it to flag Module 3's
-  pick rather than to filter (section *One take per B*: the D3 integration result). With 4 s a side (`--sides-only`) it
-  fails 26-36 % of the natural cuts inside A on D3 (18-28 % with 8 s a side), so there treat `beat_ok` = 0 as a reason to listen, not
-  as a rejection.
+  pick rather than to filter (section *One take per B*: the D3 integration result). The rule also fails about 30 % of natural cuts
+  in real music (597 FMA songs, 12/18), with 8 s a side as with 4 s, and the natural cuts inside A on D3 (28 % with 8 s a side, 26-36 %
+  with 4 s): treat `beat_ok` = 0 as a reason to listen, not as a rejection. `beat_p` (12/18) says how unusual the break is; section
+  *How much to trust a beat flag*.
 - To pick one take per B, from these scores alone or together with Module 3's numbers, use **`tools/pick_takes.py`**
   (section *One take per B* below).
 
 ```
 python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv --also v1 --beat
 # cuts.jsonl rows: {"id": "...", "wav": "path.wav", "t": 12.0}   (seam time in s; any sample rate; >= 8 s of audio on each side)
-# scores.csv:      id, score, v1, rms_jump_db, rhythm_break, beat_ok, mode, note   (higher score = higher learned seam score, not a calibrated naturalness rating)
+# scores.csv:      id, score, v1, rms_jump_db, rhythm_break, beat_ok, beat_p, beat_window, mode, note   (higher score = higher learned seam score, not a calibrated naturalness rating)
 ```
 
-A cut with less than 8 s of audio on either side is skipped, and its `note` says why. Module 2's 24 s demos (seam at 12 s) fit. The 12 s
-m2a clips (seams at 4 and 8 s) do not: give the scorer longer clips, or add `--sides-only` (next section).
+A cut with less than 8 s of audio on either side (with `--beat`, also at the 32 kHz the beat rule reads) is skipped, and its `note`
+says why. Module 2's 24 s demos (seam at 12 s) fit. The 12 s
+m2a clips (seams at 4 and 8 s) do not: give the scorer longer clips, or add `--sides-only` (next section). With `--beat --beat-short`
+(12/18), a cut with 4 to 8 s on a side, typically B going back into a short outro, gets the beat rule alone and no seam score
+(`note`: "beat rule only ..."). It is read on exactly 8 s before and 4 s after the seam when 8 s come before it, else 6 s a side, else
+4 s a side: always a window measured on real music below, named in `beat_window`. Every other cut is scored as before, and in
+`pick_takes.py` such a cut only flags: it cannot change a pick.
 
-Needs a CUDA GPU, torch, transformers, librosa, soundfile, and for `--beat` Beat This! (CPJKU/beat_this, installed as its README says).
+Needs a CUDA GPU, torch, transformers, librosa, soundfile, and for `--beat` Beat This! (CPJKU/beat_this, installed as its README says)
+and `models/beat_reference.json` (in the repository since 12/18). Read `scores.csv` and `picks.csv` by column name: 12/18 added columns.
 MERT-v1-95M is read from the Hugging Face hub (revision `12af15fe…`) when there is no local copy. Compare only seams scored by the same
 scorer in the same mode (the `mode` column: full or sides-only); scores are not probabilities. `rms_jump_db` is the signed level step at the seam (dB, the 0.4 s after the seam against the 0.4 s
 before it, the 25 ms fade left out); `rhythm_break` > 2 means the beat grids before and after the seam do not line up (`beat_ok` = 0).
@@ -59,8 +66,9 @@ seams pass more often (.22 against .14), M1 and M8 seams a little less often (`r
 
 The merged pipeline's last step. For each B it keeps the takes that pass the beat rule, then ranks them by the seam score and, if you
 give them, by Module 3's numbers. The seam score does not judge era or harmony with B (between two recordings v3 tells harmony apart
-only at about .55), so those come from Module 3. It also does not push toward B (EQ toward B wins .48 for v3, .76 for v1), so the two
-can be combined without pulling against each other.
+only at about .55), so those come from Module 3. In our proxy test it did not favour a take for sounding like B (the same take EQ'd
+toward B wins .48 for v3, .76 for v1), so it should pull against Module 3's era numbers less than v1 would; that is a proxy test, not a
+listener result (*Limits* below).
 
 ```
 python tools/score_cuts.py --cuts cuts.jsonl --out scores.csv --beat      # cut ids "B/take", or "B/take@in" and "B/take@out"
@@ -75,33 +83,76 @@ python tools/pick_takes.py --m1 scores.csv --m3 m3.csv --m3-id "{b_id}/{take}" \
   - Each ranked column ranks the takes that are left (1 = best; ties share the mean rank), and the lowest weighted mean rank wins.
 - It averages ranks, not raw values, so the units do not matter (the seam score is in SDs, harmony RRI runs 0-1, era is in years).
   Module 2's v2 judge already averages ranks this way. The weights are a team decision.
-- A take with two seams is as good as its worse seam.
+- A take with two seams is as good as its worse seam, over the seams that have a seam score. A seam that got the beat rule alone
+  (`--beat-short`) never gates or ranks: it fills `short_rhythm_break`, `short_beat_ok`, `short_beat_p` and `listen` only, so the picks
+  are the same as with that cut left out. A take with no scored seam is out.
 - `--m3` holds one row per take. `--m3-id` names the column that holds "B/take", or builds the id from columns. Module 3's reranker
   score can go in as one column (`--rank score m3_score`), or harmony and era can go in separately.
 - With `--sides-only` scores (4 s a side) the tool refuses to rank by the seam score or the beat rule (previous section). There is no
   gate, but both are still written out so that you can listen to the flagged takes.
 - `picks.csv` lists every take with picked, place, status (picked, kept, or out and the reason), mean rank, and each ranked value
   and its rank.
-- Checked with `tools/test_pick_takes.py` (45 checks on made-up files). On our 32 listening-batch seams, `--rank score` picks the same
+- Checked with `tools/test_pick_takes.py` (75 checks on made-up files, among them that beat-only cuts cannot change a pick) and
+  `tools/test_score_cuts.py` (43 checks of the `--beat-short` window, full or short at both sample rates, and `beat_p`). On our 32 listening-batch seams, `--rank score` picks the same
   takes as the pipeline definition the listening test uses.
 
 **What the integration analysis supports (D3, 12/17): flag, do not filter.** On D3 M1 (24 songs, 5 takes each, the in-join only), letting
 the beat rule filter before Module 3's pick changed 4 of 24 picks and cost 0.52 model years of era on average (95 % interval -1.36 to
-+0.07; the budget set before the run was 0.5); chord progression did not change. The rule also flags 28 % of the natural cuts inside
-generated A (the limit set before the run was 20 %), so it is not trustworthy enough to throw takes away automatically. In the final
++0.07; the budget set before the run was 0.5); chord progression showed no clear average change (+.001, -.052 to +.064). The rule also flags 28 % of the natural cuts inside
+generated A (the limit set before the run was 20 %), and about 30 % of natural cuts in real music (12/18), so it is not trustworthy
+enough to throw takes away automatically. In the final
 system Module 3 picks, and Module 1 flags a pick whose seam fails the beat rule, for a listen:
 
 ```
 python tools/pick_takes.py --m1 scores.csv --m3 m3.csv --m3-id "{song}/{cand}" --rank m3_score --no-gate --out picks.csv
 ```
 
-- `scores.csv`: `tools/score_cuts.py --beat` with 8 s a side; cut ids `song/candK@in`.
+- `scores.csv`: `tools/score_cuts.py --beat` with 8 s a side; cut ids `song/candK@in`. To check B going back into the outro too, add
+  `song/candK@out` rows (t = where the outro starts) and run with `--beat-short`, so that an outro of 4 to 8 s gets the beat rule
+  alone; without `--beat-short`, leave out `@out` rows with less than 8 s after t, or the take is put out.
 - `m3.csv`: one method's rows of Module 3's `rerank_cands.csv`, with a column `m3_score = rri_sel - older` (Module 3's reranker
   score; `older` is already max(0, -shift_ft) / 10).
-- In `picks.csv` the picked row has `listen` = 1 when its seam fails the beat rule, and `b_note` says how many other takes pass. On
-  D3, 10 of 24 picks are flagged; 4 of those have another take that passes.
+- In `picks.csv` the picked row has `listen` = 1 when a seam fails the beat rule, and `b_note` says how many other takes pass (or
+  that a beat-only seam fails). On D3, 10 of 24 picks are flagged; 4 of those have another take that passes. Listen first to the flagged
+  picks with the lowest `listen_p`: the lowest `beat_p` over all their seams, `short_beat_p` included (written out only, never ranked).
 - D3 is development data (M1 takes, the in-join only, era judged by a model); the same check on it2 needs D5. Analysis code:
   `research/2026-12-16/integration/`.
+
+## How much to trust a beat flag (12/18, exploratory)
+
+The beat rule (`rhythm_break` over 2) was measured on natural cuts in 597 real songs: the FMA test songs that v3's evaluation used (one
+cut each, on an estimated beat or part of a beat after one; the threshold was never tuned on them), with the same faults as v3's tests,
+and on D3 M1. An earlier check on other real music found 18 % at 4 s a side (`tools/published_measures.py`); on FMA it is 32 %. Code
+and numbers: `research/2026-12-18/experiments/` (`beat_windows.py`, `beat_windows.json`, `beat_groups.json`). Before the run, a window
+was to count as usable only if natural cuts fail there at most 10 % of the time; every window failed that (.30 to .32), including the
+8 s a side in use. `--beat-short` was added after seeing this, as an opt-in flag that never filters; it is not a passed recommendation.
+
+| seconds read before, after the seam | 8, 8 | 6, 6 | 4, 4 | 8, 4 |
+|---|---|---|---|---|
+| FMA natural cuts that fail (unedited music) | .30 [.27, .34] | .31 | .32 | .32 |
+| FMA beat faults that fail (half beat, 1/4-3/4 beat late, tempo step, skip) | .81 | .79 | .75 | .79 |
+| AUC of `rhythm_break`, natural against each of those faults | .84-.88 | .83-.86 | .80-.82 | .82-.85 |
+| D3 M1: the real in-join (A into B) | .49 | .45 | .52 | .44 |
+| D3 M1: natural cuts inside generated A | .28 | .35 | .36 | .36 |
+| D3 M1: B going back into the outro | .62 (85 cuts) | .59 | .60 | .61 (all 120) |
+
+- About 30 % of natural cuts in real music fail the rule, more in pre-2000 songs (.42) than later (.26), more in Experimental (.42, 123 songs) and
+  Jazz (.50, only 14 songs) tracks, a little more at section boundaries (.34) than inside sections (.27) (`beat_groups.json`). The 28 % inside generated A is about the same rate, so
+  it does not show that ACE-Step's beat is unsteady; the real in-join (.49) and the way back into the outro (.61) fail more often.
+- Larger breaks are rarer among natural cuts. Over 15 (beat_p about .04 at 8, 8): FMA natural cuts .04, D3 in-joins .11, D3 cuts
+  inside A .00, the way back into the outro .11; over 8, the synthetic beat faults keep .61 against .10 for natural cuts. No listener
+  has rated these sizes. `beat_p` puts every seam on this scale: a smoothed upper-tail rank, (1 + the FMA natural cuts at the same
+  window that break at least as much) / 598. It is 1 for no break, about .5 for a small break, and only its low end says much; it is
+  not the probability of a bad join. It does not change `beat_ok`, which stays the rule the listening test froze.
+- Reading 4 s a side or 4 s after the seam gives similar rates on natural cuts in real music (.32 against .30) and catches a few fewer
+  synthetic beat faults (.75-.79 against .81). On generated audio 4 s a side raises the flags inside A (.28 to .36).
+- Our "matched" other-recording seams (another song moved to the same key and tempo and cut in time) fail the rule 76 % of the time,
+  perhaps because matching tempo and phase from estimated beats is rough (not tested on its own). v3 was trained with seams built the
+  same way from Music4All as good seams; these FMA ones are test data only.
+- The comparisons with D3 are rough: FMA cuts sit on or near estimated beats while D3 joins are fixed splices, FMA was read from 24 kHz
+  and D3 from 32 kHz decodes, genres, eras and generated against recorded audio differ, and real music can change tempo by itself.
+  The outro row also changes songs between windows (85 cuts in 17 songs at 8, 8; 120 in 24 at 8, 4).
+- These are synthetic faults and a tracker, not listeners; the listening test asks listeners.
 
 ## What the scorers are
 
@@ -168,8 +219,8 @@ What this means for you:
 - v3 hears key, tempo and beat faults between A and B better than v1, the faults every project seam can have. It hears skipped beats
   worse (.65 vs .71), and faults in pre-2000 songs a little worse (.73 vs .77-.79 for later eras).
 - No scorer tells a key-matched other recording from a key-clashing one well (.53-.59, Music4All test). Harmony is not solved here.
-- With 8 s a side, gate with `--beat` first: on D3's real seams the beat rule passes 14 % of M0, 51 % of M1 and 59 % of M8 candidates.
-  With 4 s a side the rule is noisier (short-clip section): use it as a flag there.
+- On D3's real seams (8 s a side) the beat rule passes 14 % of M0, 51 % of M1 and 59 % of M8 candidates. Since 12/17 it flags rather
+  than filters (section *One take per B*); with 4 s a side it is noisier on generated audio (short-clip section).
 - Your `seam_z` and `seam_dB` put natural cuts above real seams too (.79-.90), and `seam_z` prefers M1 over M0 (.79). Why is not shown:
   its correlation with how close A's tone balance is to B's (D3) is .09 [-.03, .22], and no EQ test was run on it. Their level-matched
   M1/M0 numbers in `evaluation.json` are copies of the raw ones and are withdrawn (`research/2026-12-12/scorer-v3/RUN_NOTES.md`).
@@ -218,7 +269,7 @@ The outside review suggested a check, run 12/12 night with frozen heads on the v
 | G6 does not push era | tone-balance proxies instead of the era model: EQ toward B wins .48; rho with tone-balance RRI .11 (batch), -.06 (D3) | proxy evidence only; your era-model test (P3) not run |
 
 Not done from your guide: training on the FMA era set, InfoNCE, the learnable layer mix and a `train.py` for the server. FMA was used
-only as test data. Your interface works with one change: `--scorer v3` (or `v1`) where your guide says `--ckpt best.pt`; `scores.csv`
+only as test data (and, since 12/18, as the reference for `beat_p`). Your interface works with one change: `--scorer v3` (or `v1`) where your guide says `--ckpt best.pt`; `scores.csv`
 has your `id,score` columns first, then extra ones.
 
 ## What it does not do
@@ -239,4 +290,5 @@ has your `id,score` columns first, then extra ones.
   The listening test of 12/15-19 compares the pipeline's take (beat rule, then the highest v3) with a random other take of the same
   seam; results come after 12/19. It tests the seam step only, not era or Module 3's numbers. Your guide's G5 (m2a pool) would test
   the default on Module 2's clips. The D3 integration result above uses model-judged era and harmony, not listeners.
-- Training data are Music4All previews (research use); the FMA era set and D3 were used only as test data.
+- Training data are Music4All previews (research use); the FMA era set and D3 were never used for training. D3 has since been
+  development data for the integration rules and the 12/18 checks.
